@@ -84,7 +84,7 @@ body { margin: 0; font-family: var(--display); font-weight: 700; color: #fff; ba
 .line { font-size: clamp(16px, 4.4cqw, 20px); }
 .slabs { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 16px; padding-bottom: 6px; }
 .slab { position: relative; display: grid; place-items: center; min-height: 0; min-width: 0; padding: 0; border: 0; container-type: size; background: var(--amber); color: var(--ink); box-shadow: 0 6px 0 var(--line); font: inherit; cursor: pointer; transform-origin: 0 0; transition: translate 90ms ease-out, box-shadow 90ms ease-out; -webkit-tap-highlight-color: transparent; }
-.num { font-family: var(--display); font-weight: 800; font-size: min(112cqh, calc(80cqw / var(--w))); line-height: 0.8; white-space: nowrap; word-spacing: -0.2em; font-variant-numeric: tabular-nums; }
+.num { font-family: var(--display); font-weight: 800; font-size: min(112cqh, calc(80cqw / var(--w))); line-height: 0.8; white-space: nowrap; word-spacing: -0.36em; font-variant-numeric: tabular-nums; }
 .slab.pressed, .slab:active { translate: 0 6px; box-shadow: 0 0 0 var(--line); }
 .slab:focus-visible { outline: 5px solid var(--ink); outline-offset: -14px; }
 .slab.fallen { z-index: 2; animation: fall 450ms forwards; }
@@ -99,7 +99,7 @@ body { margin: 0; font-family: var(--display); font-weight: 700; color: #fff; ba
 .flyer { position: absolute; left: 0; top: 0; z-index: 5; width: 0; height: 0; rotate: 180deg; pointer-events: none; }
 .flybg, .flynum { position: absolute; left: 0; top: 0; translate: -50% -50%; }
 .flybg { background: var(--amber); }
-.flynum { color: var(--ink); font-family: var(--display); font-weight: 800; line-height: 0.8; white-space: nowrap; word-spacing: -0.2em; }
+.flynum { color: var(--ink); font-family: var(--display); font-weight: 800; line-height: 0.8; white-space: nowrap; word-spacing: -0.36em; }
 
 /* The buttons. The main one takes a full row on a phone; the rest come after the last tap and share the row under it. */
 .strip { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 var(--m) 24px; }

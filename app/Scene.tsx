@@ -320,7 +320,7 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
         <div className="speaker" inert={view !== 'speaker' || phase !== 'ask'}>
           <div className="ask">
             <h1 className="box hook" style={{ '--q': question.length * 0.56 + 1.2 } as CSSProperties}>{question}</h1>
-            <p className="box line">Tap the one you said.</p>
+            <p className="box line">Show this to the speaker. They tap the one they said.</p>
           </div>
           <div className="slabs">
             {rounds[round].options.map((o, i) => (
