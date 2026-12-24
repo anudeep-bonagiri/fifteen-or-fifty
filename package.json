@@ -1,0 +1,14 @@
+{
+  "name": "fifteen-or-fifty",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test lib/*.test.ts",
+    "table": "python3 -I scripts/build_table.py",
+    "clips": "sh scripts/make_clips.sh",
+    "spike": "node spike/spike.mjs"
+  }
+}
