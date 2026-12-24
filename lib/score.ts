@@ -10,6 +10,7 @@ export type Scored = {
   right: boolean;
   flagged: boolean;
   score: number | null; // lowest speech score among those caption words
+  asNumber: boolean; // a misheard item whose place in the caption holds some other number
 };
 type Tok = { tok: string; at: number }; // at: position of the word it came from
 
@@ -23,6 +24,9 @@ export function canon(texts: string[]): Tok[] {
   for (let i = 0; i < t.length; i++) {
     const w = t[i];
     if (!w) continue;
+    // "$4.50" for "four fifty" is a way of writing it: 4 and 50, like a clock time.
+    const money = /^\W*\$(\d+)\.(\d\d)\W*$/.exec(texts[i]);
+    if (money) { out.push({ tok: String(Number(money[1])), at: i }, { tok: String(Number(money[2])), at: i }); continue; }
     const clock = /^(\d{1,2}):(\d{2})$/.exec(w);
     if (clock) { out.push({ tok: String(Number(clock[1])), at: i }, { tok: String(Number(clock[2])), at: i }); continue; }
     const glued = /^([\d,.]*\d)(mg|mcg|g|kg|ml)$/.exec(w);
@@ -44,17 +48,20 @@ export function canon(texts: string[]): Tok[] {
   return out;
 }
 
-// Plain edit-distance line-up. For each said token: the heard token in its place, or -1 when it was dropped.
+// Edit-distance line-up. For each said token: the heard token in its place, or -1 when it was dropped.
+// Putting a number in the place of a plain word costs as much as dropping one and adding the other,
+// so a number in the caption lines up with a number in the script when there is one.
+const cost = (a: string, b: string) => (a === b ? 0 : /^\d/.test(a) !== /^\d/.test(b) ? 2 : 1);
 export function lineUp(said: string[], heard: string[]): number[] {
   const d = Array.from({ length: said.length + 1 }, (_, i) => Array.from({ length: heard.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
   for (let i = 1; i <= said.length; i++)
     for (let j = 1; j <= heard.length; j++)
-      d[i][j] = Math.min(d[i - 1][j - 1] + (said[i - 1] === heard[j - 1] ? 0 : 1), d[i - 1][j] + 1, d[i][j - 1] + 1);
+      d[i][j] = Math.min(d[i - 1][j - 1] + cost(said[i - 1], heard[j - 1]), d[i - 1][j] + 1, d[i][j - 1] + 1);
   const to = new Array<number>(said.length).fill(-1);
   let i = said.length;
   let j = heard.length;
   while (i > 0 && j > 0) {
-    if (d[i][j] === d[i - 1][j - 1] + (said[i - 1] === heard[j - 1] ? 0 : 1)) { to[i - 1] = j - 1; i--; j--; }
+    if (d[i][j] === d[i - 1][j - 1] + cost(said[i - 1], heard[j - 1])) { to[i - 1] = j - 1; i--; j--; }
     else if (d[i][j] === d[i - 1][j] + 1) i--;
     else j--;
   }
@@ -79,12 +86,14 @@ export function scoreClip(text: string, items: Item[], heard: Word[]): { items: 
     const at = [...new Set(places.map((j) => got[j].at))];
     at.forEach((x) => used.add(x));
     const scores = at.map((x) => heard[x].confidence).filter((c) => c !== undefined);
+    const right = places.map((j) => got[j].tok).join('') === want.join('');
     return {
+      asNumber: !right && places.some((j) => /^\d/.test(got[j].tok)),
       kind: item.kind,
       said: item.words,
       heard: at.map((x) => heard[x].text).join(' '),
-      // Joined, so that "930" for "nine thirty" is a way of writing it and not a mishearing.
-      right: places.map((j) => got[j].tok).join('') === want.join(''),
+      // "right" is compared joined, so that "930" for "nine thirty" is a way of writing it and not a mishearing.
+      right,
       flagged: at.some((x) => flaggedWord.has(x)),
       score: scores.length ? Math.min(...scores) : null,
     };

@@ -58,3 +58,20 @@ test('a flag on a word that is no item is counted apart', () => {
   assert.equal(got.otherFlags, 1);
   assert.equal(got.flags, 3);
 });
+
+// Two counting bugs found in the first scoreboard run (2026-12-24), fixed before the fresh run.
+test('a price written for a time is formatting: "$4.50" for "four fifty"', () => {
+  assert.deepEqual(run('04', 'You owe $18 by $4.50. And you can pay by card.')[1], ['four fifty', true, false]);
+});
+
+test('a number in the caption lines up with the number in the script, not with a plain word', () => {
+  const got = run('19', "The class is in Mania 1114. And you can't bring food.");
+  assert.deepEqual(got, [['eighty', false, false], ['eleven fourteen', true, false], ["can't", true, false]]);
+});
+
+test('a mishearing knows whether another number took its place', () => {
+  const swap = scoreClip(clip('03').text, clip('03').items, toWords("The bus leaves at 7:13 from gate 13, and you can't bring a bike.")).items[1];
+  assert.deepEqual([swap.right, swap.asNumber, swap.flagged], [false, true, true]);
+  const lost = scoreClip(clip('19').text, clip('19').items, toWords("The class is in the room at 11:14, and you can't bring food.")).items[0];
+  assert.deepEqual([lost.right, lost.asNumber, lost.flagged], [false, false, false]);
+});

@@ -8,15 +8,22 @@
 // 2. The script and the caption are both put into one spelling (lib/score.ts, canon): number words become
 //    digits, "8:15" and "08:15" become 8 and 15, "forty five" becomes 45, "mg" becomes milligrams.
 //    So "8:15" for "eight fifteen" is formatting, not a mishearing.
-// 3. The two are lined up word for word by plain edit distance. An item is HEARD RIGHT when the caption
+// 3. The two are lined up word for word by edit distance (a number lines up with a number when there is one). An item is HEARD RIGHT when the caption
 //    words in its place, joined, equal the script's. Anything else is MISHEARD, a dropped word too.
 // 4. An item is FLAGGED when lib/risk.ts puts a flag on a caption word standing in its place.
 //    A dropped word has no caption word, so it counts as misheard and not flagged.
 // 5. Reported per noise level and in total: items, misheard, misheard and flagged (caught),
 //    misheard and not flagged (missed), heard right but flagged anyway, flags on words that are
 //    no item, and the share of all caption words that carry a flag.
+//    Also: a misheard item is "as another number" when a caption word in its place is a number,
+//    and "lost" when it was dropped or became a plain word. Flags can only ever sit on words the caption printed.
 // 6. Only final words are counted, with smart_format on, the same socket call as spike/spike.mjs.
 //    Each clip is sent once at the speed of speech. No clip is run again or left out.
+//
+// RUN HISTORY. The first full run (2026-12-24, in docs/PROOF.md) showed two bugs in the counting, not in the flag rules:
+// "$4.50" for "four fifty" was counted as a mishearing though it is formatting, and "Mania 1114" for
+// "room eighty at eleven fourteen" lined 1114 up against the wrong words. Both are fixed in lib/score.ts with tests.
+// The flag rules in lib/risk.ts were not touched. The numbers on the page come from a fresh run made after the fix.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { scoreClip } from '../lib/score.ts';
 
@@ -85,19 +92,23 @@ function listen(token, audio) {
   });
 }
 
-const blank = () => ({ clips: 0, items: 0, misheard: 0, caught: 0, missed: 0, right: 0, rightFlagged: 0, otherFlags: 0, words: 0, flags: 0 });
+const blank = () => ({ clips: 0, items: 0, misheard: 0, caught: 0, missed: 0, right: 0, rightFlagged: 0, otherFlags: 0, words: 0, flags: 0, asNumber: 0, asNumberCaught: 0, lost: 0, lostCaught: 0 });
 const add = (t, s, got) => {
   t.clips++; t.words += got.words; t.flags += got.flags; t.otherFlags += got.otherFlags;
   for (const i of got.items) {
     t.items++;
     if (i.right) { t.right++; if (i.flagged) t.rightFlagged++; }
-    else { t.misheard++; if (i.flagged) t.caught++; else t.missed++; }
+    else {
+      t.misheard++; if (i.flagged) t.caught++; else t.missed++;
+      if (i.asNumber) { t.asNumber++; if (i.flagged) t.asNumberCaught++; } else { t.lost++; if (i.flagged) t.lostCaught++; }
+    }
   }
 };
 const total = blank();
 const byLevel = Object.fromEntries(levels.map((l) => [l, blank()]));
 const byKind = {};
 const mishearings = [];
+const clips = [];
 const lags = [];
 const scores = { right: [], misheard: [] };
 const when = new Date();
@@ -117,8 +128,9 @@ for (const level of levels) {
       k.items++;
       if (i.right) { if (i.flagged) k.rightFlagged++; } else { k.misheard++; if (i.flagged) k.caught++; else k.missed++; }
       if (i.kind !== 'unit' && i.kind !== 'negation' && i.score !== null) scores[i.right ? 'right' : 'misheard'].push(i.score);
-      if (!i.right) mishearings.push({ level, clip: clip.id, kind: i.kind, said: i.said, heard: i.heard, flagged: i.flagged, score: i.score });
+      if (!i.right) mishearings.push({ level, clip: clip.id, kind: i.kind, said: i.said, heard: i.heard, asNumber: i.asNumber, flagged: i.flagged, score: i.score });
     }
+    clips.push({ level, clip: clip.id, said: clip.text, heard: heard.map((w) => w.text).join(' ') });
     const wrong = got.items.filter((i) => !i.right);
     console.log(`${clip.id} said:  ${clip.text}`);
     console.log(`   heard: ${heard.map((w) => w.text).join(' ') || '(nothing)'}`);
@@ -137,6 +149,7 @@ const results = {
   total,
   byKind,
   mishearings,
+  clips,
   numberScores: { right: scores.right.length, rightMean: mean(scores.right), misheard: scores.misheard.length, misheardMean: mean(scores.misheard) },
   lagMs: { median: Math.round(sorted[Math.floor(sorted.length / 2)]), worst: Math.round(sorted[sorted.length - 1]), updates: sorted.length },
 };
@@ -146,6 +159,7 @@ console.log('\n--- Scoreboard ---');
 const line = (name, t) => console.log(`${name}: ${t.clips} clips, ${t.items} risky items, ${t.misheard} misheard (${t.caught} flagged, ${t.missed} not flagged), ${t.rightFlagged} of ${t.right} right ones flagged too, ${t.otherFlags} flags on other words, ${t.flags} of ${t.words} words flagged (${((t.flags / t.words) * 100).toFixed(1)}%)`);
 for (const l of levels) line(l, byLevel[l]);
 line('total', total);
+console.log(`Of the ${total.misheard} misheard: ${total.asNumber} printed as another number (${total.asNumberCaught} flagged), ${total.lost} dropped or printed as a plain word (${total.lostCaught} flagged)`);
 for (const [k, v] of Object.entries(byKind)) console.log(`${k}: ${v.items} items, ${v.misheard} misheard (${v.caught} flagged, ${v.missed} not flagged), ${v.rightFlagged} right ones flagged too`);
 console.log(`Speech score of numbers, times and doses: ${results.numberScores.right} heard right, mean ${results.numberScores.rightMean}; ${results.numberScores.misheard} misheard, mean ${results.numberScores.misheardMean}`);
 console.log(`Caption lag behind the audio: median ${results.lagMs.median} ms, worst ${results.lagMs.worst} ms, over ${results.lagMs.updates} updates`);
