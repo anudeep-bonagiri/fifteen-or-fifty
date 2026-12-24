@@ -363,7 +363,10 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
                   You settled {picks.length} words{seconds !== null && <> in <b>{seconds.toFixed(1)}</b> seconds</>}. Nobody had to say it twice.
                 </p>
                 <p className="box tiny">
-                  {facts.pairs} sound-alike pairs. {facts.playFlags} flags in {facts.playWords.toLocaleString('en-US')} words of a play. 40 clip scoreboard: No results yet.
+                  {facts.pairs} sound-alike pairs. {facts.playFlags} flags in {facts.playWords.toLocaleString('en-US')} words of a play.{' '}
+                  {facts.scoreboard
+                    ? `${facts.scoreboard.total.clips} synthetic test clips: ${facts.scoreboard.total.misheard} risky words misheard, ${facts.scoreboard.total.caught} flagged, ${facts.scoreboard.total.missed} missed.`
+                    : 'Scoreboard: no results yet.'}
                 </p>
                 <p className="acts">
                   <button className="chip" onClick={again}>Again</button>

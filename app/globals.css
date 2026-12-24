@@ -25,6 +25,10 @@ a.chip { text-decoration: underline; text-underline-offset: 3px; }
 .chip:active { scale: 0.97; }
 .chip[disabled] { color: #a9b8ba; cursor: not-allowed; }
 .chip[aria-pressed='true'] { background: #fff; color: var(--ink); }
+.chip.go { min-height: 48px; padding: 0 14px; border: 2px solid #fff; font-size: 16px; font-weight: 700; word-spacing: 0; }
+.chip.go[disabled] { border-color: #a9b8ba; }
+.box.on { background: #fff; color: var(--ink); }
+.soft { opacity: 0.65; }
 
 /* The scene */
 .scene { position: relative; height: 100svh; min-height: 540px; overflow: hidden; container-type: size; background: var(--paper); --m: 24px; --strip: 128px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
@@ -176,6 +180,13 @@ textarea { width: 100%; padding: 10px 12px; border: 3px solid var(--ink); border
 .flag:active { scale: 0.97; }
 .okword { display: inline-block; padding: 0 0.35em; background: var(--green); color: var(--ink); line-height: 1.5; }
 .okword small { font-size: 0.5em; font-weight: 500; }
+.boardwrap { max-width: 100%; overflow-x: auto; }
+.board { border-collapse: collapse; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; }
+.board th, .board td { padding: 0.35em 0.7em; text-align: right; font-variant-numeric: tabular-nums; }
+.board th { font-weight: 700; }
+.board th:first-child { text-align: left; }
+.board thead th { border-bottom: 2px solid var(--teal); vertical-align: bottom; }
+.misses { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .more summary { cursor: pointer; }
 .more[open] summary { margin-bottom: 4px; }
 

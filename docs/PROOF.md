@@ -106,3 +106,50 @@ Speech score of numbers, times and doses: 103 heard right, mean 0.946; 14 mishea
 Caption lag behind the audio: median -3 ms, worst 1828 ms, over 294 updates
 PASS: every clip went through the live socket once. Wrote data/results.json.
 ```
+
+## 2026-12-24 02:14 PASS command: `node scripts/scoreboard.mjs`
+Commit: 62b437c
+Exit 0 in 336 s
+```
+20 sentences at 3 noise levels. Voices and noise are synthetic. Model nova-3.
+== quiet: noise -18 dB against the voice ==
+01 said:  Take fifteen milligrams at nine thirty, and you can't skip a dose.
+   heard: Take fifteen milligrams at nine thirty, and you can't skip a dose.
+   all items heard right
+02 said:  Take fifty milligrams at eight fifteen, and you can eat first.
+   heard: Take fifty milligrams at eight fifteen. And you can eat first.
+   all items heard right
+[158 lines left out]
+15 said:  Your total is thirteen dollars, due by three fifty, and you can't pay in cash.
+   heard: Totaling $38.250 and up the
+   MISHEARD "thirteen" as "(nothing)", NOT flagged; MISHEARD "three fifty" as "$38.250", NOT flagged; MISHEARD "can't" as "(nothing)", NOT flagged
+16 said:  Take forty five micrograms at eight forty, and you can have water.
+   heard: Take forty five micrograms. It takes forty, and you can add water.
+   MISHEARD "eight forty" as "takes forty,", flagged
+17 said:  Bus sixteen leaves at twelve fifteen, and you can't stand at the front.
+   heard: (nothing)
+   MISHEARD "sixteen" as "(nothing)", NOT flagged; MISHEARD "twelve fifteen" as "(nothing)", NOT flagged; MISHEARD "can't" as "(nothing)", NOT flagged
+18 said:  Weigh out nineteen grams at five thirty, and you can add ice.
+   heard: Way of 19 family five first quarter in Nevada.
+   MISHEARD "grams" as "(nothing)", NOT flagged; MISHEARD "five thirty" as "five", NOT flagged; MISHEARD "can" as "quarter", NOT flagged
+19 said:  The class is in room eighty at eleven fourteen, and you can't bring food.
+   heard: The classes in for the last four years and has granted
+   MISHEARD "eighty" as "(nothing)", NOT flagged; MISHEARD "eleven fourteen" as "last four", flagged; MISHEARD "can't" as "and", NOT flagged
+20 said:  Give thirty milliliters every eight hours, starting at two fifty, and she can eat.
+   heard: Give thirty minutes, and then we'll take hours, not seeing the two people
+   MISHEARD "milliliters" as "then", NOT flagged; MISHEARD "eight" as "take", NOT flagged; MISHEARD "two fifty" as "two", NOT flagged; MISHEARD "can" as "(nothing)", NOT flagged
+--- Scoreboard ---
+quiet: 20 clips, 71 risky items, 2 misheard (0 flagged, 2 not flagged), 43 of 69 right ones flagged too, 1 flags on other words, 47 of 244 words flagged (19.3%)
+cafe: 20 clips, 71 risky items, 7 misheard (0 flagged, 7 not flagged), 43 of 64 right ones flagged too, 1 flags on other words, 49 of 242 words flagged (20.2%)
+loud: 20 clips, 71 risky items, 23 misheard (5 flagged, 18 not flagged), 33 of 48 right ones flagged too, 2 flags on other words, 45 of 220 words flagged (20.5%)
+total: 60 clips, 213 risky items, 32 misheard (5 flagged, 27 not flagged), 119 of 181 right ones flagged too, 4 flags on other words, 141 of 706 words flagged (20.0%)
+Of the 32 misheard: 11 printed as another number (5 flagged), 21 dropped or printed as a plain word (0 flagged)
+dose: 30 items, 0 misheard (0 flagged, 0 not flagged), 27 right ones flagged too
+unit: 30 items, 4 misheard (0 flagged, 4 not flagged), 18 right ones flagged too
+time: 60 items, 9 misheard (4 flagged, 5 not flagged), 49 right ones flagged too
+negation: 60 items, 10 misheard (0 flagged, 10 not flagged), 1 right ones flagged too
+number: 33 items, 9 misheard (1 flagged, 8 not flagged), 24 right ones flagged too
+Speech score of numbers, times and doses: 105 heard right, mean 0.944; 12 misheard, mean 0.613
+Caption lag behind the audio: median -18 ms, worst 1836 ms, over 294 updates
+PASS: every clip went through the live socket once. Wrote data/results.json.
+```

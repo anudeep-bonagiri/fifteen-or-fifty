@@ -90,13 +90,25 @@ export function sceneRounds(): Round[] {
     });
 }
 
-export type Facts = { tableWords: number; pairs: number; playWords: number; playFlags: number; scoreboard: string | null };
+// One row of the scoreboard, as scripts/scoreboard.mjs counts it. The counting rule is at the top of that script.
+export type Tally = { clips: number; items: number; misheard: number; caught: number; missed: number; right: number; rightFlagged: number; otherFlags: number; words: number; flags: number; asNumber: number; asNumberCaught: number; lost: number; lostCaught: number };
+export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; flagged: boolean; score: number | null };
+export type Scoreboard = {
+  when: string;
+  model: string;
+  sentences: number;
+  levels: Record<string, Tally & { noiseDb: number }>;
+  total: Tally;
+  byKind: Record<string, { items: number; misheard: number; caught: number; missed: number; rightFlagged: number }>;
+  mishearings: Mishearing[];
+};
+export type Facts = { tableWords: number; pairs: number; playWords: number; playFlags: number; scoreboard: Scoreboard | null };
 export function facts(): Facts {
   const entries = Object.values(SOUNDALIKE);
   const raw = read('data/talk/earnest.txt');
   const words = toWords(raw.slice(raw.indexOf('*** START'), raw.indexOf('*** END')));
-  // The 40 clip scoreboard has no results file yet. When data/results.json exists the page can read it here.
-  const scoreboard = existsSync(path.join(root, 'data/results.json')) ? read('data/results.json') : null;
+  // Written by `npm run scoreboard`. With no file the page says there are no results.
+  const scoreboard = existsSync(path.join(root, 'data/results.json')) ? (JSON.parse(read('data/results.json')) as Scoreboard) : null;
   return {
     tableWords: entries.length,
     pairs: entries.reduce((n, e) => n + e.partners.length, 0) / 2,

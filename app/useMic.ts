@@ -1,0 +1,166 @@
+'use client';
+// Live captions from the visitor's mic. The sound goes from the browser straight to Deepgram's listen socket,
+// opened with a short-lived token from /api/token (the same call that passed in spike/spike.mjs).
+// Nothing is stored: the words live in this page's memory and go when it closes.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Word } from '../lib/risk.ts';
+
+export type MicState = 'off' | 'asking' | 'connecting' | 'listening';
+// Why the mic is off, when it is off for a reason worth saying.
+export type MicNote = 'refused' | 'nomic' | 'notoken' | 'limit' | 'closed' | 'timeout' | 'hidden' | 'stopped';
+export const MIC_SECONDS = 60;
+
+// Runs on the audio thread. Turns mic sound into 16-bit samples and hands them over about ten times a second.
+// Kept as text and loaded from memory, so it works wherever the page is served from.
+const PCM_WORKLET = `
+class Pcm extends AudioWorkletProcessor {
+  constructor() { super(); this.buf = new Int16Array(Math.round(sampleRate / 10)); this.n = 0; }
+  process(inputs) {
+    const ch = inputs[0] && inputs[0][0];
+    if (!ch) return true;
+    for (let i = 0; i < ch.length; i++) {
+      const s = Math.max(-1, Math.min(1, ch[i]));
+      this.buf[this.n++] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      if (this.n === this.buf.length) { this.port.postMessage(this.buf.buffer.slice(0)); this.n = 0; }
+    }
+    return true;
+  }
+}
+registerProcessor('pcm', Pcm);`;
+
+type Session = { stream?: MediaStream; ctx?: AudioContext; ws?: WebSocket; timers: number[] };
+type DgWord = { word: string; punctuated_word?: string; confidence: number };
+
+export function useMic() {
+  const [state, setState] = useState<MicState>('off');
+  const [note, setNote] = useState<MicNote | null>(null);
+  const [finals, setFinals] = useState<Word[]>([]);
+  const [interim, setInterim] = useState<Word[]>([]);
+  const [left, setLeft] = useState(MIC_SECONDS);
+  const live = useRef<Session | null>(null);
+
+  // Releases the mic and closes the socket. Safe to call twice.
+  const stop = useCallback((why: MicNote | null = 'stopped') => {
+    const s = live.current;
+    if (!s) return;
+    live.current = null;
+    s.timers.forEach((t) => window.clearTimeout(t));
+    s.stream?.getTracks().forEach((t) => t.stop());
+    void s.ctx?.close().catch(() => {});
+    if (s.ws) {
+      s.ws.onclose = s.ws.onerror = s.ws.onmessage = null;
+      if (s.ws.readyState === WebSocket.OPEN) s.ws.send(JSON.stringify({ type: 'CloseStream' }));
+      s.ws.close();
+    }
+    setInterim([]);
+    setState('off');
+    setNote(why);
+  }, []);
+
+  const start = useCallback(async () => {
+    if (live.current) return;
+    const s: Session = { timers: [] };
+    live.current = s;
+    const mine = () => live.current === s;
+    setNote(null);
+    setFinals([]);
+    setInterim([]);
+    setLeft(MIC_SECONDS);
+    setState('asking');
+
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext || !window.AudioWorkletNode) return stop('nomic');
+    // Made inside the press, so the browser lets it run. 16 kHz is what the test clips used; a browser may pick its own rate.
+    try {
+      s.ctx = new AudioContext({ sampleRate: 16000 });
+    } catch {
+      s.ctx = new AudioContext();
+    }
+    try {
+      s.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      const name = e instanceof DOMException ? e.name : '';
+      return mine() ? stop(name === 'NotAllowedError' || name === 'SecurityError' ? 'refused' : 'nomic') : undefined;
+    }
+    if (!mine()) return s.stream.getTracks().forEach((t) => t.stop());
+    setState('connecting');
+
+    // Sound heard while the socket is still opening is held for a few seconds, so the first words are not lost.
+    const held: ArrayBuffer[] = [];
+    try {
+      const code = URL.createObjectURL(new Blob([PCM_WORKLET], { type: 'application/javascript' }));
+      await s.ctx.audioWorklet.addModule(code).finally(() => URL.revokeObjectURL(code));
+      if (!mine()) return;
+      const node = new AudioWorkletNode(s.ctx, 'pcm');
+      node.port.onmessage = (ev: MessageEvent<ArrayBuffer>) => {
+        if (s.ws?.readyState === WebSocket.OPEN) s.ws.send(ev.data);
+        else if (held.length < 50) held.push(ev.data);
+      };
+      s.ctx.createMediaStreamSource(s.stream).connect(node);
+      void s.ctx.resume();
+    } catch {
+      return mine() ? stop('nomic') : undefined;
+    }
+
+    // The token lasts 30 seconds, so it is asked for only now, right before the socket opens.
+    let token = '';
+    try {
+      const res = await fetch('/api/token', { method: 'POST' });
+      if (!mine()) return;
+      if (res.status === 429) return stop('limit');
+      if (!res.ok) return stop('notoken');
+      token = (await res.json()).access_token ?? '';
+    } catch {
+      return mine() ? stop('notoken') : undefined;
+    }
+    if (!mine()) return;
+    if (!token) return stop('notoken');
+
+    const url = 'wss://api.deepgram.com/v1/listen?model=nova-3&language=en&encoding=linear16'
+      + `&sample_rate=${s.ctx.sampleRate}&interim_results=true&smart_format=true`;
+    const ws = new WebSocket(url, ['bearer', token]);
+    ws.binaryType = 'arraybuffer';
+    s.ws = ws;
+    ws.onopen = () => {
+      if (!mine()) return;
+      held.splice(0).forEach((b) => ws.send(b));
+      setState('listening');
+      const end = Date.now() + MIC_SECONDS * 1000;
+      const tick = () => {
+        if (!mine()) return;
+        const secs = Math.ceil((end - Date.now()) / 1000);
+        if (secs <= 0) return stop('timeout');
+        setLeft(secs);
+        s.timers.push(window.setTimeout(tick, 250));
+      };
+      tick();
+    };
+    ws.onmessage = (ev) => {
+      if (!mine() || typeof ev.data !== 'string') return;
+      const msg = JSON.parse(ev.data);
+      if (msg.type !== 'Results') return;
+      const got: Word[] = ((msg.channel?.alternatives?.[0]?.words ?? []) as DgWord[])
+        .map((w) => ({ text: w.punctuated_word ?? w.word, confidence: w.confidence }));
+      // Only final words are kept and flagged, so a flag does not come and go.
+      if (msg.is_final) {
+        if (got.length) setFinals((f) => [...f, ...got]);
+        setInterim([]);
+      } else setInterim(got);
+    };
+    ws.onerror = () => mine() && stop('closed');
+    ws.onclose = () => mine() && stop('closed');
+  }, [stop]);
+
+  useEffect(() => {
+    const onHide = () => document.hidden && stop('hidden');
+    const onLeave = () => stop('hidden');
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onLeave);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onLeave);
+      stop(null);
+    };
+  }, [stop]);
+
+  return { state, note, finals, interim, left, start, stop };
+}
