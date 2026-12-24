@@ -1,0 +1,16 @@
+{
+  "note": "Synthetic test clips. Each sentence is read by a macOS voice and mixed with synthetic cafe noise (four other macOS voices talking at once, plus pink noise). No real person is recorded.",
+  "levels": { "quiet": -18, "cafe": -8, "loud": -2 },
+  "clips": [
+    { "id": "01", "voice": "Samantha", "text": "Take fifteen milligrams at nine thirty, and you can't skip a dose.", "numbers": ["15", "9:30"], "negation": "can't" },
+    { "id": "02", "voice": "Daniel", "text": "Take fifty milligrams at eight fifteen, and you can eat first.", "numbers": ["50", "8:15"], "negation": "can" },
+    { "id": "03", "voice": "Karen", "text": "The bus leaves at seven thirteen from gate thirty, and you can't bring a bike.", "numbers": ["7:13", "30"], "negation": "can't" },
+    { "id": "04", "voice": "Moira", "text": "You owe eighteen dollars by four fifty, and you can pay by card.", "numbers": ["18", "4:50"], "negation": "can" },
+    { "id": "05", "voice": "Rishi", "text": "Give eighty units of insulin at six forty, and she can't have sugar.", "numbers": ["80", "6:40"], "negation": "can't" },
+    { "id": "06", "voice": "Samantha", "text": "Room fourteen opens at ten fifteen, and you can wait inside.", "numbers": ["14", "10:15"], "negation": "can" },
+    { "id": "07", "voice": "Daniel", "text": "Your appointment is in forty minutes, at two thirty, and you can't be late.", "numbers": ["40", "2:30"], "negation": "can't" },
+    { "id": "08", "voice": "Karen", "text": "Take sixteen micrograms at five fifty, and you can drive after.", "numbers": ["16", "5:50"], "negation": "can" },
+    { "id": "09", "voice": "Moira", "text": "The train is on platform nineteen at three fourteen, and you can't change seats.", "numbers": ["19", "3:14"], "negation": "can't" },
+    { "id": "10", "voice": "Rishi", "text": "Set the oven to seventy degrees until one thirteen, and you can open the door.", "numbers": ["70", "1:13"], "negation": "can" }
+  ]
+}

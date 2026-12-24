@@ -24,3 +24,6 @@ docs/judge.json
 docs/PLACE.md
 docs/DEV_TEMPLATE.md
 docs/facts.json
+clips/out/
+.next/
+next-env.d.ts

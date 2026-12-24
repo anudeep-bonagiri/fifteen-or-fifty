@@ -1,0 +1,45 @@
+#!/bin/sh
+# Makes the synthetic test clips: macOS voices mixed with synthetic cafe noise.
+# Output: clips/out/<level>/<id>.wav, 16 kHz mono 16-bit. Run: npm run clips
+set -eu
+cd "$(dirname "$0")/.."
+OUT=clips/out
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$OUT"
+
+# Cafe noise: four voices talking over each other, plus pink noise for the room.
+say -v Fred -o "$TMP/b1.aiff" "I told her we should meet on Thursday but she said the weekend was better for everyone, so now we are looking at Sunday afternoon near the park."
+say -v Kathy -o "$TMP/b2.aiff" "Could I get a large coffee with oat milk and one of those almond pastries, and maybe a glass of water as well, thank you so much."
+say -v Ralph -o "$TMP/b3.aiff" "The game last night went to overtime and nobody could believe the final score, honestly it was the best match of the whole season."
+say -v Albert -o "$TMP/b4.aiff" "My sister is moving to a new flat next month and she asked whether we could help carry the boxes up the stairs on Saturday morning."
+ffmpeg -v error -y \
+  -stream_loop 3 -i "$TMP/b1.aiff" -stream_loop 3 -i "$TMP/b2.aiff" \
+  -stream_loop 3 -i "$TMP/b3.aiff" -stream_loop 3 -i "$TMP/b4.aiff" \
+  -f lavfi -i "anoisesrc=color=pink:amplitude=0.25:seed=15" \
+  -filter_complex "[1]adelay=700[b];[2]adelay=1500[c];[3]adelay=2300[d];[0][b][c][d][4]amix=inputs=5:duration=shortest:normalize=0,loudnorm=I=-20[n]" \
+  -map "[n]" -t 20 -ar 16000 -ac 1 "$TMP/noise.wav"
+
+node -e '
+const s = JSON.parse(require("fs").readFileSync("clips/sentences.json", "utf8"));
+for (const c of s.clips) console.log([c.id, c.voice, c.text].join("\t"));
+' > "$TMP/list.tsv"
+LEVELS=$(node -e '
+const s = JSON.parse(require("fs").readFileSync("clips/sentences.json", "utf8"));
+console.log(Object.entries(s.levels).map(([k, v]) => k + ":" + v).join(" "));
+')
+
+while IFS="$(printf '\t')" read -r id voice text; do
+  say -v "$voice" -o "$TMP/$id.aiff" "$text"
+  ffmpeg -v error -y -i "$TMP/$id.aiff" -af "loudnorm=I=-20,apad=pad_dur=0.6" -ar 16000 -ac 1 "$TMP/$id.wav" </dev/null
+  for pair in $LEVELS; do
+    level=${pair%%:*}
+    gain=${pair##*:}
+    mkdir -p "$OUT/$level"
+    # gain is the noise level in dB relative to the voice
+    ffmpeg -v error -y -i "$TMP/$id.wav" -i "$TMP/noise.wav" \
+      -filter_complex "[1]volume=${gain}dB[n];[0][n]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[o]" \
+      -map "[o]" -ar 16000 -ac 1 -c:a pcm_s16le "$OUT/$level/$id.wav" </dev/null
+  done
+done < "$TMP/list.tsv"
+echo "made $(find "$OUT" -name '*.wav' | wc -l | tr -d ' ') clips in $OUT"
