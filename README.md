@@ -12,7 +12,7 @@ This is an educational prototype. It is not a medical device. This file describe
 
 - **The first screen.** Two big slabs, 15 and 50. Tap one and it lands in a sample caption as confirmed by speaker. Two more questions follow, and any answer can be tapped again to change it. It needs no key and no mic.
 - **Test clips.** Three saved runs with a computer voice over made-up cafe noise: a wrong gate, a line that is too noisy, and one the page misses.
-- **The card.** Tap a marked word and the page shows the sentence with a blank in it, like "Take ___ milligrams", so the speaker knows which word is meant.
+- **The card.** Tap a marked word and the page shows the sentence with a blank in it, like "from gate ___ and you", so the speaker knows which word is meant.
   - With sound-alikes to offer, there are big buttons, up to three, and "Something else".
   - With none, it asks "Did you say 63?" with "Yes, 63" and "No, I said something else". That opens a keypad for numbers and a text box for words.
   - Back, Escape and the phone's Back button close it. Every green answer can be changed or undone.
@@ -21,7 +21,7 @@ This is an educational prototype. It is not a medical device. This file describe
 - **Five minutes at a time.** Near the end the page offers "Keep listening". Starting again keeps every line and answer. The mic also stops on Stop, when the page is hidden, and on any error.
 - **The key stays on the server.** [app/api/token/route.ts](app/api/token/route.ts) mints a short-lived token for each start and each five minutes more: at most 5 in ten minutes and 12 in a day for one visitor. The count is kept in memory by each server copy, and the browser is what ends the five minutes, so a spending cap on the key is still the real limit. With no key the page hides the mic section.
 - **The sound-alike table.** `npm run table` builds it from the public CMU pronouncing dictionary. It holds 81 words. Compared sound by sound they make 21 number pairs like fifteen and fifty, 13 pairs like can and can't, and 6 pairs of units.
-- **The tests.** `npm test` runs 43 tests. `npm run stream-walk` drives the live captions at phone size with a fake speech service and no key: words that arrive while a card is open, sound sent again after an answer, a repeat, a restart. `npm run mic-walk` does the live path with a fake microphone and the real service.
+- **The tests.** `npm test` runs 44 tests. `npm run stream-walk` drives the live captions at phone size with a fake speech service and no key: words that arrive while a card is open, sound sent again after an answer, a repeat, a restart. `npm run mic-walk` does the live path with a fake microphone and the real service.
 - **Synthetic test clips.** `npm run clips` makes the first 60, `-- new` the next 60 and `-- fresh` the last 60, with macOS voices and made-up noise. No real person is recorded.
 
 ## The flag rule
