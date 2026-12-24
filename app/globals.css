@@ -129,7 +129,9 @@ body { margin: 0; font-family: var(--display); font-weight: 700; color: #fff; ba
   .brand { top: 20px; font-size: 16px; }
   .brand span { display: inline; }
   .cap { width: fit-content; padding: 0.2em 0.8em 14px; }
-  .ask { flex-direction: row; align-items: flex-end; }
+  /* The line under the question sits beside it when it fits whole, and under it when it does not. */
+  .ask { flex-flow: row wrap; align-items: flex-end; }
+  .ask .line { white-space: nowrap; }
   .slabs { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 24px; }
   .strip .chip, .strip .main { flex: none; min-height: 56px; padding: 0 20px; }
   .strip .main { padding: 0 32px; font-size: 20px; }
