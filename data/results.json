@@ -654,5 +654,882 @@
    "worst": 1869,
    "updates": 294
   }
- }
+ },
+ "new": {
+  "title": "60 new clips, sent once",
+  "when": "2026-12-24T20:06:39.182Z",
+  "model": "nova-3",
+  "note": "Synthetic macOS voices over synthetic cafe noise. No real person. Each clip sent once, live, through the Deepgram listen socket.",
+  "sentences": 20,
+  "total": {
+   "clips": 60,
+   "words": 839,
+   "items": 204,
+   "misheard": 52,
+   "asNumber": 15,
+   "nothing": 13,
+   "right": 152,
+   "rules": {
+    "first": {
+     "caught": 8,
+     "inPlace": 7,
+     "besideHole": 1,
+     "byLine": 0,
+     "missed": 44,
+     "rightFlagged": 95,
+     "flags": 121,
+     "falseFlags": 105,
+     "flaggedWords": 121
+    },
+    "now": {
+     "caught": 34,
+     "inPlace": 11,
+     "besideHole": 2,
+     "byLine": 21,
+     "missed": 18,
+     "rightFlagged": 53,
+     "flags": 108,
+     "falseFlags": 59,
+     "flaggedWords": 254
+    }
+   }
+  },
+  "levels": {
+   "quiet": {
+    "noiseDb": -18,
+    "clips": 20,
+    "words": 288,
+    "items": 68,
+    "misheard": 3,
+    "asNumber": 0,
+    "nothing": 0,
+    "right": 65,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 3,
+      "rightFlagged": 41,
+      "flags": 44,
+      "falseFlags": 44,
+      "flaggedWords": 44
+     },
+     "now": {
+      "caught": 1,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 2,
+      "rightFlagged": 12,
+      "flags": 20,
+      "falseFlags": 18,
+      "flaggedWords": 25
+     }
+    }
+   },
+   "cafe": {
+    "noiseDb": -8,
+    "clips": 20,
+    "words": 290,
+    "items": 68,
+    "misheard": 10,
+    "asNumber": 5,
+    "nothing": 0,
+    "right": 58,
+    "rules": {
+     "first": {
+      "caught": 3,
+      "inPlace": 3,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 7,
+      "rightFlagged": 36,
+      "flags": 44,
+      "falseFlags": 40,
+      "flaggedWords": 44
+     },
+     "now": {
+      "caught": 4,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 3,
+      "missed": 6,
+      "rightFlagged": 23,
+      "flags": 41,
+      "falseFlags": 26,
+      "flaggedWords": 66
+     }
+    }
+   },
+   "loud": {
+    "noiseDb": -2,
+    "clips": 20,
+    "words": 261,
+    "items": 68,
+    "misheard": 39,
+    "asNumber": 10,
+    "nothing": 13,
+    "right": 29,
+    "rules": {
+     "first": {
+      "caught": 5,
+      "inPlace": 4,
+      "besideHole": 1,
+      "byLine": 0,
+      "missed": 34,
+      "rightFlagged": 18,
+      "flags": 33,
+      "falseFlags": 21,
+      "flaggedWords": 33
+     },
+     "now": {
+      "caught": 29,
+      "inPlace": 9,
+      "besideHole": 2,
+      "byLine": 18,
+      "missed": 10,
+      "rightFlagged": 18,
+      "flags": 47,
+      "falseFlags": 15,
+      "flaggedWords": 163
+     }
+    }
+   }
+  },
+  "byKind": {
+   "dose": {
+    "items": 24,
+    "misheard": 3,
+    "right": 21,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 3,
+      "rightFlagged": 17,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 1,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 1,
+      "missed": 2,
+      "rightFlagged": 4,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "unit": {
+    "items": 24,
+    "misheard": 8,
+    "right": 16,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 8,
+      "rightFlagged": 7,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 5,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 4,
+      "missed": 3,
+      "rightFlagged": 6,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "time": {
+    "items": 60,
+    "misheard": 16,
+    "right": 44,
+    "rules": {
+     "first": {
+      "caught": 6,
+      "inPlace": 6,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 10,
+      "rightFlagged": 42,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 10,
+      "inPlace": 4,
+      "besideHole": 0,
+      "byLine": 6,
+      "missed": 6,
+      "rightFlagged": 26,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "negation": {
+    "items": 60,
+    "misheard": 18,
+    "right": 42,
+    "rules": {
+     "first": {
+      "caught": 1,
+      "inPlace": 0,
+      "besideHole": 1,
+      "byLine": 0,
+      "missed": 17,
+      "rightFlagged": 0,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 12,
+      "inPlace": 4,
+      "besideHole": 1,
+      "byLine": 7,
+      "missed": 6,
+      "rightFlagged": 2,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "number": {
+    "items": 36,
+    "misheard": 7,
+    "right": 29,
+    "rules": {
+     "first": {
+      "caught": 1,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 6,
+      "rightFlagged": 29,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 6,
+      "inPlace": 2,
+      "besideHole": 1,
+      "byLine": 3,
+      "missed": 1,
+      "rightFlagged": 15,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   }
+  },
+  "mishearings": [
+   {
+    "level": "quiet",
+    "clip": "23",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "millimeters",
+    "asNumber": false,
+    "score": 0.9395,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "quiet",
+    "clip": "32",
+    "kind": "number",
+    "said": "fifty",
+    "heard": "quickly",
+    "asNumber": false,
+    "score": 0.6621,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "quiet",
+    "clip": "40",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "can",
+    "asNumber": false,
+    "score": 0.999,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "23",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "millimeters",
+    "asNumber": false,
+    "score": 0.957,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "25",
+    "kind": "time",
+    "said": "nine fifty",
+    "heard": "09:15.",
+    "asNumber": true,
+    "score": 0.9177,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "28",
+    "kind": "unit",
+    "said": "units",
+    "heard": "weeks",
+    "asNumber": false,
+    "score": 0.4731,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "cafe",
+    "clip": "28",
+    "kind": "negation",
+    "said": "can",
+    "heard": "an",
+    "asNumber": false,
+    "score": 0.5747,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "cafe",
+    "clip": "29",
+    "kind": "time",
+    "said": "five fifteen",
+    "heard": "05/15,",
+    "asNumber": true,
+    "score": 0.9917,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "32",
+    "kind": "number",
+    "said": "fifty",
+    "heard": "15",
+    "asNumber": true,
+    "score": 0.8125,
+    "first": "word",
+    "now": "line"
+   },
+   {
+    "level": "cafe",
+    "clip": "36",
+    "kind": "time",
+    "said": "three forty",
+    "heard": "three forties.",
+    "asNumber": true,
+    "score": 0.7268,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "37",
+    "kind": "time",
+    "said": "nine fourteen",
+    "heard": "line 14.",
+    "asNumber": true,
+    "score": 0.7729,
+    "first": "word",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "38",
+    "kind": "negation",
+    "said": "can",
+    "heard": "a",
+    "asNumber": false,
+    "score": 0.604,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "40",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "and",
+    "asNumber": false,
+    "score": 0.8906,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "21",
+    "kind": "dose",
+    "said": "eighteen",
+    "heard": "seen",
+    "asNumber": false,
+    "score": 0.4609,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "21",
+    "kind": "unit",
+    "said": "milligrams",
+    "heard": "military",
+    "asNumber": false,
+    "score": 0.9028,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "21",
+    "kind": "time",
+    "said": "ten forty",
+    "heard": "10/04",
+    "asNumber": true,
+    "score": 0.4095,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "21",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "beside",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "22",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "missing.",
+    "asNumber": false,
+    "score": 0.4669,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "23",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "millimeters",
+    "asNumber": false,
+    "score": 0.9707,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "23",
+    "kind": "time",
+    "said": "three thirteen",
+    "heard": "Me 13.",
+    "asNumber": true,
+    "score": 0.1305,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "23",
+    "kind": "negation",
+    "said": "can",
+    "heard": "studs",
+    "asNumber": false,
+    "score": 0.8281,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "24",
+    "kind": "time",
+    "said": "six fifty",
+    "heard": "6",
+    "asNumber": true,
+    "score": 0.9634,
+    "first": "word",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "24",
+    "kind": "negation",
+    "said": "can",
+    "heard": "in",
+    "asNumber": false,
+    "score": 0.3496,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "25",
+    "kind": "time",
+    "said": "nine fifty",
+    "heard": "night 15,",
+    "asNumber": true,
+    "score": 0.708,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "25",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "come",
+    "asNumber": false,
+    "score": 0.8164,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "26",
+    "kind": "time",
+    "said": "two fifteen",
+    "heard": "two",
+    "asNumber": true,
+    "score": 0.2629,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "26",
+    "kind": "negation",
+    "said": "can",
+    "heard": "flavors.",
+    "asNumber": false,
+    "score": 0.4204,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "27",
+    "kind": "number",
+    "said": "seventy",
+    "heard": "Zemite",
+    "asNumber": false,
+    "score": 0.5012,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "28",
+    "kind": "dose",
+    "said": "twelve",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "28",
+    "kind": "unit",
+    "said": "units",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "28",
+    "kind": "time",
+    "said": "twelve forty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "28",
+    "kind": "negation",
+    "said": "can",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "29",
+    "kind": "number",
+    "said": "sixty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "29",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "come",
+    "asNumber": false,
+    "score": 0.2983,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "30",
+    "kind": "number",
+    "said": "eighty",
+    "heard": "86",
+    "asNumber": true,
+    "score": 0.6812,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "30",
+    "kind": "negation",
+    "said": "can",
+    "heard": "to",
+    "asNumber": false,
+    "score": 0.5171,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "31",
+    "kind": "unit",
+    "said": "micrograms",
+    "heard": "grams",
+    "asNumber": false,
+    "score": 0.3894,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "31",
+    "kind": "time",
+    "said": "one thirty",
+    "heard": "one turtle",
+    "asNumber": true,
+    "score": 0.6509,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "32",
+    "kind": "number",
+    "said": "fifty",
+    "heard": "these",
+    "asNumber": false,
+    "score": 0.7222,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "32",
+    "kind": "time",
+    "said": "eight thirteen",
+    "heard": "one in.",
+    "asNumber": true,
+    "score": 0.3276,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "32",
+    "kind": "negation",
+    "said": "can",
+    "heard": "them",
+    "asNumber": false,
+    "score": 0.7783,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "34",
+    "kind": "number",
+    "said": "ninety",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "beside"
+   },
+   {
+    "level": "loud",
+    "clip": "34",
+    "kind": "time",
+    "said": "ten fourteen",
+    "heard": "14.",
+    "asNumber": true,
+    "score": 0.3552,
+    "first": "word",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "34",
+    "kind": "negation",
+    "said": "can",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "beside"
+   },
+   {
+    "level": "loud",
+    "clip": "35",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "When",
+    "asNumber": false,
+    "score": 0.3459,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "36",
+    "kind": "time",
+    "said": "three forty",
+    "heard": "three forms.",
+    "asNumber": true,
+    "score": 0.5856,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "38",
+    "kind": "dose",
+    "said": "seventy five",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "38",
+    "kind": "unit",
+    "said": "grams",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "38",
+    "kind": "time",
+    "said": "four thirteen",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "38",
+    "kind": "negation",
+    "said": "can",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "39",
+    "kind": "time",
+    "said": "two forty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "40",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "It's",
+    "asNumber": false,
+    "score": 0.4039,
+    "first": "",
+    "now": "word"
+   }
+  ],
+  "numberScores": {
+   "right": 94,
+   "rightMean": 0.907,
+   "misheard": 19,
+   "misheardMean": 0.613
+  },
+  "lagMs": {
+   "median": 20,
+   "worst": 2009,
+   "updates": 407
+  }
+ },
+ "verdict": "better, but it did not hold up"
 }
