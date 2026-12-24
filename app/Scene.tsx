@@ -418,7 +418,7 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
       </div>
 
       <p className="strip">
-        <a className="chip main" href="#clips">Play a test clip</a>
+        <a className="chip main" href="#clips" onClick={() => window.dispatchEvent(new Event('play-test-clip'))}>Play a test clip</a>
         <a className="chip" href="#mic">Use my mic</a>
         <button className="chip" role="switch" aria-checked={sound} onClick={toggleSound}>
           Add noise

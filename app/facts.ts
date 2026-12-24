@@ -137,5 +137,6 @@ export function recorded(ids: string[]): Recorded | null {
     });
     clips.push({ id: m[1], said: m[2].trim(), heard });
   }
+  clips.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   return { when: run.slice(0, 16), noise: /Noise level: ([^.]+)\./.exec(run)?.[1] ?? '', clips };
 }

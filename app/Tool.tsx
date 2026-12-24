@@ -70,6 +70,14 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
   useEffect(() => {
     if (clipId) void player.current?.play().catch(() => {});
   }, [clipId]);
+  // "Play a test clip" on the first screen plays the one with a misheard time
+  const playRef = useRef(playClip);
+  playRef.current = playClip;
+  useEffect(() => {
+    const go = () => { playRef.current('02'); if (player.current) { player.current.currentTime = 0; void player.current.play().catch(() => {}); } };
+    window.addEventListener('play-test-clip', go);
+    return () => window.removeEventListener('play-test-clip', go);
+  }, []);
 
   const close = () => {
     setAsking(null);
@@ -220,6 +228,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
                 <p className="box tiny">The voice said: {clip.said}</p>
               </div>
             )}
+            {clip && !fromMic && captions}
           </>
         ) : (
           <p className="box tiny">No recorded run yet, so there are no clips to replay.</p>
@@ -234,7 +243,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         <textarea id="typed" rows={2} value={text} onChange={(e) => change(e.target.value)} />
       </section>
 
-      {!fromMic && captions}
+      {!fromMic && !clip && captions}
 
       <section className="score" id="score">
         <h2 className="box head">Scoreboard</h2>

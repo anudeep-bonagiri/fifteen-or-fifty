@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <Scene sentence={SCENE_SENTENCE} rounds={sceneRounds()} facts={f} />
-      <Tool recorded={recorded(['01', '02', '05'])} facts={f} />
+      <Tool recorded={recorded(['02', '01', '05'])} facts={f} />
     </>
   );
 }
