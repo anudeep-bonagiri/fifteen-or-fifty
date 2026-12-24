@@ -26,7 +26,7 @@ GROUPS = {
     ).split(),
     "unit": (
         "milligram milligrams microgram micrograms gram grams kilogram kilograms "
-        "milliliter milliliters liter liters unit units tablet tablets pill pills "
+        "milliliter milliliters millimeter millimeters liter liters unit units tablet tablets pill pills "
         "drop drops percent"
     ).split(),
     "clock": ["a.m.", "p.m."],

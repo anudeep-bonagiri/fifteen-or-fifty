@@ -1,6 +1,6 @@
 // Scores one test clip: what the script said against what the speech service heard.
 // The counting rule is written at the top of scripts/scoreboard.mjs. This file only carries it out.
-import { clean, tag, UNIT_SHORT, WORD_VALUE, type Word } from './risk.ts';
+import { clean, UNIT_SHORT, WORD_VALUE, type Word } from './risk.ts';
 
 export type Item = { kind: 'number' | 'time' | 'dose' | 'unit' | 'negation'; words: string };
 export type Scored = {
@@ -8,7 +8,9 @@ export type Scored = {
   said: string;
   heard: string; // the caption words that stood in its place, '' when nothing did
   right: boolean;
-  flagged: boolean;
+  flagged: boolean; // a flag covers the caption words in its place
+  besideHole: boolean; // nothing was printed for it, and a flag covers the spot where it is missing
+  byLine: boolean; // the flag that covers it is the one on a whole noisy line
   score: number | null; // lowest speech score among those caption words
   asNumber: boolean; // a misheard item whose place in the caption holds some other number
 };
@@ -68,36 +70,74 @@ export function lineUp(said: string[], heard: string[]): number[] {
   return to;
 }
 
-export function scoreClip(text: string, items: Item[], heard: Word[]): { items: Scored[]; words: number; flags: number; otherFlags: number } {
+type Mark = { index: number; span: number; kind?: string };
+export type ClipScore = {
+  items: Scored[];
+  words: number; // caption words
+  flags: number;
+  flaggedWords: number;
+  falseFlags: number; // flags where every word under them was heard right and nothing is missing beside them
+};
+
+// flags: what a rule marked on the caption words. Both rules are scored by this one function.
+export function scoreClip(text: string, items: Item[], heard: Word[], flags: Mark[]): ClipScore {
   const said = canon(text.split(/\s+/));
   const got = canon(heard.map((w) => w.text));
   const to = lineUp(said.map((s) => s.tok), got.map((g) => g.tok));
-  const flags = tag(heard);
-  const flaggedWord = new Set(flags.flatMap((f) => Array.from({ length: f.span }, (_, k) => f.index + k)));
-  const used = new Set<number>();
+  const cover = new Map<number, Mark>();
+  for (const f of flags) for (let k = 0; k < f.span; k++) cover.set(f.index + k, f);
+  const wordOf = (j: number) => got[j].at;
+
+  // Where each item stands in the script and in the caption.
   let from = 0;
-  const scored = items.map((item) => {
+  const spots = items.map((item) => {
     const want = canon(item.words.split(/\s+/)).map((x) => x.tok);
     let a = -1;
     for (let s = from; s + want.length <= said.length && a < 0; s++) if (want.every((tok, k) => said[s + k].tok === tok)) a = s;
     if (a < 0) throw new Error(`"${item.words}" is not in "${text}"`);
     from = a + want.length;
     const places = want.map((_, k) => to[a + k]).filter((j) => j >= 0);
-    const at = [...new Set(places.map((j) => got[j].at))];
-    at.forEach((x) => used.add(x));
+    return { item, want, a, places, at: [...new Set(places.map(wordOf))] };
+  });
+  const owned = new Set(spots.flatMap((s) => s.at));
+
+  // The caption words around a hole: any extra words printed there, and the word on each side unless it is another item's.
+  const around = (a: number, len: number): number[] => {
+    let left = -1;
+    let right = got.length;
+    for (let i = 0; i < a; i++) if (to[i] >= 0) left = to[i];
+    for (let i = to.length - 1; i >= a + len; i--) if (to[i] >= 0) right = to[i];
+    const out = [];
+    for (let j = Math.max(0, left); j <= Math.min(got.length - 1, right); j++) out.push(wordOf(j));
+    return [...new Set(out)].filter((x) => !owned.has(x) || cover.get(x)?.kind === 'line');
+  };
+
+  const scored = spots.map(({ item, want, a, places, at }) => {
     const scores = at.map((x) => heard[x].confidence).filter((c) => c !== undefined);
+    // "right" is compared joined, so that "930" for "nine thirty" is a way of writing it and not a mishearing.
     const right = places.map((j) => got[j].tok).join('') === want.join('');
+    const hits = (at.length ? at : around(a, want.length)).map((x) => cover.get(x)).filter((f) => f !== undefined);
     return {
-      asNumber: !right && places.some((j) => /^\d/.test(got[j].tok)),
       kind: item.kind,
       said: item.words,
       heard: at.map((x) => heard[x].text).join(' '),
-      // "right" is compared joined, so that "930" for "nine thirty" is a way of writing it and not a mishearing.
       right,
-      flagged: at.some((x) => flaggedWord.has(x)),
+      flagged: at.length > 0 && hits.length > 0,
+      besideHole: at.length === 0 && hits.length > 0,
+      byLine: hits.length > 0 && hits.every((f) => f.kind === 'line'),
       score: scores.length ? Math.min(...scores) : null,
+      asNumber: !right && places.some((j) => /^\d/.test(got[j].tok)),
     };
   });
-  const otherFlags = flags.filter((f) => !Array.from({ length: f.span }, (_, k) => f.index + k).some((x) => used.has(x))).length;
-  return { items: scored, words: heard.length, flags: flags.length, otherFlags };
+
+  // A flag is false when it covers only words that were heard right and no item is missing beside it.
+  const wrongWord = new Set<number>();
+  got.forEach((g, j) => { const i = to.indexOf(j); if (i < 0 || said[i].tok !== g.tok) wrongWord.add(g.at); });
+  spots.forEach((s, k) => {
+    if (scored[k].right) s.at.forEach((x) => wrongWord.delete(x)); // "930" for "nine thirty"
+    else if (!s.at.length) around(s.a, s.want.length).forEach((x) => wrongWord.add(x));
+    else s.at.forEach((x) => wrongWord.add(x));
+  });
+  const falseFlags = flags.filter((f) => !Array.from({ length: f.span }, (_, k) => f.index + k).some((x) => wrongWord.has(x))).length;
+  return { items: scored, words: heard.length, flags: flags.length, flaggedWords: cover.size, falseFlags };
 }

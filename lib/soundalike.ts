@@ -390,11 +390,39 @@ export const SOUNDALIKE: Record<string, Entry> = {
  },
  "milliliter": {
   "group": "unit",
-  "partners": []
+  "partners": [
+   {
+    "distance": 0.125,
+    "word": "millimeter"
+   }
+  ]
  },
  "milliliters": {
   "group": "unit",
-  "partners": []
+  "partners": [
+   {
+    "distance": 0.111,
+    "word": "millimeters"
+   }
+  ]
+ },
+ "millimeter": {
+  "group": "unit",
+  "partners": [
+   {
+    "distance": 0.125,
+    "word": "milliliter"
+   }
+  ]
+ },
+ "millimeters": {
+  "group": "unit",
+  "partners": [
+   {
+    "distance": 0.111,
+    "word": "milliliters"
+   }
+  ]
  },
  "nine": {
   "group": "number",

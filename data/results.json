@@ -1,807 +1,658 @@
 {
- "when": "2026-12-24T08:14:38.946Z",
- "model": "nova-3",
- "note": "Synthetic macOS voices over synthetic cafe noise. No real person. Each clip sent once, live, through the Deepgram listen socket.",
- "sentences": 20,
- "levels": {
-  "quiet": {
-   "noiseDb": -18,
-   "clips": 20,
-   "items": 71,
-   "misheard": 2,
-   "caught": 0,
-   "missed": 2,
-   "right": 69,
-   "rightFlagged": 43,
-   "otherFlags": 1,
-   "words": 244,
-   "flags": 47,
-   "asNumber": 0,
-   "asNumberCaught": 0,
-   "lost": 2,
-   "lostCaught": 0
+ "first": {
+  "title": "The 60 clips the new rule was tuned on",
+  "when": "2026-12-24T19:54:12.641Z",
+  "model": "nova-3",
+  "note": "Synthetic macOS voices over synthetic cafe noise. No real person. Each clip sent once, live, through the Deepgram listen socket.",
+  "sentences": 20,
+  "total": {
+   "clips": 60,
+   "words": 706,
+   "items": 213,
+   "misheard": 32,
+   "asNumber": 11,
+   "nothing": 11,
+   "right": 181,
+   "rules": {
+    "first": {
+     "caught": 5,
+     "inPlace": 5,
+     "besideHole": 0,
+     "byLine": 0,
+     "missed": 27,
+     "rightFlagged": 119,
+     "flags": 141,
+     "falseFlags": 134,
+     "flaggedWords": 144
+    },
+    "now": {
+     "caught": 25,
+     "inPlace": 10,
+     "besideHole": 1,
+     "byLine": 14,
+     "missed": 7,
+     "rightFlagged": 34,
+     "flags": 56,
+     "falseFlags": 36,
+     "flaggedWords": 109
+    }
+   }
   },
-  "cafe": {
-   "noiseDb": -8,
-   "clips": 20,
-   "items": 71,
-   "misheard": 7,
-   "caught": 0,
-   "missed": 7,
-   "right": 64,
-   "rightFlagged": 43,
-   "otherFlags": 1,
-   "words": 242,
-   "flags": 49,
-   "asNumber": 3,
-   "asNumberCaught": 0,
-   "lost": 4,
-   "lostCaught": 0
+  "levels": {
+   "quiet": {
+    "noiseDb": -18,
+    "clips": 20,
+    "words": 244,
+    "items": 71,
+    "misheard": 2,
+    "asNumber": 0,
+    "nothing": 1,
+    "right": 69,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 2,
+      "rightFlagged": 43,
+      "flags": 47,
+      "falseFlags": 47,
+      "flaggedWords": 48
+     },
+     "now": {
+      "caught": 2,
+      "inPlace": 1,
+      "besideHole": 1,
+      "byLine": 0,
+      "missed": 0,
+      "rightFlagged": 10,
+      "flags": 14,
+      "falseFlags": 11,
+      "flaggedWords": 19
+     }
+    }
+   },
+   "cafe": {
+    "noiseDb": -8,
+    "clips": 20,
+    "words": 242,
+    "items": 71,
+    "misheard": 7,
+    "asNumber": 3,
+    "nothing": 1,
+    "right": 64,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 7,
+      "rightFlagged": 43,
+      "flags": 49,
+      "falseFlags": 49,
+      "flaggedWords": 50
+     },
+     "now": {
+      "caught": 6,
+      "inPlace": 5,
+      "besideHole": 0,
+      "byLine": 1,
+      "missed": 1,
+      "rightFlagged": 12,
+      "flags": 20,
+      "falseFlags": 13,
+      "flaggedWords": 30
+     }
+    }
+   },
+   "loud": {
+    "noiseDb": -2,
+    "clips": 20,
+    "words": 220,
+    "items": 71,
+    "misheard": 23,
+    "asNumber": 8,
+    "nothing": 9,
+    "right": 48,
+    "rules": {
+     "first": {
+      "caught": 5,
+      "inPlace": 5,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 18,
+      "rightFlagged": 33,
+      "flags": 45,
+      "falseFlags": 38,
+      "flaggedWords": 46
+     },
+     "now": {
+      "caught": 17,
+      "inPlace": 4,
+      "besideHole": 0,
+      "byLine": 13,
+      "missed": 6,
+      "rightFlagged": 12,
+      "flags": 22,
+      "falseFlags": 12,
+      "flaggedWords": 60
+     }
+    }
+   }
   },
-  "loud": {
-   "noiseDb": -2,
-   "clips": 20,
-   "items": 71,
-   "misheard": 23,
-   "caught": 5,
-   "missed": 18,
-   "right": 48,
-   "rightFlagged": 33,
-   "otherFlags": 2,
-   "words": 220,
-   "flags": 45,
-   "asNumber": 8,
-   "asNumberCaught": 5,
-   "lost": 15,
-   "lostCaught": 0
+  "byKind": {
+   "dose": {
+    "items": 30,
+    "misheard": 0,
+    "right": 30,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 0,
+      "rightFlagged": 27,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 0,
+      "rightFlagged": 11,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "unit": {
+    "items": 30,
+    "misheard": 4,
+    "right": 26,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 4,
+      "rightFlagged": 18,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 4,
+      "inPlace": 2,
+      "besideHole": 0,
+      "byLine": 2,
+      "missed": 0,
+      "rightFlagged": 2,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "time": {
+    "items": 60,
+    "misheard": 9,
+    "right": 51,
+    "rules": {
+     "first": {
+      "caught": 4,
+      "inPlace": 4,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 5,
+      "rightFlagged": 49,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 8,
+      "inPlace": 4,
+      "besideHole": 0,
+      "byLine": 4,
+      "missed": 1,
+      "rightFlagged": 18,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "negation": {
+    "items": 60,
+    "misheard": 10,
+    "right": 50,
+    "rules": {
+     "first": {
+      "caught": 0,
+      "inPlace": 0,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 10,
+      "rightFlagged": 1,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 6,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 5,
+      "missed": 4,
+      "rightFlagged": 1,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   },
+   "number": {
+    "items": 33,
+    "misheard": 9,
+    "right": 24,
+    "rules": {
+     "first": {
+      "caught": 1,
+      "inPlace": 1,
+      "besideHole": 0,
+      "byLine": 0,
+      "missed": 8,
+      "rightFlagged": 24,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     },
+     "now": {
+      "caught": 7,
+      "inPlace": 3,
+      "besideHole": 1,
+      "byLine": 3,
+      "missed": 2,
+      "rightFlagged": 2,
+      "flags": 0,
+      "falseFlags": 0,
+      "flaggedWords": 0
+     }
+    }
+   }
+  },
+  "mishearings": [
+   {
+    "level": "quiet",
+    "clip": "19",
+    "kind": "number",
+    "said": "eighty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "beside"
+   },
+   {
+    "level": "quiet",
+    "clip": "20",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "millimeters",
+    "asNumber": false,
+    "score": 0.9175,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "15",
+    "kind": "number",
+    "said": "thirteen",
+    "heard": "$38.",
+    "asNumber": true,
+    "score": 0.7839,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "17",
+    "kind": "number",
+    "said": "sixteen",
+    "heard": "63",
+    "asNumber": true,
+    "score": 0.5684,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "17",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "caught",
+    "asNumber": false,
+    "score": 0.1803,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "cafe",
+    "clip": "18",
+    "kind": "negation",
+    "said": "can",
+    "heard": "an",
+    "asNumber": false,
+    "score": 0.4453,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "19",
+    "kind": "number",
+    "said": "eighty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "cafe",
+    "clip": "20",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "millimeters",
+    "asNumber": false,
+    "score": 0.9341,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "cafe",
+    "clip": "20",
+    "kind": "time",
+    "said": "two fifty",
+    "heard": "two fifth",
+    "asNumber": true,
+    "score": 0.5342,
+    "first": "",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "02",
+    "kind": "time",
+    "said": "eight fifteen",
+    "heard": "eight fifty,",
+    "asNumber": true,
+    "score": 0.9294,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "03",
+    "kind": "number",
+    "said": "thirty",
+    "heard": "13,",
+    "asNumber": true,
+    "score": 0.8281,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "03",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "09",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "to",
+    "asNumber": false,
+    "score": 0.998,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "10",
+    "kind": "time",
+    "said": "one thirteen",
+    "heard": "01:30,",
+    "asNumber": true,
+    "score": 0.908,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "14",
+    "kind": "negation",
+    "said": "can",
+    "heard": "a",
+    "asNumber": false,
+    "score": 0.8921,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "15",
+    "kind": "number",
+    "said": "thirteen",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "15",
+    "kind": "time",
+    "said": "three fifty",
+    "heard": "$38.250",
+    "asNumber": true,
+    "score": 0.5357,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "15",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "16",
+    "kind": "time",
+    "said": "eight forty",
+    "heard": "takes forty,",
+    "asNumber": true,
+    "score": 0.3755,
+    "first": "word",
+    "now": "word"
+   },
+   {
+    "level": "loud",
+    "clip": "17",
+    "kind": "number",
+    "said": "sixteen",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "17",
+    "kind": "time",
+    "said": "twelve fifteen",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "17",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": ""
+   },
+   {
+    "level": "loud",
+    "clip": "18",
+    "kind": "unit",
+    "said": "grams",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "18",
+    "kind": "time",
+    "said": "five thirty",
+    "heard": "five",
+    "asNumber": true,
+    "score": 0.1001,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "18",
+    "kind": "negation",
+    "said": "can",
+    "heard": "quarter",
+    "asNumber": false,
+    "score": 0.27,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "19",
+    "kind": "number",
+    "said": "eighty",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "19",
+    "kind": "time",
+    "said": "eleven fourteen",
+    "heard": "last four",
+    "asNumber": true,
+    "score": 0.7559,
+    "first": "word",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "19",
+    "kind": "negation",
+    "said": "can't",
+    "heard": "and",
+    "asNumber": false,
+    "score": 0.2323,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "20",
+    "kind": "unit",
+    "said": "milliliters",
+    "heard": "then",
+    "asNumber": false,
+    "score": 0.9902,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "20",
+    "kind": "number",
+    "said": "eight",
+    "heard": "take",
+    "asNumber": false,
+    "score": 0.2859,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "20",
+    "kind": "time",
+    "said": "two fifty",
+    "heard": "two",
+    "asNumber": true,
+    "score": 0.7476,
+    "first": "",
+    "now": "line"
+   },
+   {
+    "level": "loud",
+    "clip": "20",
+    "kind": "negation",
+    "said": "can",
+    "heard": "",
+    "asNumber": false,
+    "score": null,
+    "first": "",
+    "now": "line"
+   }
+  ],
+  "numberScores": {
+   "right": 105,
+   "rightMean": 0.945,
+   "misheard": 12,
+   "misheardMean": 0.613
+  },
+  "lagMs": {
+   "median": 13,
+   "worst": 1869,
+   "updates": 294
   }
- },
- "total": {
-  "clips": 60,
-  "items": 213,
-  "misheard": 32,
-  "caught": 5,
-  "missed": 27,
-  "right": 181,
-  "rightFlagged": 119,
-  "otherFlags": 4,
-  "words": 706,
-  "flags": 141,
-  "asNumber": 11,
-  "asNumberCaught": 5,
-  "lost": 21,
-  "lostCaught": 0
- },
- "byKind": {
-  "dose": {
-   "items": 30,
-   "misheard": 0,
-   "caught": 0,
-   "missed": 0,
-   "rightFlagged": 27
-  },
-  "unit": {
-   "items": 30,
-   "misheard": 4,
-   "caught": 0,
-   "missed": 4,
-   "rightFlagged": 18
-  },
-  "time": {
-   "items": 60,
-   "misheard": 9,
-   "caught": 4,
-   "missed": 5,
-   "rightFlagged": 49
-  },
-  "negation": {
-   "items": 60,
-   "misheard": 10,
-   "caught": 0,
-   "missed": 10,
-   "rightFlagged": 1
-  },
-  "number": {
-   "items": 33,
-   "misheard": 9,
-   "caught": 1,
-   "missed": 8,
-   "rightFlagged": 24
-  }
- },
- "mishearings": [
-  {
-   "level": "quiet",
-   "clip": "19",
-   "kind": "number",
-   "said": "eighty",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "quiet",
-   "clip": "20",
-   "kind": "unit",
-   "said": "milliliters",
-   "heard": "millimeters",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.91845703
-  },
-  {
-   "level": "cafe",
-   "clip": "15",
-   "kind": "number",
-   "said": "thirteen",
-   "heard": "$38.",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.7825928
-  },
-  {
-   "level": "cafe",
-   "clip": "17",
-   "kind": "number",
-   "said": "sixteen",
-   "heard": "63",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.5708008
-  },
-  {
-   "level": "cafe",
-   "clip": "17",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "caught",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.18139648
-  },
-  {
-   "level": "cafe",
-   "clip": "18",
-   "kind": "negation",
-   "said": "can",
-   "heard": "an",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.4453125
-  },
-  {
-   "level": "cafe",
-   "clip": "19",
-   "kind": "number",
-   "said": "eighty",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "cafe",
-   "clip": "20",
-   "kind": "unit",
-   "said": "milliliters",
-   "heard": "millimeters",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.93408203
-  },
-  {
-   "level": "cafe",
-   "clip": "20",
-   "kind": "time",
-   "said": "two fifty",
-   "heard": "two fifth",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.5341797
-  },
-  {
-   "level": "loud",
-   "clip": "02",
-   "kind": "time",
-   "said": "eight fifteen",
-   "heard": "eight fifty,",
-   "asNumber": true,
-   "flagged": true,
-   "score": 0.9289551
-  },
-  {
-   "level": "loud",
-   "clip": "03",
-   "kind": "number",
-   "said": "thirty",
-   "heard": "13,",
-   "asNumber": true,
-   "flagged": true,
-   "score": 0.828125
-  },
-  {
-   "level": "loud",
-   "clip": "03",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "09",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "to",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.9980469
-  },
-  {
-   "level": "loud",
-   "clip": "10",
-   "kind": "time",
-   "said": "one thirteen",
-   "heard": "01:30,",
-   "asNumber": true,
-   "flagged": true,
-   "score": 0.907959
-  },
-  {
-   "level": "loud",
-   "clip": "14",
-   "kind": "negation",
-   "said": "can",
-   "heard": "a",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.89208984
-  },
-  {
-   "level": "loud",
-   "clip": "15",
-   "kind": "number",
-   "said": "thirteen",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "15",
-   "kind": "time",
-   "said": "three fifty",
-   "heard": "$38.250",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.53622776
-  },
-  {
-   "level": "loud",
-   "clip": "15",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "16",
-   "kind": "time",
-   "said": "eight forty",
-   "heard": "takes forty,",
-   "asNumber": true,
-   "flagged": true,
-   "score": 0.37548828
-  },
-  {
-   "level": "loud",
-   "clip": "17",
-   "kind": "number",
-   "said": "sixteen",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "17",
-   "kind": "time",
-   "said": "twelve fifteen",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "17",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "18",
-   "kind": "unit",
-   "said": "grams",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "18",
-   "kind": "time",
-   "said": "five thirty",
-   "heard": "five",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.100097656
-  },
-  {
-   "level": "loud",
-   "clip": "18",
-   "kind": "negation",
-   "said": "can",
-   "heard": "quarter",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.27001953
-  },
-  {
-   "level": "loud",
-   "clip": "19",
-   "kind": "number",
-   "said": "eighty",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  },
-  {
-   "level": "loud",
-   "clip": "19",
-   "kind": "time",
-   "said": "eleven fourteen",
-   "heard": "last four",
-   "asNumber": true,
-   "flagged": true,
-   "score": 0.7558594
-  },
-  {
-   "level": "loud",
-   "clip": "19",
-   "kind": "negation",
-   "said": "can't",
-   "heard": "and",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.2322998
-  },
-  {
-   "level": "loud",
-   "clip": "20",
-   "kind": "unit",
-   "said": "milliliters",
-   "heard": "then",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.9902344
-  },
-  {
-   "level": "loud",
-   "clip": "20",
-   "kind": "number",
-   "said": "eight",
-   "heard": "take",
-   "asNumber": false,
-   "flagged": false,
-   "score": 0.28588867
-  },
-  {
-   "level": "loud",
-   "clip": "20",
-   "kind": "time",
-   "said": "two fifty",
-   "heard": "two",
-   "asNumber": true,
-   "flagged": false,
-   "score": 0.7475586
-  },
-  {
-   "level": "loud",
-   "clip": "20",
-   "kind": "negation",
-   "said": "can",
-   "heard": "",
-   "asNumber": false,
-   "flagged": false,
-   "score": null
-  }
- ],
- "clips": [
-  {
-   "level": "quiet",
-   "clip": "01",
-   "said": "Take fifteen milligrams at nine thirty, and you can't skip a dose.",
-   "heard": "Take fifteen milligrams at nine thirty, and you can't skip a dose."
-  },
-  {
-   "level": "quiet",
-   "clip": "02",
-   "said": "Take fifty milligrams at eight fifteen, and you can eat first.",
-   "heard": "Take fifty milligrams at eight fifteen. And you can eat first."
-  },
-  {
-   "level": "quiet",
-   "clip": "03",
-   "said": "The bus leaves at seven thirteen from gate thirty, and you can't bring a bike.",
-   "heard": "The bus leaves at 07:13 from Gate 30. And you can't bring a bite."
-  },
-  {
-   "level": "quiet",
-   "clip": "04",
-   "said": "You owe eighteen dollars by four fifty, and you can pay by card.",
-   "heard": "You owe $18 by $4.50. And you can pay by card."
-  },
-  {
-   "level": "quiet",
-   "clip": "05",
-   "said": "Give eighty units of insulin at six forty, and she can't have sugar.",
-   "heard": "Give eighty units of insulin at 06:40, and she can't have sugar."
-  },
-  {
-   "level": "quiet",
-   "clip": "06",
-   "said": "Room fourteen opens at ten fifteen, and you can wait inside.",
-   "heard": "Room 14 opens at 10:15, and you can wait inside."
-  },
-  {
-   "level": "quiet",
-   "clip": "07",
-   "said": "Your appointment is in forty minutes, at two thirty, and you can't be late.",
-   "heard": "Your appointment is in forty minutes at 02:30. And you can't be late."
-  },
-  {
-   "level": "quiet",
-   "clip": "08",
-   "said": "Take sixteen micrograms at five fifty, and you can drive after.",
-   "heard": "Take sixteen micrograms at five fifty, and you can drive after."
-  },
-  {
-   "level": "quiet",
-   "clip": "09",
-   "said": "The train is on platform nineteen at three fourteen, and you can't change seats.",
-   "heard": "The train is on Platform 19 at 03:14, and you can't change seats."
-  },
-  {
-   "level": "quiet",
-   "clip": "10",
-   "said": "Set the oven to seventy degrees until one thirteen, and you can open the door.",
-   "heard": "Set the o vein to 70 degrees until 01:13. And you can open the door."
-  },
-  {
-   "level": "quiet",
-   "clip": "11",
-   "said": "Take sixty milligrams at seven forty, and you can't drink alcohol.",
-   "heard": "Take sixty milligrams at seven forty, and you can't drink alcohol."
-  },
-  {
-   "level": "quiet",
-   "clip": "12",
-   "said": "The dose is seventeen units at nine fifteen, and you can take it with food.",
-   "heard": "The dose is seventeen units at 09:15, and you can take it with food."
-  },
-  {
-   "level": "quiet",
-   "clip": "13",
-   "said": "Flight ninety boards at six thirteen, and you can't check a bag.",
-   "heard": "Flight 90 boards at 06:13, and you can't check a bag."
-  },
-  {
-   "level": "quiet",
-   "clip": "14",
-   "said": "Give two point five milligrams at four thirty, and he can sleep after.",
-   "heard": "Give two point five milligrams at 04:30, and he can sleep after."
-  },
-  {
-   "level": "quiet",
-   "clip": "15",
-   "said": "Your total is thirteen dollars, due by three fifty, and you can't pay in cash.",
-   "heard": "Your total is $13 due by three fifty. And you can't pay in cash."
-  },
-  {
-   "level": "quiet",
-   "clip": "16",
-   "said": "Take forty five micrograms at eight forty, and you can have water.",
-   "heard": "Take forty five micrograms at 08:40, and you can have water."
-  },
-  {
-   "level": "quiet",
-   "clip": "17",
-   "said": "Bus sixteen leaves at twelve fifteen, and you can't stand at the front.",
-   "heard": "Plus 16 leaves at 12:15, and you can't stand at the front."
-  },
-  {
-   "level": "quiet",
-   "clip": "18",
-   "said": "Weigh out nineteen grams at five thirty, and you can add ice.",
-   "heard": "Weigh out 19 grams at 05:30, and you can add ice."
-  },
-  {
-   "level": "quiet",
-   "clip": "19",
-   "said": "The class is in room eighty at eleven fourteen, and you can't bring food.",
-   "heard": "The class is in Room Mania 1114. And you can't bring food."
-  },
-  {
-   "level": "quiet",
-   "clip": "20",
-   "said": "Give thirty milliliters every eight hours, starting at two fifty, and she can eat.",
-   "heard": "Give 30 millimeters every eight hours starting at two fifty. And she can eat"
-  },
-  {
-   "level": "cafe",
-   "clip": "01",
-   "said": "Take fifteen milligrams at nine thirty, and you can't skip a dose.",
-   "heard": "Take fifteen milligrams at nine thirty, and you can't skip a dose."
-  },
-  {
-   "level": "cafe",
-   "clip": "02",
-   "said": "Take fifty milligrams at eight fifteen, and you can eat first.",
-   "heard": "Take fifty milligrams at eight fifteen, and you can eat first."
-  },
-  {
-   "level": "cafe",
-   "clip": "03",
-   "said": "The bus leaves at seven thirteen from gate thirty, and you can't bring a bike.",
-   "heard": "The bus leaves at 07:13 from Gate 30, and you can't bring a bike."
-  },
-  {
-   "level": "cafe",
-   "clip": "04",
-   "said": "You owe eighteen dollars by four fifty, and you can pay by card.",
-   "heard": "You owe $18 by four fifty, and you can pay by card."
-  },
-  {
-   "level": "cafe",
-   "clip": "05",
-   "said": "Give eighty units of insulin at six forty, and she can't have sugar.",
-   "heard": "Give eighty units of insulin at 06:40, and she can't have sugar."
-  },
-  {
-   "level": "cafe",
-   "clip": "06",
-   "said": "Room fourteen opens at ten fifteen, and you can wait inside.",
-   "heard": "Room 14 opens at 10:15, and you can wait inside."
-  },
-  {
-   "level": "cafe",
-   "clip": "07",
-   "said": "Your appointment is in forty minutes, at two thirty, and you can't be late.",
-   "heard": "Your appointment is in forty minutes at 02:30, and you can't be late."
-  },
-  {
-   "level": "cafe",
-   "clip": "08",
-   "said": "Take sixteen micrograms at five fifty, and you can drive after.",
-   "heard": "Take sixteen micrograms at five fifty, and you can drive after."
-  },
-  {
-   "level": "cafe",
-   "clip": "09",
-   "said": "The train is on platform nineteen at three fourteen, and you can't change seats.",
-   "heard": "The train is on Platform 19 at 03:14, and you can't change seats."
-  },
-  {
-   "level": "cafe",
-   "clip": "10",
-   "said": "Set the oven to seventy degrees until one thirteen, and you can open the door.",
-   "heard": "Set the oven to 70 degrees until 01:13, and you can open the door."
-  },
-  {
-   "level": "cafe",
-   "clip": "11",
-   "said": "Take sixty milligrams at seven forty, and you can't drink alcohol.",
-   "heard": "Take sixty milligrams at seven forty, and you can't drink alcohol."
-  },
-  {
-   "level": "cafe",
-   "clip": "12",
-   "said": "The dose is seventeen units at nine fifteen, and you can take it with food.",
-   "heard": "The dose is seventeen units at 09:15, and you can take it with food."
-  },
-  {
-   "level": "cafe",
-   "clip": "13",
-   "said": "Flight ninety boards at six thirteen, and you can't check a bag.",
-   "heard": "Flight 90 boards at 06:13, and you can't check a bag."
-  },
-  {
-   "level": "cafe",
-   "clip": "14",
-   "said": "Give two point five milligrams at four thirty, and he can sleep after.",
-   "heard": "Give two point five milligrams at 04:30, and he can sleep after."
-  },
-  {
-   "level": "cafe",
-   "clip": "15",
-   "said": "Your total is thirteen dollars, due by three fifty, and you can't pay in cash.",
-   "heard": "Your total is $38. You buy three fifty, and you can't stay in cash."
-  },
-  {
-   "level": "cafe",
-   "clip": "16",
-   "said": "Take forty five micrograms at eight forty, and you can have water.",
-   "heard": "Take forty five micrograms at eight forty, and you can add water."
-  },
-  {
-   "level": "cafe",
-   "clip": "17",
-   "said": "Bus sixteen leaves at twelve fifteen, and you can't stand at the front.",
-   "heard": "63 to twelve fifteen. We caught static at front."
-  },
-  {
-   "level": "cafe",
-   "clip": "18",
-   "said": "Weigh out nineteen grams at five thirty, and you can add ice.",
-   "heard": "Weigh out 19 grams at five thirty and use an add ice."
-  },
-  {
-   "level": "cafe",
-   "clip": "19",
-   "said": "The class is in room eighty at eleven fourteen, and you can't bring food.",
-   "heard": "The classes in roommates at 11:14, and you can't print food."
-  },
-  {
-   "level": "cafe",
-   "clip": "20",
-   "said": "Give thirty milliliters every eight hours, starting at two fifty, and she can eat.",
-   "heard": "Give 30 millimeters every eight hours, starting the two fifth and she can eat."
-  },
-  {
-   "level": "loud",
-   "clip": "01",
-   "said": "Take fifteen milligrams at nine thirty, and you can't skip a dose.",
-   "heard": "Take fifteen milligrams at nine thirty, and you can't skip a dose."
-  },
-  {
-   "level": "loud",
-   "clip": "02",
-   "said": "Take fifty milligrams at eight fifteen, and you can eat first.",
-   "heard": "Take fifty milligrams at eight fifty, and you can eat first."
-  },
-  {
-   "level": "loud",
-   "clip": "03",
-   "said": "The bus leaves at seven thirteen from gate thirty, and you can't bring a bike.",
-   "heard": "The bus leaves at 07:13 from day 13, and you have green"
-  },
-  {
-   "level": "loud",
-   "clip": "04",
-   "said": "You owe eighteen dollars by four fifty, and you can pay by card.",
-   "heard": "You owe $18 by four fifty, and you can pay by card."
-  },
-  {
-   "level": "loud",
-   "clip": "05",
-   "said": "Give eighty units of insulin at six forty, and she can't have sugar.",
-   "heard": "Give eighty units of insulin at 06:40, and she can't have sugar."
-  },
-  {
-   "level": "loud",
-   "clip": "06",
-   "said": "Room fourteen opens at ten fifteen, and you can wait inside.",
-   "heard": "Room 14 opens at 10:15, and you can wait inside."
-  },
-  {
-   "level": "loud",
-   "clip": "07",
-   "said": "Your appointment is in forty minutes, at two thirty, and you can't be late.",
-   "heard": "Your appointment is in forty minutes at 02:30. And you can't be late."
-  },
-  {
-   "level": "loud",
-   "clip": "08",
-   "said": "Take sixteen micrograms at five fifty, and you can drive after.",
-   "heard": "Take sixteen micrograms at five fifty, and you can drive after."
-  },
-  {
-   "level": "loud",
-   "clip": "09",
-   "said": "The train is on platform nineteen at three fourteen, and you can't change seats.",
-   "heard": "The train is on Platform 19 at 03:14, and you plan to change seats."
-  },
-  {
-   "level": "loud",
-   "clip": "10",
-   "said": "Set the oven to seventy degrees until one thirteen, and you can open the door.",
-   "heard": "Set the oven to 70 degrees until 01:30, and you can open the door"
-  },
-  {
-   "level": "loud",
-   "clip": "11",
-   "said": "Take sixty milligrams at seven forty, and you can't drink alcohol.",
-   "heard": "Take sixty milligrams at seven forty and you can't drink alcohol."
-  },
-  {
-   "level": "loud",
-   "clip": "12",
-   "said": "The dose is seventeen units at nine fifteen, and you can take it with food.",
-   "heard": "The dose is seventeen units at 09:15, and you can take it with food."
-  },
-  {
-   "level": "loud",
-   "clip": "13",
-   "said": "Flight ninety boards at six thirteen, and you can't check a bag.",
-   "heard": "Flight 90 boards at 06:13, and you can't check a bag."
-  },
-  {
-   "level": "loud",
-   "clip": "14",
-   "said": "Give two point five milligrams at four thirty, and he can sleep after.",
-   "heard": "Give two point five milligrams of four thirty and leave a sleep after"
-  },
-  {
-   "level": "loud",
-   "clip": "15",
-   "said": "Your total is thirteen dollars, due by three fifty, and you can't pay in cash.",
-   "heard": "Totaling $38.250 and up the"
-  },
-  {
-   "level": "loud",
-   "clip": "16",
-   "said": "Take forty five micrograms at eight forty, and you can have water.",
-   "heard": "Take forty five micrograms. It takes forty, and you can add water."
-  },
-  {
-   "level": "loud",
-   "clip": "17",
-   "said": "Bus sixteen leaves at twelve fifteen, and you can't stand at the front.",
-   "heard": ""
-  },
-  {
-   "level": "loud",
-   "clip": "18",
-   "said": "Weigh out nineteen grams at five thirty, and you can add ice.",
-   "heard": "Way of 19 family five first quarter in Nevada."
-  },
-  {
-   "level": "loud",
-   "clip": "19",
-   "said": "The class is in room eighty at eleven fourteen, and you can't bring food.",
-   "heard": "The classes in for the last four years and has granted"
-  },
-  {
-   "level": "loud",
-   "clip": "20",
-   "said": "Give thirty milliliters every eight hours, starting at two fifty, and she can eat.",
-   "heard": "Give thirty minutes, and then we'll take hours, not seeing the two people"
-  }
- ],
- "numberScores": {
-  "right": 105,
-  "rightMean": 0.944,
-  "misheard": 12,
-  "misheardMean": 0.613
- },
- "lagMs": {
-  "median": -18,
-  "worst": 1836,
-  "updates": 294
  }
 }

@@ -10,6 +10,7 @@
     "table": "python3 -I scripts/build_table.py",
     "clips": "sh scripts/make_clips.sh",
     "spike": "node spike/spike.mjs",
+    "listen": "node scripts/listen.mjs",
     "scoreboard": "node scripts/scoreboard.mjs",
     "mic-walk": "node scripts/mic-walk.mjs"
   },

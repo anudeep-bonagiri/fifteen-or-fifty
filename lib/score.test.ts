@@ -1,15 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { canon, scoreClip, type Item } from './score.ts';
-import { toWords } from './risk.ts';
+import { firstRule } from './first-rule.ts';
+import { tag, toWords, type Word } from './risk.ts';
 
+type Clip = { id: string; voice: string; text: string; items: Item[] };
+const load = (file: string): Clip[] => JSON.parse(readFileSync(new URL(`../clips/${file}`, import.meta.url), 'utf8')).clips;
+const FIRST = load('sentences.json');
+const sets = [FIRST, ...(existsSync(new URL('../clips/sentences-new.json', import.meta.url)) ? [load('sentences-new.json')] : [])];
 const toks = (s: string) => canon(s.split(' ')).map((x) => x.tok).join(' ');
-const clip = (id: string) => {
-  const set = JSON.parse(readFileSync(new URL('../clips/sentences.json', import.meta.url), 'utf8'));
-  return set.clips.find((c: { id: string }) => c.id === id) as { text: string; items: Item[] };
-};
-const run = (id: string, heard: string) => scoreClip(clip(id).text, clip(id).items, toWords(heard)).items.map((i) => [i.said, i.right, i.flagged]);
+const clip = (id: string) => FIRST.find((c) => c.id === id)!;
+// Typed words carry no score, and the first rule needs none.
+const run = (id: string, heard: string) => scoreClip(clip(id).text, clip(id).items, toWords(heard), firstRule(toWords(heard)));
+const rows = (id: string, heard: string) => run(id, heard).items.map((i) => [i.said, i.right, i.flagged]);
+const mark = (index: number, span = 1, kind = 'unclear') => ({ index, span, kind });
 
 test('one spelling for each number, time and unit', () => {
   assert.equal(toks('at eight fifteen,'), 'at 8 15');
@@ -20,58 +25,99 @@ test('one spelling for each number, time and unit', () => {
   assert.equal(toks('50mg'), '50 milligrams');
 });
 
-test('every clip lists items that are in its sentence', () => {
-  const set = JSON.parse(readFileSync(new URL('../clips/sentences.json', import.meta.url), 'utf8'));
-  for (const c of set.clips) {
-    const got = scoreClip(c.text, c.items, toWords(c.text));
+test('every clip lists items that are in its sentence, and a perfect caption scores no mishearing', () => {
+  for (const clips of sets) for (const c of clips) {
+    const got = scoreClip(c.text, c.items, toWords(c.text), []);
     assert.ok(got.items.every((i) => i.right), c.id);
-    assert.ok(c.items.some((i: Item) => i.kind === 'time') && c.items.some((i: Item) => i.kind === 'negation'), c.id);
+    assert.ok(c.items.some((i) => i.kind === 'time') && c.items.some((i) => i.kind === 'negation'), c.id);
   }
 });
 
-test('a time written as digits is not a mishearing', () => {
-  assert.deepEqual(run('05', "Give eighty units of insulin at 06:40, and she can't have sugar."), [
-    ['eighty', true, true], ['units', true, false], ['six forty', true, true], ["can't", true, false],
-  ]);
-  assert.deepEqual(run('01', "Take 15 milligrams at 930 and you can't skip a dose.")[2], ['nine thirty', true, false]);
+test('the new sentences share no sentence, voice or risky number with the first ones', () => {
+  if (sets.length < 2) return;
+  const said = (clips: Clip[], kinds: string[]) => new Set(clips.flatMap((c) => c.items.filter((i) => kinds.includes(i.kind)).map((i) => i.words)));
+  for (const kinds of [['time'], ['dose']]) {
+    const old = said(sets[0], kinds);
+    assert.deepEqual([...said(sets[1], kinds)].filter((x) => old.has(x)), [], kinds[0]);
+  }
+  const voices = new Set(sets[0].map((c) => c.voice));
+  assert.deepEqual(sets[1].filter((c) => voices.has(c.voice)).map((c) => c.id), []);
+  assert.equal(new Set(sets.flat().map((c) => c.text)).size, 40);
 });
 
-test('the recorded mishearing: eight fifty for eight fifteen, flagged', () => {
-  assert.deepEqual(run('02', 'Take fifty milligrams at eight fifty, and you can eat first.'), [
+test('a time written as digits is not a mishearing', () => {
+  assert.deepEqual(rows('05', "Give eighty units of insulin at 06:40, and she can't have sugar."), [
+    ['eighty', true, true], ['units', true, false], ['six forty', true, true], ["can't", true, false],
+  ]);
+  assert.deepEqual(rows('01', "Take 15 milligrams at 930 and you can't skip a dose.")[2], ['nine thirty', true, false]);
+});
+
+test('eight fifty for eight fifteen is a mishearing', () => {
+  assert.deepEqual(rows('02', 'Take fifty milligrams at eight fifty, and you can eat first.'), [
     ['fifty', true, true], ['milligrams', true, true], ['eight fifteen', false, true], ['can', true, false],
   ]);
 });
 
-test("a swapped can't is a mishearing, and with no score it is not flagged", () => {
-  const got = run('01', 'Take fifty milligrams at 9:30, and you can skip a dose.');
-  assert.deepEqual(got[0], ['fifteen', false, true]);
-  assert.deepEqual(got[3], ["can't", false, false]);
+test("a swapped can't is a mishearing", () => {
+  assert.deepEqual(rows('01', 'Take fifty milligrams at 9:30, and you can skip a dose.')[3], ["can't", false, false]);
 });
 
-test('a dropped word is a mishearing with nothing to flag', () => {
-  const got = scoreClip(clip('04').text, clip('04').items, toWords('You owe dollars by 4:50, and you can pay by card.'));
-  assert.deepEqual([got.items[0].right, got.items[0].flagged, got.items[0].heard], [false, false, '']);
+test('a dropped word counts as caught only when the flag sits where it is missing', () => {
+  // said: You owe eighteen dollars by four fifty, and you can pay by card.
+  const heard = toWords('You owe dollars by 4:50, and you can pay by card.');
+  const first = (flags: ReturnType<typeof mark>[]) => scoreClip(clip('04').text, clip('04').items, heard, flags).items[0];
+  assert.deepEqual([first([]).right, first([]).flagged, first([]).besideHole, first([]).heard], [false, false, false, '']);
+  assert.equal(first([mark(2)]).besideHole, true); // on "dollars", right after the hole
+  assert.equal(first([mark(3)]).besideHole, false); // one word further on
+  // a flag on the time asks about the time, so it is no help with the missing price
+  const next = scoreClip('Pay eighteen four fifty', [{ kind: 'number', words: 'eighteen' }, { kind: 'time', words: 'four fifty' }], toWords('Pay 4:50'), [mark(1, 1, 'time')]);
+  assert.equal(next.items[0].besideHole, false);
 });
 
-test('a flag on a word that is no item is counted apart', () => {
-  const got = scoreClip(clip('04').text, clip('04').items, toWords('You owe $18 by 4:50, and you can pay 15 by card.'));
-  assert.equal(got.otherFlags, 1);
-  assert.equal(got.flags, 3);
+test('a word printed in the hole counts as its place', () => {
+  const got = scoreClip(clip('19').text, clip('19').items, toWords("The class is in Room Mania 1114. And you can't bring food."), [mark(5)]);
+  assert.deepEqual([got.items[0].right, got.items[0].besideHole], [false, true]);
+  assert.equal(got.falseFlags, 0);
+});
+
+test('a flag on a noisy line covers all of it, right words too', () => {
+  const heard = toWords('You owe dollars by 4:50, and you can pay by card.');
+  const got = scoreClip(clip('04').text, clip('04').items, heard, [mark(0, heard.length, 'line')]);
+  assert.deepEqual(got.items.map((i) => [i.right, i.flagged || i.besideHole, i.byLine]), [[false, true, true], [true, true, true], [true, true, true]]);
+  assert.equal(got.flaggedWords, heard.length);
+});
+
+test('a flag over words that were all heard right is a false flag', () => {
+  const got = run('04', 'You owe $18 by 4:50, and you can pay by card.');
+  assert.deepEqual([got.flags, got.falseFlags], [2, 2]);
 });
 
 // Two counting bugs found in the first scoreboard run (2026-12-24), fixed before the fresh run.
 test('a price written for a time is formatting: "$4.50" for "four fifty"', () => {
-  assert.deepEqual(run('04', 'You owe $18 by $4.50. And you can pay by card.')[1], ['four fifty', true, false]);
+  assert.deepEqual(rows('04', 'You owe $18 by $4.50. And you can pay by card.')[1], ['four fifty', true, false]);
 });
 
 test('a number in the caption lines up with the number in the script, not with a plain word', () => {
-  const got = run('19', "The class is in Mania 1114. And you can't bring food.");
-  assert.deepEqual(got, [['eighty', false, false], ['eleven fourteen', true, false], ["can't", true, false]]);
+  assert.deepEqual(rows('19', "The class is in Mania 1114. And you can't bring food."), [['eighty', false, false], ['eleven fourteen', true, false], ["can't", true, false]]);
 });
 
 test('a mishearing knows whether another number took its place', () => {
-  const swap = scoreClip(clip('03').text, clip('03').items, toWords("The bus leaves at 7:13 from gate 13, and you can't bring a bike.")).items[1];
+  const swap = run('03', "The bus leaves at 7:13 from gate 13, and you can't bring a bike.").items[1];
   assert.deepEqual([swap.right, swap.asNumber, swap.flagged], [false, true, true]);
-  const lost = scoreClip(clip('19').text, clip('19').items, toWords("The class is in the room at 11:14, and you can't bring food.")).items[0];
+  const lost = run('19', "The class is in the room at 11:14, and you can't bring food.").items[0];
   assert.deepEqual([lost.right, lost.asNumber, lost.flagged], [false, false, false]);
+});
+
+test('on the first saved run the first rule scores as it did when it was the only one: 5 of 32, and 119 of 181 right ones', () => {
+  const saved = JSON.parse(readFileSync(new URL('../data/heard-first.json', import.meta.url), 'utf8'));
+  const count = (rule: (w: Word[]) => { index: number; span: number }[]) => {
+    const t = { misheard: 0, caught: 0, right: 0, rightFlagged: 0 };
+    for (const c of saved.clips) for (const i of scoreClip(clip(c.clip).text, clip(c.clip).items, c.words, rule(c.words)).items) {
+      if (i.right) { t.right++; if (i.flagged) t.rightFlagged++; } else { t.misheard++; if (i.flagged || i.besideHole) t.caught++; }
+    }
+    return t;
+  };
+  assert.deepEqual(count(firstRule), { misheard: 32, caught: 5, right: 181, rightFlagged: 119 });
+  const now = count(tag);
+  assert.ok(now.caught > 20 && now.rightFlagged < 40, JSON.stringify(now));
 });
