@@ -28,6 +28,8 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
   const words = useMemo(() => (clip ? clip.heard : toWords(text)), [clip, text]);
   const flags = useMemo(() => tag(words), [words]);
   const flagAt = useMemo(() => new Map(flags.map((f) => [f.index, f])), [flags]);
+  // the second word of a two-word number is shown inside the flag of the first
+  const covered = useMemo(() => new Set(flags.flatMap((f) => (f.span > 1 ? [f.index + 1] : []))), [flags]);
   const share = words.length ? (flags.length / words.length) * 100 : 0;
 
   const change = (value: string) => {
@@ -138,6 +140,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           <p className="caption">
             {words.map((w, i) => {
               const flag = flagAt.get(i);
+              if (covered.has(i)) return null;
               if (!flag) return <span key={i} className="w">{w.text} </span>;
               if (confirmed[i] !== undefined) {
                 return (

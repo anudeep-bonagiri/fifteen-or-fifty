@@ -44,6 +44,31 @@ test('forty five is one number and is not split', () => {
   assert.deepEqual(flagsOf('she is forty five'), []);
 });
 
+test('a two-word number before a unit is one flag with its whole value', () => {
+  const words = toWords('take forty five milligrams tonight');
+  const flags = tag(words);
+  assert.deepEqual(flags[0], { index: 1, span: 2, kind: 'dose', options: ['45'], unsure: false });
+  assert.deepEqual(flags.map((f) => f.index), [1, 3]); // the number, then the unit. "five" gets no flag of its own.
+  assert.deepEqual(flagsOf('at sixty six pm'), [['sixty', 'time', ['66']]]);
+});
+
+test('a two-word number is unsure when either word scored low', () => {
+  const flags = tag([{ text: 'forty', confidence: 0.99 }, { text: 'five', confidence: 0.4 }, { text: 'mg', confidence: 0.99 }]);
+  assert.equal(flags[0].unsure, true);
+});
+
+test('decimals and comma numbers before a unit are flagged', () => {
+  assert.deepEqual(flagsOf('give 2.5 mg now')[0], ['2.5', 'dose', ['2.5']]);
+  assert.deepEqual(flagsOf('give 1,500 units now'), [['1,500', 'dose', ['1,500']]]);
+  assert.deepEqual(flagsOf('give 0.5 milligrams.')[0], ['0.5', 'dose', ['0.5']]);
+  assert.deepEqual(flagsOf('give 2.5mg now'), [['2.5mg', 'dose', ['2.5mg']]]);
+  assert.deepEqual(flagsOf('give 2.5 milligrams')[1], ['milligrams', 'unit', ['milligrams', 'kilograms', 'micrograms']]);
+});
+
+test('a decimal or comma number away from a unit stays plain', () => {
+  assert.deepEqual(flagsOf('it grew 2.5 times to 1,500 people'), []);
+});
+
 test('plain words and a lone "one" stay plain', () => {
   assert.deepEqual(flagsOf('one of the things I can do is wait for you'), []);
 });
@@ -52,7 +77,7 @@ test("can and can't are flagged only at a low score", () => {
   const sure = tag([{ text: 'you', confidence: 0.99 }, { text: "can't", confidence: 0.95 }]);
   assert.deepEqual(sure, []);
   const unsure = tag([{ text: 'you', confidence: 0.99 }, { text: 'can', confidence: LOW_CONFIDENCE - 0.1 }]);
-  assert.deepEqual(unsure, [{ index: 1, kind: 'negation', options: ['can', "can't"], unsure: true }]);
+  assert.deepEqual(unsure, [{ index: 1, span: 1, kind: 'negation', options: ['can', "can't"], unsure: true }]);
 });
 
 test('a number is flagged at any score, and a low score marks it unsure', () => {
@@ -62,6 +87,7 @@ test('a number is flagged at any score, and a low score marks it unsure', () => 
 
 test('buttons spell the digits apart', () => {
   assert.equal(spellOut('15'), '1 5');
+  assert.equal(spellOut('2.5'), '2 . 5');
   assert.equal(spellOut('milligrams'), 'milligrams');
 });
 

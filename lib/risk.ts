@@ -6,6 +6,7 @@ export type Word = { text: string; confidence?: number };
 export type Kind = 'number' | 'time' | 'dose' | 'unit' | 'negation';
 export type Flag = {
   index: number; // position in the word list
+  span: number; // how many words it covers: 2 for "forty five", else 1
   kind: Kind;
   options: string[]; // what was heard first, then what it could have been
   unsure: boolean; // the speech service itself gave this word a low score
@@ -38,8 +39,13 @@ function unitOf(token: string): string | null {
   return SOUNDALIKE[token]?.group === 'unit' ? token : null;
 }
 
+// 15, 2.5 and 1,500 are all one number.
+const DIGITS = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/;
+const GLUED = /^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(mg|mcg|g|kg|ml)$/;
+const valueOf = (token: string) => Number(token.replace(/,/g, ''));
+
 function isNumber(token: string): boolean {
-  return /^\d+$/.test(token) || WORD_VALUE.has(token) || token === 'hundred' || token === 'thousand';
+  return DIGITS.test(token) || WORD_VALUE.has(token) || token === 'hundred' || token === 'thousand';
 }
 
 // Numbers that sound like n, nearest first. Only whole words in the table have partners.
@@ -67,14 +73,20 @@ function clockOptions(token: string): string[] | null {
 export function tag(words: Word[]): Flag[] {
   const tokens = words.map((w) => clean(w.text));
   const flags: Flag[] = [];
-  const add = (index: number, kind: Kind, options: string[]) => {
-    const c = words[index].confidence;
+  const add = (index: number, kind: Kind, options: string[], span = 1) => {
+    const scores = words.slice(index, index + span).map((w) => w.confidence).filter((c) => c !== undefined);
     flags.push({
       index,
+      span,
       kind,
       options: [...new Set(options)].slice(0, MAX_OPTIONS),
-      unsure: c !== undefined && c < LOW_CONFIDENCE,
+      unsure: scores.some((c) => c < LOW_CONFIDENCE),
     });
+  };
+  // "forty five" is one number, 45. Its second word is handled with the first.
+  const onesAfterTens = (i: number) => {
+    const v = WORD_VALUE.get(tokens[i] ?? '');
+    return TENS.includes(tokens[i - 1] ?? '') && v !== undefined && v >= 1 && v <= 9;
   };
 
   tokens.forEach((token, i) => {
@@ -87,25 +99,26 @@ export function tag(words: Word[]): Flag[] {
     if (clock) return add(i, 'time', clock);
 
     // 50mg written as one word
-    const glued = /^(\d+)(mg|mcg|g|kg|ml)$/.exec(token);
+    const glued = GLUED.exec(token);
     if (glued) {
-      const n = Number(glued[1]);
-      return add(i, 'dose', [token, ...soundAlikeNumbers(n).map((v) => `${v}${glued[2]}`)]);
+      return add(i, 'dose', [token, ...soundAlikeNumbers(valueOf(glued[1])).map((v) => `${v}${glued[2]}`)]);
     }
 
-    if (/^\d+$/.test(token) || WORD_VALUE.has(token)) {
-      const n = WORD_VALUE.get(token) ?? Number(token);
-      const beforeUnit = unitOf(next) !== null;
-      const beforeClock = CLOCK_WORDS.has(next);
-      // "forty five" and "sixty six" are one number. Swapping half of it gives nonsense.
-      const nextValue = WORD_VALUE.get(next);
-      const prevValue = WORD_VALUE.get(prev);
-      const startsCompound = TENS.includes(token) && nextValue !== undefined && nextValue >= 1 && nextValue <= 9;
-      const endsCompound = TENS.includes(prev) && prevValue !== undefined && n >= 1 && n <= 9 && WORD_VALUE.has(token);
-      const partners = startsCompound || endsCompound ? [] : soundAlikeNumbers(n);
+    if (onesAfterTens(i)) return;
+    if (DIGITS.test(token) || WORD_VALUE.has(token)) {
+      // "forty five" and "sixty six" are one number. Swapping half of it gives nonsense,
+      // so it has no sound-alike and is flagged only as a dose or a time, with its whole value.
+      const span = onesAfterTens(i + 1) ? 2 : 1;
+      const after = tokens[i + span] ?? '';
+      const n = span === 2 ? WORD_VALUE.get(token)! + WORD_VALUE.get(next)! : WORD_VALUE.get(token) ?? valueOf(token);
+      const beforeUnit = unitOf(after) !== null;
+      const beforeClock = CLOCK_WORDS.has(after);
+      const partners = span === 2 ? [] : soundAlikeNumbers(n);
       if (partners.length === 0 && !beforeUnit && !beforeClock) return;
       const kind: Kind = beforeUnit ? 'dose' : beforeClock ? 'time' : 'number';
-      return add(i, kind, [String(n), ...partners.map(String)]);
+      // 2.5 and 1,500 are shown as they were written
+      const shown = WORD_VALUE.has(token) || /^\d+$/.test(token) ? String(n) : token;
+      return add(i, kind, [shown, ...partners.map(String)], span);
     }
 
     // milligrams / micrograms, only when it follows a number
@@ -131,7 +144,7 @@ export function flagShare(words: Word[]): number {
 
 // What the two big buttons show: 15 becomes "1 5" so it cannot be misheard again.
 export function spellOut(option: string): string {
-  return /^[\d:]+$/.test(option) ? option.split('').join(' ') : option;
+  return /^[\d:.,]+$/.test(option) ? option.split('').join(' ') : option;
 }
 
 export function toWords(text: string): Word[] {
