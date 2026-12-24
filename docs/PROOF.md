@@ -153,3 +153,50 @@ Speech score of numbers, times and doses: 105 heard right, mean 0.944; 12 mishea
 Caption lag behind the audio: median -18 ms, worst 1836 ms, over 294 updates
 PASS: every clip went through the live socket once. Wrote data/results.json.
 ```
+
+## 2026-12-24 02:21 PASS command: `node scripts/mic-walk.mjs`
+Commit: 32e75ac
+Exit 0 in 119 s
+```
+ok   1280px clip 02: the page says where the sound goes before the press
+ok   1280px clip 02: "Listening" shows, with a Stop button
+     clip said "eight fifteen". caption: Take fifty milligrams at eight fifty, and you can eat first.
+     flags: 50 / 15?  milligrams / kilograms?  8 / 80?  50 / 15?
+ok   1280px clip 02: caption words arrived
+ok   1280px clip 02: at least one number is flagged
+ok   1280px clip 02: no sideways scroll
+ok   1280px clip 02: the tap card opens
+[42 lines left out]
+ok   390px clip 02: the mic is still on while listening
+ok   390px clip 02: Stop releases the mic track
+ok   390px clip 02: the page says it stopped and keeps the words
+ok   390px clip 02: no page errors 
+ok   390px clip 06: the page says where the sound goes before the press
+ok   390px clip 06: "Listening" shows, with a Stop button
+     clip said "ten fifteen". caption: Room 14 opens at 10:15, and you can wait inside.
+     flags: 14 / 40?  10:15 / 10:50?
+ok   390px clip 06: caption words arrived
+ok   390px clip 06: at least one number is flagged
+ok   390px clip 06: no sideways scroll
+ok   390px clip 06: the tap card opens
+ok   390px clip 06: the tap turns it green: 14 ✓ confirmed by speaker
+ok   390px clip 06: the mic is still on while listening
+ok   390px clip 06: Stop releases the mic track
+ok   390px clip 06: the page says it stopped and keeps the words
+ok   390px clip 06: no page errors 
+ok   390px page hidden: the mic turns off and the page says so
+ok   390px mic refused: the page says "Mic refused"
+ok   390px mic refused: the typed box still flags, nothing claims to listen
+ok   390px no mic: the page says "No mic"
+ok   390px token route answers 503: the page says "No token"
+ok   390px token route answers 503: the mic is released
+ok   390px token route answers 503: the typed box still flags
+ok   390px token route answers 502: the page says "No token"
+ok   390px token route answers 502: the mic is released
+ok   390px token route answers 502: the typed box still flags
+ok   390px token route answers 429: the page says "Limit reached"
+ok   390px token route answers 429: the mic is released
+ok   390px token route answers 429: the typed box still flags
+ok   390px no key on the server: "Not connected", and the mic button is off
+PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.
+```

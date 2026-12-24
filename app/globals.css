@@ -186,6 +186,8 @@ textarea { width: 100%; padding: 10px 12px; border: 3px solid var(--ink); border
 .board th { font-weight: 700; }
 .board th:first-child { text-align: left; }
 .board thead th { border-bottom: 2px solid var(--teal); vertical-align: bottom; }
+@media (max-width: 640px) { .board { font-size: 12px; } .board th, .board td { padding: 0.35em 0.35em; } }
+.board small { display: block; font-size: 1em; font-weight: 500; }
 .misses { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .more summary { cursor: pointer; }
 .more[open] summary { margin-bottom: 4px; }

@@ -262,7 +262,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
                 <tbody>
                   {Object.entries(sb.levels).map(([name, t]) => (
                     <tr key={name}>
-                      <th scope="row">{name} ({t.noiseDb} dB)</th><td>{t.items}</td><td>{t.misheard}</td><td>{t.caught}</td><td>{t.missed}</td><td>{t.rightFlagged} of {t.right}</td>
+                      <th scope="row">{name} <small>{t.noiseDb} dB</small></th><td>{t.items}</td><td>{t.misheard}</td><td>{t.caught}</td><td>{t.missed}</td><td>{t.rightFlagged} of {t.right}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -297,7 +297,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         <summary className="box">How the flags are chosen, limits and sources</summary>
         <p className="box tiny">
           Flags come from fixed rules and a sound-alike table built from the CMU pronouncing dictionary. A number is flagged when it has a sound-alike, comes before a dose unit, or is a clock time.
-          Names are not flagged yet. Nothing you type is saved or sent.
+          Names are not flagged yet. Nothing you type is saved or sent. With the mic on, only final words are flagged, so a flag does not come and go.
         </p>
         <p className="box tiny">
           The table holds {facts.tableWords} words and {facts.pairs} sound-alike pairs. On a public-domain play of{' '}
@@ -308,7 +308,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           above also flags milligrams against kilograms. The time it shows is counted in your browser.
         </p>
         <p className="box tiny">
-          This page flags a word, asks the speaker and records the tap. It is not a medical device and is not for clinical use.
+          This page flags a word, asks the speaker and records the tap. It is an educational prototype. It is not a medical device and is not for clinical use.
         </p>
         <p className="box tiny">
           Sources:{' '}
