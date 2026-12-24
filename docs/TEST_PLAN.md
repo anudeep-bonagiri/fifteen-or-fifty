@@ -4,7 +4,7 @@ Both plans were committed before the clips they talk about were made. The git lo
 
 ## Plan 2, 2026-12-24: is my rule better than one line of code?
 
-After the first test someone pointed out that one line, "flag any word that scored under 0.85", did better than my second rule on the same 60 clips: 35 of 52 misheard words caught with 23 false alarms, against 34 with 53. But 0.85 was picked after looking at those clips, so that is a hint and not a result. This settles it.
+After the first test a review of the project pointed out that one line, "flag any word that scored under 0.85", did better than my second rule on the same 60 clips: 35 of 52 misheard words caught with 23 false alarms, against 34 with 53. But 0.85 was picked after looking at those clips, so that is a hint and not a result. This settles it.
 
 **Rule A, the second rule.** Unchanged, in lib/second-rule.ts. Its own limit for each kind of word: 0.95 for numbers, times and units, 0.85 for a plain word where a number belongs, 0.7 for can and can't, 0.6 for the rest. A line with 3 or more words under 0.6, making up at least a third of it, is one flag.
 

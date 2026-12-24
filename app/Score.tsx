@@ -52,7 +52,7 @@ export default function Score({ results }: { results: Results }) {
       <details className="more">
         <summary className="box tiny">A one-line rule beat mine. The full test.</summary>
         <p className="box tiny">
-          I had a rule with six limits. Someone showed me that one line, "flag any word under 0.85", might beat it. So I wrote
+          I had a rule with six limits. A review pointed out that one line, "flag any word under 0.85", might beat it. So I wrote
           down both rules and what would count as better, made {fresh.sentences} new sentences, and sent them through Deepgram ({fresh.model})
           once at three noise levels. The one line won, so the page uses it.
         </p>

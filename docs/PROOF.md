@@ -398,3 +398,129 @@ missed by the new rule: loud 38 "can" printed as "nothing"
 Verdict on the new clips, by the plan written before the run: better, but it did not hold up.
 Wrote data/results.json.
 ```
+
+## 2026-12-24 15:30 PASS command: `node scripts/mic-walk.mjs`
+Commit: b677a20
+Exit 0 in 60 s
+```
+ok   1280px clip loud/03: the page says where the sound goes before the press
+ok   1280px clip loud/03: "Listening" shows, with a Stop button
+     clip said "gate thirty". caption: The bus leaves at 07:13 and day? 13, and we? have green five?
+     flags: and day?  we?  five?. thin lines: 07:13  13,
+ok   1280px clip loud/03: caption words arrived
+ok   1280px clip loud/03: at least one number is marked
+ok   1280px clip loud/03: no sideways scroll
+ok   1280px clip loud/03: the tap card opens
+[41 lines left out]
+ok   390px clip loud/03: the mic is still on while listening
+ok   390px clip loud/03: Stop releases the mic track
+ok   390px clip loud/03: the page says it stopped and keeps the words
+ok   390px clip loud/03: no page errors 
+ok   390px clip cafe/06: the page says where the sound goes before the press
+ok   390px clip cafe/06: "Listening" shows, with a Stop button
+     clip said "ten fifteen". caption: Room 14 opens at 10:15, and you can wait inside.
+     flags: none. thin lines: 14  10:15,
+ok   390px clip cafe/06: caption words arrived
+ok   390px clip cafe/06: at least one number is marked
+ok   390px clip cafe/06: no sideways scroll
+ok   390px clip cafe/06: the tap card opens
+ok   390px clip cafe/06: the tap turns it green: 10:50 ✓ confirmed by speaker
+ok   390px clip cafe/06: the mic is still on while listening
+ok   390px clip cafe/06: Stop releases the mic track
+ok   390px clip cafe/06: the page says it stopped and keeps the words
+ok   390px clip cafe/06: no page errors 
+ok   390px page hidden: the mic turns off and the page says so
+ok   390px mic refused: the page says "Mic refused"
+ok   390px mic refused: the typed box still flags, nothing claims to listen
+ok   390px no mic: the page says "No mic"
+ok   390px token route answers 503: the page says "No token"
+ok   390px token route answers 503: the mic is released
+ok   390px token route answers 503: the typed box still flags
+ok   390px token route answers 502: the page says "No token"
+ok   390px token route answers 502: the mic is released
+ok   390px token route answers 502: the typed box still flags
+ok   390px token route answers 429: the page says "Limit reached"
+ok   390px token route answers 429: the mic is released
+ok   390px token route answers 429: the typed box still flags
+ok   390px no key on the server: the mic section is hidden
+PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.
+```
+
+## 2026-12-24 15:31 PASS command: `node scripts/stream-walk.mjs`
+Commit: b677a20
+Exit 0 in 8 s
+```
+ok   the mic runs for five minutes
+ok   the card shows the sentence with a blank in it
+ok   the sentence is big enough to read turned round (30.744 px)
+ok   Tab stays inside the card
+ok   Shift+Tab stays inside the card
+ok   the card closes on the answer
+ok   words heard while the card was open are on their own line: ["Go to room 50 ✓ confirmed by speaker on the left","and never after nine"]
+ok   an answer survives the same sound being sent again
+ok   a green answer can be tapped and changed
+ok   undo puts the question back
+ok   Back closes the card and leaves the page alone
+ok   one choice is a yes or no, not a lone button
+ok   the keypad answer lands in the caption
+ok   a noisy line asks the speaker to say it again, with no typing box
+ok   the card shows the repeat as it is heard
+ok   the repeat is on a new line under the noisy one
+ok   the next words are not hidden under anything
+ok   near the end one press gives five more minutes on the same mic
+ok   left alone it stops after five minutes
+ok   starting again keeps every line and answer
+ok   when the limit per visitor is reached the page says so
+ok   the lines go only when asked
+ok   no sideways scroll
+ok   no page errors 
+Taps from amber to green: 2 for a number on a button, 5 for 16 on the keypad, 2 for a noisy line said again.
+PASS: live captions with a fake speech service, at 390 px.
+```
+
+## 2026-12-24 15:32 PASS command: `node scripts/scoreboard.mjs`
+Commit: b677a20
+Exit 0 in 0 s
+```
+== First 60 clips: the second rule was tuned on them (2026-12-24, nova-3) ==
+quiet -18 dB: 20 clips, 71 risky items, 2 misheard, 69 heard right, the truth on a card for 1
+   first rule : caught 0 of 2 (0 on the word, 0 beside a missing word, 0 by a noisy line), offered 0. False alarms 43 of 69 (62%). 47 flags on 20% of words. Net -62.3
+   second rule: caught 2 of 2 (1 on the word, 1 beside a missing word, 0 by a noisy line), offered 1. False alarms 10 of 69 (14%). 14 flags on 8% of words. Net 85.5
+   under 0.85 : caught 1 of 2 (0 on the word, 1 beside a missing word, 0 by a noisy line), offered 0. False alarms 3 of 69 (4%). 13 flags on 6% of words. Net 45.7
+cafe -8 dB: 20 clips, 71 risky items, 7 misheard, 64 heard right, the truth on a card for 1
+   first rule : caught 0 of 7 (0 on the word, 0 beside a missing word, 0 by a noisy line), offered 0. False alarms 43 of 64 (67%). 49 flags on 21% of words. Net -67.2
+   second rule: caught 6 of 7 (5 on the word, 0 beside a missing word, 1 by a noisy line), offered 1. False alarms 12 of 64 (19%). 20 flags on 12% of words. Net 67.0
+[148 lines left out]
+missed by the 0.85 rule: loud 49 "can't" printed as "nothing"
+missed by the 0.85 rule: loud 50 "thirteen" printed as "nothing"
+missed by the 0.85 rule: loud 50 "two thirteen" printed as "nothing"
+missed by the 0.85 rule: loud 50 "can" printed as "nothing"
+missed by the 0.85 rule: loud 51 "eighty" printed as "nothing"
+missed by the 0.85 rule: loud 51 "one fifty" printed as "nothing"
+missed by the 0.85 rule: loud 51 "can't" printed as "nothing"
+missed by the 0.85 rule: loud 52 "nineteen" printed as "nothing"
+missed by the 0.85 rule: loud 52 "four forty" printed as "nothing"
+missed by the 0.85 rule: loud 52 "can" printed as "nothing"
+missed by the 0.85 rule: loud 54 "can" printed as "nothing"
+missed by the 0.85 rule: loud 55 "fifteen" printed as "nothing"
+missed by the 0.85 rule: loud 55 "milliliters" printed as "nothing"
+missed by the 0.85 rule: loud 55 "six thirty" printed as "nothing"
+missed by the 0.85 rule: loud 55 "can't" printed as "nothing"
+missed by the 0.85 rule: loud 56 "twenty" printed as "nothing"
+missed by the 0.85 rule: loud 56 "grams" printed as "nothing"
+missed by the 0.85 rule: loud 56 "ten fifty" printed as "nothing"
+missed by the 0.85 rule: loud 56 "can" printed as "nothing"
+missed by the 0.85 rule: loud 57 "eighty" printed as "nothing"
+missed by the 0.85 rule: loud 57 "milligrams" printed as "nothing"
+missed by the 0.85 rule: loud 57 "one fourteen" printed as "nothing"
+missed by the 0.85 rule: loud 57 "can't" printed as "nothing"
+missed by the 0.85 rule: loud 58 "seventeen" printed as "nothing"
+missed by the 0.85 rule: loud 58 "units" printed as "nothing"
+missed by the 0.85 rule: loud 58 "can" printed as "nothing"
+missed by the 0.85 rule: loud 60 "sixty" printed as "nothing"
+missed by the 0.85 rule: loud 60 "grams" printed as "nothing"
+missed by the 0.85 rule: loud 60 "five thirteen" printed as "nothing"
+missed by the 0.85 rule: loud 60 "can" printed as "nothing"
+On the fresh clips: net -8.3 for the second rule, 7.1 for the 0.85 rule. By the plan the page uses: simple.
+Wrote data/results.json.
+```
