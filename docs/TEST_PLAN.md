@@ -1,0 +1,32 @@
+# Test plans, written before each test
+
+Both plans were committed before the clips they talk about were made. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
+
+## Plan 2, 2026-12-24: is my rule better than one line of code?
+
+After the first test someone pointed out that one line, "flag any word that scored under 0.85", did better than my second rule on the same 60 clips: 35 of 52 misheard words caught with 23 false alarms, against 34 with 53. But 0.85 was picked after looking at those clips, so that is a hint and not a result. This settles it.
+
+**Rule A, the second rule.** Unchanged, in lib/second-rule.ts. Its own limit for each kind of word: 0.95 for numbers, times and units, 0.85 for a plain word where a number belongs, 0.7 for can and can't, 0.6 for the rest. A line with 3 or more words under 0.6, making up at least a third of it, is one flag.
+
+**Rule B, the one-line rule.** In lib/risk.ts. Any word under 0.85 is flagged. A number of several words, like "eight fifty", takes its lowest score. The sound-alike table only gives the other choices on the card. The noisy line flag stays, exactly as in rule A. I say that now, knowing it costs rule B: on the second set of clips it adds 2 catches and 6 false alarms. It stays because it turns 274 separate flags into 178, and because the page needs it to ask for a repeat.
+
+**What counts as better.** One number: the share of misheard risky words caught, less the share of rightly heard risky words flagged. The higher number wins. If they are within 5 points of each other, the shorter rule wins, because it is easier to explain and to check. The share of all caption words marked is reported next to it and does not decide.
+
+**The page ships whichever wins**, also if that is the one-line rule. Fewer than 10 misheard words means the test is too small to say, and then the page keeps the shorter rule and says so.
+
+**The clips.** 20 new sentences at three noise levels, 60 clips, sent once. Nothing is tuned afterwards.
+- Voices: Fred, Kathy, Ralph and Albert read 16 of them. They have never read a test sentence before. They were part of the background chatter in the first two sets, so they are not in the noise this time. macOS has no other plain English voice left. Junior and Rocko (US) read the other 4. They are no accent twin of a voice rule A was tuned on, but they did read in the second set, which 0.85 was picked on. That could not be avoided without using joke voices.
+- Noise: a different recipe. The first two sets had four people talking over each other and pink noise. This one is a tiled hall with nobody talking: an echo on the voice, a low rumble, bursts of steam and a till that beeps. Levels against the voice: -10, -3 and +3 dB.
+- Numbers go up to 99, because the counting code reads no hundreds.
+
+**What came of it:** see the end of this file once the run is done.
+
+## Plan 1, 2026-12-24: does the second rule beat the first?
+
+- The second rule was tuned only on the first 60 clips. Those numbers are practice, not proof.
+- 20 new sentences at the same three noise levels, made the same way, with voices, doses and times that the first 60 do not have. Each clip is sent once. Both rules are scored on the same words. The rule is not changed afterwards.
+- Better: on the new clips the second rule catches more of the misheard words than the first AND flags fewer of the words heard right. Mixed: only one of the two. Worse: neither.
+- Held up: better, and it also catches at least half of the misheard words while flagging at most 30% of the right ones.
+- Fewer than 10 misheard words: too small to say.
+
+**What came of it:** better, but it did not hold up. 34 of 52 caught against 8, and 53 of 152 right ones flagged against 95. That is 35%, over the 30% line. No limit was changed after. lib/risk.ts did change after the run, for one coding mistake: a run of unclear words could cross a full stop into the next line, so two flags overlapped in one clip. The fix added one flag on one word and changed nothing that was caught, missed or a false alarm.

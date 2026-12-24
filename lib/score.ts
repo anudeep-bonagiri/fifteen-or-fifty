@@ -11,6 +11,7 @@ export type Scored = {
   flagged: boolean; // a flag covers the caption words in its place
   besideHole: boolean; // nothing was printed for it, and a flag covers the spot where it is missing
   byLine: boolean; // the flag that covers it is the one on a whole noisy line
+  offered: boolean; // misheard, and what was really said is one of the choices on the card
   score: number | null; // lowest speech score among those caption words
   asNumber: boolean; // a misheard item whose place in the caption holds some other number
 };
@@ -70,7 +71,7 @@ export function lineUp(said: string[], heard: string[]): number[] {
   return to;
 }
 
-type Mark = { index: number; span: number; kind?: string };
+type Mark = { index: number; span: number; kind?: string; options?: string[] };
 export type ClipScore = {
   items: Scored[];
   words: number; // caption words
@@ -125,6 +126,7 @@ export function scoreClip(text: string, items: Item[], heard: Word[], flags: Mar
       flagged: at.length > 0 && hits.length > 0,
       besideHole: at.length === 0 && hits.length > 0,
       byLine: hits.length > 0 && hits.every((f) => f.kind === 'line'),
+      offered: !right && hits.some((f) => f.options?.some((o) => canon(o.split(' ')).map((x) => x.tok).join('') === want.join(''))),
       score: scores.length ? Math.min(...scores) : null,
       asNumber: !right && places.some((j) => /^\d/.test(got[j].tok)),
     };
