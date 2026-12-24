@@ -94,7 +94,8 @@ export function sceneRounds(): Round[] {
 export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
 export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: { first: RuleTally; now: RuleTally } };
 export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; first: string; now: string };
-export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; mishearings: Mishearing[] };
+export type VoiceTally = { items: number; misheard: number; right: number; rightFlagged: number };
+export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, VoiceTally>; mishearings: Mishearing[] };
 export type Scoreboard = { first: Board; new?: Board; verdict?: string };
 export type Facts = { tableWords: number; pairs: number; playWords: number; playFlags: number; scoreboard: Scoreboard | null };
 export function facts(): Facts {

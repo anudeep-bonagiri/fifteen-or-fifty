@@ -72,11 +72,12 @@ The order can be checked in the git log: the rule, then the new sentences, then 
 - **Real voices.** Every test clip is a synthetic voice. The mic has been tested with a fake microphone playing those clips, not in a real room.
 - **Real readers.** It has not been tested with a deaf or hard of hearing reader.
 
-## Privacy and limits
+## Responsible AI
 
-- With the mic on, the sound goes to Deepgram to be turned into words. The page stores no sound and no transcript. Typed text never leaves the browser.
-- The rules are for English numbers and units only. Synthetic voices do not stand for all accents. Speech services can score some accents lower than others, which would mean more flags for those speakers. I have not measured that.
-- A flag is a question, not a fix. A flagged word is right only after the speaker taps.
+- **Limits.** A flag is a question, not a fix. A flagged word is right only after the speaker taps. A word with no flag can still be wrong: 18 of 52 were. It works for English numbers and units only.
+- **Bias.** It does not treat every voice the same. Among the ten voices of the new clips, one had 2 of 18 risky words misheard and another 11 of 24, and false alarms ran from 3 of 20 right words to 7 of 14. These are synthetic voices with a few clips each, so they do not measure real accents. A speaker the service hears badly will be asked to repeat more often, and that is a real cost.
+- **Privacy.** With the mic on, the sound goes to Deepgram to be turned into words, and the page says so before the press. The page stores no sound and no transcript. Typed text never leaves the browser. What Deepgram keeps is set by its own terms, not by this page. The voice belongs to the person you are talking to, so ask them before you turn the mic on.
+- **Ethics.** The risk is trusting it too much. A caption with no amber looks checked, so the page prints what it misses beside what it catches. It is not for clinical use, and it does not replace an interpreter or a written note.
 
 ## How it was made
 

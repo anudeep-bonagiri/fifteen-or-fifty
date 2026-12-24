@@ -182,6 +182,11 @@ function Score({ board }: { board: Facts['scoreboard'] }) {
   const missed = test.mishearings.filter((m) => !m.now);
   const calm = Object.entries(test.levels).filter(([name]) => name !== 'loud').map(([, l]) => l);
   const sum = (of: (l: (typeof calm)[number]) => number) => calm.reduce((n, l) => n + of(l), 0);
+  // The voices it treats best and worst.
+  const voices = Object.values(test.byVoice);
+  const heard = [...voices].sort((a, b) => a.misheard / a.items - b.misheard / b.items);
+  const alarms = [...voices].sort((a, b) => a.rightFlagged / a.right - b.rightFlagged / b.right);
+  const last = voices.length - 1;
   return (
     <section className="score" id="score">
       <h2 className="box head">How often is it wrong?</h2>
@@ -224,6 +229,11 @@ function Score({ board }: { board: Facts['scoreboard'] }) {
           Most of the gain is in the loud clips. In the quiet and cafe clips it caught {sum((l) => l.rules.now.caught)} of{' '}
           {sum((l) => l.misheard)} and the first rule caught {sum((l) => l.rules.first.caught)}. {now.byLine} of the {now.caught} it caught sat in a line
           marked as too noisy, which is why it marks more words in all.
+        </p>
+        <p className="box tiny">
+          It does not treat every voice the same. Of the {voices.length} voices, one had {share(heard[0].misheard, heard[0].items)} risky words misheard
+          and another {share(heard[last].misheard, heard[last].items)}. False alarms ran from {share(alarms[0].rightFlagged, alarms[0].right)} right words to{' '}
+          {share(alarms[last].rightFlagged, alarms[last].right)}. Real accents may differ more.
         </p>
         <p className="box tiny">The {missed.length} it missed:</p>
         <ul className="misses">

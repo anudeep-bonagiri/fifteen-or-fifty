@@ -289,6 +289,98 @@
     }
    }
   },
+  "byVoice": {
+   "Samantha": {
+    "items": 21,
+    "misheard": 0,
+    "right": 21,
+    "rightFlagged": 2
+   },
+   "Daniel": {
+    "items": 21,
+    "misheard": 1,
+    "right": 20,
+    "rightFlagged": 5
+   },
+   "Karen": {
+    "items": 21,
+    "misheard": 2,
+    "right": 19,
+    "rightFlagged": 4
+   },
+   "Moira": {
+    "items": 18,
+    "misheard": 1,
+    "right": 17,
+    "rightFlagged": 0
+   },
+   "Rishi": {
+    "items": 21,
+    "misheard": 1,
+    "right": 20,
+    "rightFlagged": 0
+   },
+   "Tessa": {
+    "items": 12,
+    "misheard": 0,
+    "right": 12,
+    "rightFlagged": 6
+   },
+   "Aman": {
+    "items": 12,
+    "misheard": 0,
+    "right": 12,
+    "rightFlagged": 1
+   },
+   "Tara": {
+    "items": 9,
+    "misheard": 0,
+    "right": 9,
+    "rightFlagged": 3
+   },
+   "Eddy (English (US))": {
+    "items": 12,
+    "misheard": 1,
+    "right": 11,
+    "rightFlagged": 1
+   },
+   "Flo (English (UK))": {
+    "items": 9,
+    "misheard": 4,
+    "right": 5,
+    "rightFlagged": 1
+   },
+   "Reed (English (US))": {
+    "items": 12,
+    "misheard": 1,
+    "right": 11,
+    "rightFlagged": 3
+   },
+   "Sandy (English (UK))": {
+    "items": 9,
+    "misheard": 5,
+    "right": 4,
+    "rightFlagged": 1
+   },
+   "Shelley (English (US))": {
+    "items": 12,
+    "misheard": 4,
+    "right": 8,
+    "rightFlagged": 2
+   },
+   "Grandma (English (US))": {
+    "items": 9,
+    "misheard": 5,
+    "right": 4,
+    "rightFlagged": 2
+   },
+   "Grandpa (English (UK))": {
+    "items": 15,
+    "misheard": 7,
+    "right": 8,
+    "rightFlagged": 3
+   }
+  },
   "mishearings": [
    {
     "level": "quiet",
@@ -943,6 +1035,68 @@
       "flaggedWords": 0
      }
     }
+   }
+  },
+  "byVoice": {
+   "Rocko (English (US))": {
+    "items": 24,
+    "misheard": 6,
+    "right": 18,
+    "rightFlagged": 7
+   },
+   "Rocko (English (UK))": {
+    "items": 18,
+    "misheard": 6,
+    "right": 12,
+    "rightFlagged": 5
+   },
+   "Eddy (English (UK))": {
+    "items": 21,
+    "misheard": 5,
+    "right": 16,
+    "rightFlagged": 5
+   },
+   "Flo (English (US))": {
+    "items": 18,
+    "misheard": 5,
+    "right": 13,
+    "rightFlagged": 4
+   },
+   "Grandma (English (UK))": {
+    "items": 18,
+    "misheard": 4,
+    "right": 14,
+    "rightFlagged": 7
+   },
+   "Grandpa (English (US))": {
+    "items": 24,
+    "misheard": 4,
+    "right": 20,
+    "rightFlagged": 3
+   },
+   "Reed (English (UK))": {
+    "items": 18,
+    "misheard": 2,
+    "right": 16,
+    "rightFlagged": 5
+   },
+   "Sandy (English (US))": {
+    "items": 24,
+    "misheard": 11,
+    "right": 13,
+    "rightFlagged": 6
+   },
+   "Shelley (English (UK))": {
+    "items": 18,
+    "misheard": 4,
+    "right": 14,
+    "rightFlagged": 5
+   },
+   "Junior": {
+    "items": 21,
+    "misheard": 5,
+    "right": 16,
+    "rightFlagged": 6
    }
   },
   "mishearings": [

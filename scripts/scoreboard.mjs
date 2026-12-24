@@ -51,6 +51,7 @@ function board(name, file, title) {
   const total = group();
   const levels = Object.fromEntries(Object.entries(heard.levels).map(([l, noiseDb]) => [l, { noiseDb, ...group() }]));
   const byKind = {};
+  const byVoice = {}; // does the new rule treat one voice worse than another
   const mishearings = [];
   const scores = { right: [], misheard: [] };
   for (const c of heard.clips) {
@@ -58,7 +59,10 @@ function board(name, file, title) {
     const got = Object.fromEntries(Object.entries(RULES).map(([r, rule]) => [r, scoreClip(script.text, script.items, c.words, rule(c.words))]));
     const kindOf = (k) => (byKind[k] ??= { items: 0, misheard: 0, right: 0, rules: { first: blank(), now: blank() } });
     for (const t of [total, levels[c.level]]) { t.clips++; t.words += c.words.length; }
+    const voice = (byVoice[script.voice] ??= { items: 0, misheard: 0, right: 0, rightFlagged: 0 });
     got.now.items.forEach((item, n) => {
+      voice.items++;
+      if (item.right) { voice.right++; if (item.flagged) voice.rightFlagged++; } else voice.misheard++;
       const all = [total, levels[c.level], kindOf(item.kind)];
       for (const t of all) {
         t.items++;
@@ -87,7 +91,7 @@ function board(name, file, title) {
   const mean = (a) => (a.length ? Number((a.reduce((x, y) => x + y, 0) / a.length).toFixed(3)) : null);
   const lags = heard.clips.flatMap((c) => c.lags).sort((a, b) => a - b);
   return {
-    title, when: heard.when, model: heard.model, note: heard.note, sentences: heard.sentences, total, levels, byKind, mishearings,
+    title, when: heard.when, model: heard.model, note: heard.note, sentences: heard.sentences, total, levels, byKind, byVoice, mishearings,
     numberScores: { right: scores.right.length, rightMean: mean(scores.right), misheard: scores.misheard.length, misheardMean: mean(scores.misheard) },
     lagMs: { median: lags[Math.floor(lags.length / 2)], worst: lags[lags.length - 1], updates: lags.length },
   };
@@ -122,6 +126,7 @@ for (const [name, file, title] of SETS) {
   for (const [l, t] of Object.entries(b.levels)) line(`${l} ${t.noiseDb} dB`, t);
   line('total', b.total);
   for (const [k, t] of Object.entries(b.byKind)) console.log(`${k}: ${t.items} items, ${t.misheard} misheard, caught ${t.rules.first.caught} by the first rule and ${t.rules.now.caught} by the new one; ${t.rules.first.rightFlagged} and ${t.rules.now.rightFlagged} of ${t.right} right ones flagged`);
+  for (const [v, t] of Object.entries(b.byVoice)) console.log(`voice ${v}: ${t.misheard} of ${t.items} misheard, new rule flagged ${t.rightFlagged} of ${t.right} right ones`);
   console.log(`Printed as another number: ${b.total.asNumber}. Nothing printed: ${b.total.nothing}. Printed as a plain word: ${b.total.misheard - b.total.asNumber - b.total.nothing}.`);
   console.log(`Score of numbers, times and doses: ${b.numberScores.right} heard right, mean ${b.numberScores.rightMean}; ${b.numberScores.misheard} misheard, mean ${b.numberScores.misheardMean}`);
   console.log(`Caption lag behind the audio: median ${b.lagMs.median} ms, worst ${b.lagMs.worst} ms, over ${b.lagMs.updates} updates`);
