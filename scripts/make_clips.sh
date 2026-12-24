@@ -1,9 +1,13 @@
 #!/bin/sh
 # Makes the synthetic test clips: macOS voices mixed with synthetic cafe noise.
 # Output: clips/out/<level>/<id>.wav, 16 kHz mono 16-bit. Run: npm run clips
+# The second set: npm run clips -- new      (clips/sentences-new.json -> clips/out-new)
 set -eu
 cd "$(dirname "$0")/.."
+SET=clips/sentences.json
 OUT=clips/out
+if [ "${1:-}" = new ]; then SET=clips/sentences-new.json; OUT=clips/out-new; fi
+export SET
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT"
@@ -21,11 +25,11 @@ ffmpeg -v error -y \
   -map "[n]" -t 20 -ar 16000 -ac 1 "$TMP/noise.wav"
 
 node -e '
-const s = JSON.parse(require("fs").readFileSync("clips/sentences.json", "utf8"));
+const s = JSON.parse(require("fs").readFileSync(process.env.SET, "utf8"));
 for (const c of s.clips) console.log([c.id, c.voice, c.text].join("\t"));
 ' > "$TMP/list.tsv"
 LEVELS=$(node -e '
-const s = JSON.parse(require("fs").readFileSync("clips/sentences.json", "utf8"));
+const s = JSON.parse(require("fs").readFileSync(process.env.SET, "utf8"));
 console.log(Object.entries(s.levels).map(([k, v]) => k + ":" + v).join(" "));
 ')
 
