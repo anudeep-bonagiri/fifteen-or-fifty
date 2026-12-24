@@ -3,6 +3,7 @@
 // words again and again without hearing a clip twice. Scoring is in scripts/scoreboard.mjs.
 // Run: npm run listen -- first      (clips/sentences.json      -> data/heard-first.json)
 //      npm run listen -- new        (clips/sentences-new.json  -> data/heard-new.json)
+//      npm run listen -- fresh      (clips/sentences-fresh.json -> data/heard-fresh.json)
 // Needs DEEPGRAM_API_KEY and the clips from `npm run clips`. A clip already in the saved file is not sent
 // again, so a run cut short by the network carries on from where it stopped.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -12,9 +13,10 @@ const fail = (line) => { console.error(line); process.exit(1); };
 const SETS = {
   first: { file: 'clips/sentences.json', out: 'clips/out' },
   new: { file: 'clips/sentences-new.json', out: 'clips/out-new' },
+  fresh: { file: 'clips/sentences-fresh.json', out: 'clips/out-fresh' },
 };
 const name = process.argv[2] ?? '';
-const which = SETS[name] ?? fail('Say which set: first or new.');
+const which = SETS[name] ?? fail('Say which set: first, new or fresh.');
 const saved = new URL(`data/heard-${name}.json`, root);
 
 function readKey() {
@@ -92,7 +94,7 @@ function listen(token, audio) {
   });
 }
 
-const note = 'Synthetic macOS voices over synthetic cafe noise. No real person. Each clip sent once, live, through the Deepgram listen socket.';
+const note = 'Synthetic macOS voices over synthetic noise. No real person. Each clip sent once, live, through the Deepgram listen socket.';
 const before = existsSync(saved) ? JSON.parse(readFileSync(saved, 'utf8')) : null;
 const when = before?.when ?? new Date().toISOString();
 const clips = before?.clips ?? [];

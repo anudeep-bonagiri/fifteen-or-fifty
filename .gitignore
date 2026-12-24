@@ -26,6 +26,7 @@ docs/DEV_TEMPLATE.md
 docs/facts.json
 clips/out/
 clips/out-new/
+clips/out-fresh/
 .next/
 next-env.d.ts
 docs/inspo/

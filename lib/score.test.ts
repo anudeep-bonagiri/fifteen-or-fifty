@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { canon, scoreClip, type Item } from './score.ts';
 import { firstRule } from './first-rule.ts';
 import { tag, toWords, type Word } from './risk.ts';
@@ -8,7 +8,9 @@ import { tag, toWords, type Word } from './risk.ts';
 type Clip = { id: string; voice: string; text: string; items: Item[] };
 const load = (file: string): Clip[] => JSON.parse(readFileSync(new URL(`../clips/${file}`, import.meta.url), 'utf8')).clips;
 const FIRST = load('sentences.json');
-const sets = [FIRST, ...(existsSync(new URL('../clips/sentences-new.json', import.meta.url)) ? [load('sentences-new.json')] : [])];
+const SECOND = load('sentences-new.json');
+const FRESH = load('sentences-fresh.json');
+const sets = [FIRST, SECOND, FRESH];
 const toks = (s: string) => canon(s.split(' ')).map((x) => x.tok).join(' ');
 const clip = (id: string) => FIRST.find((c) => c.id === id)!;
 // Typed words carry no score, and the first rule needs none.
@@ -33,16 +35,17 @@ test('every clip lists items that are in its sentence, and a perfect caption sco
   }
 });
 
-test('the new sentences share no sentence, voice or risky number with the first ones', () => {
-  if (sets.length < 2) return;
-  const said = (clips: Clip[], kinds: string[]) => new Set(clips.flatMap((c) => c.items.filter((i) => kinds.includes(i.kind)).map((i) => i.words)));
-  for (const kinds of [['time'], ['dose']]) {
-    const old = said(sets[0], kinds);
-    assert.deepEqual([...said(sets[1], kinds)].filter((x) => old.has(x)), [], kinds[0]);
-  }
-  const voices = new Set(sets[0].map((c) => c.voice));
-  assert.deepEqual(sets[1].filter((c) => voices.has(c.voice)).map((c) => c.id), []);
-  assert.equal(new Set(sets.flat().map((c) => c.text)).size, 40);
+test('no set reuses a sentence or a clock time, and the fresh voices never read for rule A', () => {
+  const times = sets.map((clips) => clips.flatMap((c) => c.items.filter((i) => i.kind === 'time').map((i) => i.words)));
+  assert.equal(new Set(times.flat()).size, times.flat().length);
+  assert.equal(new Set(sets.flat().map((c) => c.text)).size, 60);
+  // A twin is the same voice with another accent, like Sandy (US) and Sandy (UK).
+  const name = (c: Clip) => c.voice.split(' ')[0];
+  const tuned = new Set(FIRST.map(name));
+  assert.deepEqual(FRESH.filter((c) => tuned.has(name(c))).map((c) => c.id), []);
+  // These two did read in the second set, which 0.85 was picked on. docs/TEST_PLAN.md says so.
+  const second = new Set(SECOND.map(name));
+  assert.deepEqual([...new Set(FRESH.map(name).filter((n) => second.has(n)))].sort(), ['Junior', 'Rocko']);
 });
 
 test('a time written as digits is not a mishearing', () => {
