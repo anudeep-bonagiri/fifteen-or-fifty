@@ -21,39 +21,63 @@ const swing = (from: number, to: number, over: number): Keyframe[] => [
 // Rough width of a spelled-out number in ems, so the numerals can fill the slab.
 const widthEm = (s: string) => [...s].reduce((n, ch) => n + (ch === ' ' ? 0.16 : ch === ':' ? 0.3 : 0.62), 0);
 
-export function Tiles({ rows, col }: { rows: Rows; col?: boolean }) {
+export function Tiles({ rows, col, label }: { rows: Rows; col?: boolean; label?: string }) {
   const say = (k: 'a' | 'b') => rows.cells.map((c) => c[k]).filter(Boolean).join(' ');
   const place = (i: number, j: number) => ({ '--i': i, '--j': j }) as CSSProperties;
   const extraA = rows.cells.some((c) => c.a && !c.b);
   const extraB = rows.cells.some((c) => c.b && !c.a);
-  return (
+  const n = rows.cells.length;
+  // When the one extra sound is the last of the top word, the label takes the row above and the tall tile stands beside it.
+  const head = !!label && !col && !extraB && rows.cells.every((c, k) => (k === n - 1 ? c.a && !c.b : c.a && c.b));
+  const o = head ? 1 : 0;
+  const grid = (
     <div
-      className={cls('tiles', col && 'col', extraA && 'up', extraB && 'down')}
+      className={cls('tiles', col && 'col', head && 'lead', !head && extraA && 'up', extraB && 'down')}
       role="img"
-      aria-label={`Sounds from the CMU dictionary. ${rows.a}: ${say('a')}. ${rows.b}: ${say('b')}. ${rows.apart} apart.`}
+      aria-label={`${label ? `${label}. ` : ''}Sounds from the CMU dictionary. ${rows.a}: ${say('a')}. ${rows.b}: ${say('b')}. ${rows.apart} apart.`}
     >
-      <span className="tword" style={place(1, 1)}>{rows.a}</span>
-      <span className="tword" style={place(1, 2)}>{rows.b}</span>
+      {head && <span className="thead" style={{ gridColumn: `1 / ${n + 1}`, gridRow: 1 }}>{label}</span>}
+      <span className="tword" style={place(1, 1 + o)}>{rows.a}</span>
+      <span className="tword" style={place(1, 2 + o)}>{rows.b}</span>
       {rows.cells.map((c, k) =>
         c.a && c.b ? (
           [
-            <span key={`a${k}`} className={cls('t', !c.same && 'diff')} style={place(k + 2, 1)}>{c.a}</span>,
-            <span key={`b${k}`} className={cls('t', !c.same && 'diff')} style={place(k + 2, 2)}>{c.b}</span>,
+            <span key={`a${k}`} className={cls('t', !c.same && 'diff')} style={place(k + 2, 1 + o)}>{c.a}</span>,
+            <span key={`b${k}`} className={cls('t', !c.same && 'diff')} style={place(k + 2, 2 + o)}>{c.b}</span>,
           ]
         ) : (
           [
-            <span key={`x${k}`} className={cls('t diff tall', c.a ? 'up' : 'down')} style={place(k + 2, c.a ? 1 : 2)}>{c.a ?? c.b}</span>,
-            <span key={`o${k}`} className="t none" style={place(k + 2, c.a ? 2 : 1)} />,
+            <span
+              key={`x${k}`}
+              className={cls('t diff tall', c.a ? 'up' : 'down')}
+              style={head ? ({ '--i': k + 2, gridRow: '1 / 3' } as CSSProperties) : place(k + 2, c.a ? 1 : 2)}
+            >
+              {c.a ?? c.b}
+            </span>,
+            <span key={`o${k}`} className="t none" style={place(k + 2, (c.a ? 2 : 1) + o)} />,
           ]
         ),
       )}
     </div>
+  );
+  if (head || !label) return grid;
+  return (
+    <>
+      {grid}
+      <p className="box tiny same">{label}</p>
+    </>
   );
 }
 
 export default function Scene({ sentence, rounds, facts }: { sentence: string; rounds: Round[]; facts: Facts }) {
   const words = sentence.split(' ');
   const roundOf = new Map(rounds.map((r, k) => [r.index, k]));
+  // A line may only break before the word that leads into a flag, so a number keeps its unit and no line ends on "for".
+  const phrases: number[][] = [];
+  words.forEach((_, i) => {
+    if (i === 0 || roundOf.has(i + 1)) phrases.push([]);
+    phrases[phrases.length - 1].push(i);
+  });
 
   const [typed, setTyped] = useState(0);
   const [round, setRound] = useState(0);
@@ -285,46 +309,52 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
         <div className="reader">
           <div className="top" aria-hidden={view === 'speaker'}>
             <p className="box name">Fifteen or Fifty</p>
-            <p className="box claim">Captions that flag risky numbers. The speaker taps the right one.</p>
+            <p className="box claim">Captions that flag risky numbers. The reader turns the phone. The speaker taps.</p>
           </div>
           <p className="cap" ref={cap} aria-hidden={view === 'speaker'}>
-            {words.map((w, i) => {
-              const k = roundOf.get(i);
-              const shown = i < typed || phase !== 'intro' || picks.length > 0;
-              const caret = phase === 'intro' && picks.length === 0 && i === typed - 1 && typed < words.length && <span className="caret" />;
-              const gap = i > 0 && <span key={`g${i}`} className={cls('w gap', !shown && 'wait')}> </span>;
-              if (k === undefined) return [gap, <span key={i} className={cls('w', !shown && 'wait')}>{w}{caret}</span>];
-              const r = rounds[k];
-              const done = k < picks.length;
-              const open = !done && k === round && asking;
-              return [
-                gap,
-                <span key={i} className={cls('w', !shown && 'wait')}>
-                  <span
-                    ref={(el) => {
-                      slots.current[k] = el;
-                    }}
-                    className={cls('flagged', done && 'ok', open && 'open')}
-                  >
-                    <span className="label">{r.options[0]} / {r.options[1]}?</span>
-                    {done && <span className="value">{picks[k]}</span>}
-                    {done && <span className="tag">confirmed by speaker</span>}
-                  </span>
-                  {caret}
-                </span>,
-              ];
-            })}
+            <span className="sample">Sample caption. Typed, not speech.</span>
+            {phrases.map((ph, n) => [
+              n > 0 && ' ',
+              <span key={n} className="ph">
+                {ph.map((i, j) => {
+                  const w = words[i];
+                  const k = roundOf.get(i);
+                  const shown = i < typed || phase !== 'intro' || picks.length > 0;
+                  const caret = phase === 'intro' && picks.length === 0 && i === typed - 1 && typed < words.length && <span className="caret" />;
+                  const gap = j > 0 && ' ';
+                  if (k === undefined) return [gap, <span key={i} className={cls('w', !shown && 'wait')}>{w}{caret}</span>];
+                  const r = rounds[k];
+                  const done = k < picks.length;
+                  const open = !done && k === round && asking;
+                  return [
+                    gap,
+                    <span key={i} className={cls('w', !shown && 'wait')}>
+                      <span
+                        ref={(el) => {
+                          slots.current[k] = el;
+                        }}
+                        className={cls('flagged', done && 'ok', open && 'open')}
+                      >
+                        <span className="label">{r.options[0]} / {r.options[1]}?</span>
+                        {done && <span className="value">{picks[k]}</span>}
+                        {done && <span className="tag">✓ confirmed by speaker</span>}
+                      </span>
+                      {caret}
+                    </span>,
+                  ];
+                })}
+              </span>,
+            ])}
           </p>
           <div className="under">
             {phase !== 'done' && now.rows && (
               <div className={cls('sounds', (typed <= now.index && phase === 'intro') && 'wait')}>
-                <Tiles rows={now.rows} />
-                <p className="box tiny same">{now.rows.apart === 1 ? 'One sound apart' : `${now.rows.apart} sounds apart`} (CMU dictionary)</p>
+                <Tiles rows={now.rows} label={`${optA} / ${optB}: ${now.rows.apart === 1 ? 'one sound' : `${now.rows.apart} sounds`} apart\nCMU dictionary`} />
               </div>
             )}
             {phase !== 'done' && (
               <p className={cls('box next', (typed <= now.index && phase === 'intro') && 'wait')}>
-                Heard: {optA} or {optB}. Not guessing. The speaker taps one.
+                {picks.length > round ? `${picks[round]}. Confirmed by speaker.` : `${optA} or ${optB}? Not guessing. The speaker taps one.`}
               </p>
             )}
             {phase === 'done' && (
@@ -388,7 +418,7 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
         <a className="chip main" href="#clips">Play a test clip</a>
         <a className="chip" href="#mic">Use my mic</a>
         <button className="chip" role="switch" aria-checked={sound} onClick={toggleSound}>
-          Cafe sound
+          Add noise
           <span className="track" aria-hidden="true"><span className="knob" /></span>
           {sound ? 'on' : 'off'}
         </button>
