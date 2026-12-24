@@ -51,7 +51,8 @@ async function open(size, args, prepare) {
   await page.addInitScript(spy);
   if (prepare) await prepare(page);
   await page.goto(URL_, { waitUntil: 'networkidle' });
-  await page.locator('#mic').scrollIntoViewIfNeeded();
+  // With no key on the server the section is hidden, so there is nothing to scroll to.
+  if (await page.locator('#mic').isVisible()) await page.locator('#mic').scrollIntoViewIfNeeded();
   return { browser, page, errors };
 }
 const press = (page) => page.getByRole('button', { name: 'Use my mic' }).click();

@@ -247,3 +247,154 @@ ok   390px token route answers 429: the typed box still flags
 ok   390px no key on the server: "Not connected", and the mic button is off
 PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.
 ```
+
+## 2026-12-24 14:16 FAIL command: `node scripts/mic-walk.mjs`
+Commit: d31c165
+Exit 1 in 123 s
+```
+ok   1280px clip 02: the page says where the sound goes before the press
+ok   1280px clip 02: "Listening" shows, with a Stop button
+     clip said "eight fifteen". caption: Take fifty milligrams at eight fifty, and you can eat first.
+     flags: 50 / 15?  8:50 / 8:15?. thin lines: milligrams
+ok   1280px clip 02: caption words arrived
+ok   1280px clip 02: at least one number is marked
+ok   1280px clip 02: no sideways scroll
+ok   1280px clip 02: the tap card opens
+ok   1280px clip 02: the tap turns it green: 50 ✓ confirmed by speaker
+ok   1280px clip 02: the mic is still on while listening
+ok   1280px clip 02: Stop releases the mic track
+ok   1280px clip 02: the page says it stopped and keeps the words
+ok   1280px clip 02: no page errors 
+ok   1280px clip 06: the page says where the sound goes before the press
+ok   1280px clip 06: "Listening" shows, with a Stop button
+     clip said "ten fifteen". caption: Room 14 opens at 10:15, and you can wait inside.
+     flags: none. thin lines: 14  10:15,
+ok   1280px clip 06: caption words arrived
+ok   1280px clip 06: at least one number is marked
+ok   1280px clip 06: no sideways scroll
+ok   1280px clip 06: the tap card opens
+ok   1280px clip 06: the tap turns it green: 14 ✓ confirmed by speaker
+ok   1280px clip 06: the mic is still on while listening
+ok   1280px clip 06: Stop releases the mic track
+ok   1280px clip 06: the page says it stopped and keeps the words
+ok   1280px clip 06: no page errors 
+ok   1280px page hidden: the mic turns off and the page says so
+ok   1280px left alone: the mic turns itself off after 61 s
+ok   1280px mic refused: the page says "Mic refused"
+ok   1280px mic refused: the typed box still flags, nothing claims to listen
+ok   1280px no mic: the page says "No mic"
+ok   1280px token route answers 503: the page says "No token"
+ok   1280px token route answers 503: the mic is released
+ok   1280px token route answers 503: the typed box still flags
+ok   1280px token route answers 502: the page says "No token"
+ok   1280px token route answers 502: the mic is released
+ok   1280px token route answers 502: the typed box still flags
+ok   1280px token route answers 429: the page says "Limit reached"
+ok   1280px token route answers 429: the mic is released
+ok   1280px token route answers 429: the typed box still flags
+--- stderr
+    '    - retrying scroll into view action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be stable',
+    '       - element is not visible',
+    '     - retrying scroll into view action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+Node.js v24.22.2
+```
+
+## 2026-12-24 14:18 PASS command: `node scripts/mic-walk.mjs`
+Commit: d31c165
+Exit 0 in 122 s
+```
+ok   1280px clip 02: the page says where the sound goes before the press
+ok   1280px clip 02: "Listening" shows, with a Stop button
+     clip said "eight fifteen". caption: Take fifty milligrams at eight fifty, and you can eat first.
+     flags: 50 / 15?  8:50 / 8:15?. thin lines: milligrams
+ok   1280px clip 02: caption words arrived
+ok   1280px clip 02: at least one number is marked
+ok   1280px clip 02: no sideways scroll
+ok   1280px clip 02: the tap card opens
+[42 lines left out]
+ok   390px clip 02: the mic is still on while listening
+ok   390px clip 02: Stop releases the mic track
+ok   390px clip 02: the page says it stopped and keeps the words
+ok   390px clip 02: no page errors 
+ok   390px clip 06: the page says where the sound goes before the press
+ok   390px clip 06: "Listening" shows, with a Stop button
+     clip said "ten fifteen". caption: Room 14 opens at 10:15, and you can wait inside.
+     flags: none. thin lines: 14  10:15,
+ok   390px clip 06: caption words arrived
+ok   390px clip 06: at least one number is marked
+ok   390px clip 06: no sideways scroll
+ok   390px clip 06: the tap card opens
+ok   390px clip 06: the tap turns it green: 14 ✓ confirmed by speaker
+ok   390px clip 06: the mic is still on while listening
+ok   390px clip 06: Stop releases the mic track
+ok   390px clip 06: the page says it stopped and keeps the words
+ok   390px clip 06: no page errors 
+ok   390px page hidden: the mic turns off and the page says so
+ok   390px mic refused: the page says "Mic refused"
+ok   390px mic refused: the typed box still flags, nothing claims to listen
+ok   390px no mic: the page says "No mic"
+ok   390px token route answers 503: the page says "No token"
+ok   390px token route answers 503: the mic is released
+ok   390px token route answers 503: the typed box still flags
+ok   390px token route answers 502: the page says "No token"
+ok   390px token route answers 502: the mic is released
+ok   390px token route answers 502: the typed box still flags
+ok   390px token route answers 429: the page says "Limit reached"
+ok   390px token route answers 429: the mic is released
+ok   390px token route answers 429: the typed box still flags
+ok   390px no key on the server: the mic section is hidden
+PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.
+```
+
+## 2026-12-24 14:20 PASS command: `node scripts/scoreboard.mjs`
+Commit: d31c165
+Exit 0 in 0 s
+```
+== The 60 clips the new rule was tuned on (2026-12-24, nova-3) ==
+quiet -18 dB: 20 clips, 71 risky items, 2 misheard, 69 heard right
+   first rule: caught 0 of 2 (0 on the word, 0 beside a missing word, 0 by a noisy line), missed 2. Flagged 43 of 69 right ones (62%). 47 of 47 flags false. 19.7% of words flagged
+   new rule  : caught 2 of 2 (1 on the word, 1 beside a missing word, 0 by a noisy line), missed 0. Flagged 10 of 69 right ones (14%). 11 of 14 flags false. 7.8% of words flagged
+cafe -8 dB: 20 clips, 71 risky items, 7 misheard, 64 heard right
+   first rule: caught 0 of 7 (0 on the word, 0 beside a missing word, 0 by a noisy line), missed 7. Flagged 43 of 64 right ones (67%). 49 of 49 flags false. 20.7% of words flagged
+   new rule  : caught 6 of 7 (5 on the word, 0 beside a missing word, 1 by a noisy line), missed 1. Flagged 12 of 64 right ones (19%). 13 of 20 flags false. 12.4% of words flagged
+loud -2 dB: 20 clips, 71 risky items, 23 misheard, 48 heard right
+[29 lines left out]
+   new rule  : caught 29 of 39 (9 on the word, 2 beside a missing word, 18 by a noisy line), missed 10. Flagged 18 of 29 right ones (62%). 15 of 48 flags false. 62.8% of words flagged
+total: 60 clips, 204 risky items, 52 misheard, 152 heard right
+   first rule: caught 8 of 52 (7 on the word, 1 beside a missing word, 0 by a noisy line), missed 44. Flagged 95 of 152 right ones (63%). 105 of 121 flags false. 14.4% of words flagged
+   new rule  : caught 34 of 52 (11 on the word, 2 beside a missing word, 21 by a noisy line), missed 18. Flagged 53 of 152 right ones (35%). 59 of 109 flags false. 30.4% of words flagged
+dose: 24 items, 3 misheard, caught 0 by the first rule and 1 by the new one; 17 and 4 of 21 right ones flagged
+unit: 24 items, 8 misheard, caught 0 by the first rule and 5 by the new one; 7 and 6 of 16 right ones flagged
+time: 60 items, 16 misheard, caught 6 by the first rule and 10 by the new one; 42 and 26 of 44 right ones flagged
+negation: 60 items, 18 misheard, caught 1 by the first rule and 12 by the new one; 0 and 2 of 42 right ones flagged
+number: 36 items, 7 misheard, caught 1 by the first rule and 6 by the new one; 29 and 15 of 29 right ones flagged
+Printed as another number: 15. Nothing printed: 13. Printed as a plain word: 24.
+Score of numbers, times and doses: 94 heard right, mean 0.907; 19 misheard, mean 0.613
+Caption lag behind the audio: median 20 ms, worst 2009 ms, over 407 updates
+missed by the new rule: quiet 32 "fifty" printed as "quickly", score 0.6621
+missed by the new rule: quiet 40 "can't" printed as "can", score 0.999
+missed by the new rule: cafe 23 "milliliters" printed as "millimeters", score 0.957
+missed by the new rule: cafe 29 "five fifteen" printed as "05/15,", score 0.9917
+missed by the new rule: cafe 36 "three forty" printed as "three forties.", score 0.7268
+missed by the new rule: cafe 37 "nine fourteen" printed as "line 14.", score 0.7729
+missed by the new rule: cafe 38 "can" printed as "a", score 0.604
+missed by the new rule: cafe 40 "can't" printed as "and", score 0.8906
+missed by the new rule: loud 24 "six fifty" printed as "6", score 0.9634
+missed by the new rule: loud 25 "can't" printed as "come", score 0.8164
+missed by the new rule: loud 28 "twelve" printed as "nothing"
+missed by the new rule: loud 28 "units" printed as "nothing"
+missed by the new rule: loud 28 "twelve forty" printed as "nothing"
+missed by the new rule: loud 28 "can" printed as "nothing"
+missed by the new rule: loud 38 "seventy five" printed as "nothing"
+missed by the new rule: loud 38 "grams" printed as "nothing"
+missed by the new rule: loud 38 "four thirteen" printed as "nothing"
+missed by the new rule: loud 38 "can" printed as "nothing"
+Verdict on the new clips, by the plan written before the run: better, but it did not hold up.
+Wrote data/results.json.
+```
