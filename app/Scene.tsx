@@ -312,7 +312,7 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
             <p className="box claim">Captions that flag risky numbers. The reader turns the phone. The speaker taps.</p>
           </div>
           <p className="cap" ref={cap} aria-hidden={view === 'speaker'}>
-            <span className="sample">Sample caption. Typed, not speech.</span>
+            <span className="sample">Sample caption</span>
             {phrases.map((ph, n) => [
               n > 0 && ' ',
               <span key={n} className="ph">
@@ -354,7 +354,7 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
             )}
             {phase !== 'done' && (
               <p className={cls('box next', (typed <= now.index && phase === 'intro') && 'wait')}>
-                {picks.length > round ? `${picks[round]}. Confirmed by speaker.` : `${optA} or ${optB}? Not guessing. The speaker taps one.`}
+                {picks.length > round ? `${picks[round]}. Confirmed by speaker.` : `${optA} or ${optB}? The speaker taps one.`}
               </p>
             )}
             {phase === 'done' && (

@@ -21,6 +21,8 @@ const widthEm = (s: string) => [...s].reduce((n, ch) => n + (ch === ' ' ? 0.16 :
 
 export default function Tool({ recorded, facts }: { recorded: Recorded | null; facts: Facts }) {
   const [connected, setConnected] = useState<boolean | null>(null);
+  // With no speech key the mic cannot work, so its section and its link are not shown.
+  useEffect(() => { document.body.dataset.speech = connected === false ? 'off' : 'on'; }, [connected]);
   const [text, setText] = useState(START);
   const [clipId, setClipId] = useState<string | null>(null);
   const [asking, setAsking] = useState<Flag | null>(null);
@@ -188,12 +190,6 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
             </span>
           )}
         </p>
-        {connected === null && <p className="box tiny">Checking the speech service.</p>}
-        {connected === false && (
-          <p className="box">
-            <strong>Not connected.</strong> The speech service has no key on this server, so the mic is off. {STILL}
-          </p>
-        )}
         {mic.state === 'off' && mic.note && (
           <p className="box" role="status" data-mic={mic.note}>
             <strong>{MIC_NOTES[mic.note][0]}</strong> {MIC_NOTES[mic.note][1]}

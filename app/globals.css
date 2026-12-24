@@ -212,3 +212,5 @@ textarea { width: 100%; padding: 10px 12px; border: 3px solid var(--ink); border
   .box, .chip, .t, .tword, .thead { outline: 2px solid var(--teal); outline-offset: -2px; }
   .t.diff, .t.none, .strip .chip { outline: 0; }
 }
+
+body[data-speech="off"] #mic, body[data-speech="off"] a[href="#mic"] { display: none; }
