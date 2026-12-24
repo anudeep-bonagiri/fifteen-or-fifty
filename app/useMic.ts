@@ -1,14 +1,16 @@
 'use client';
 // Live captions from the visitor's mic. The sound goes from the browser straight to Deepgram's listen socket,
 // opened with a short-lived token from /api/token (the same call that passed in spike/spike.mjs).
-// Nothing is stored: the words live in this page's memory and go when it closes.
+// Nothing is stored: the lines and answers live in this page's memory and go when it closes.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { answer, freeze, hear, lastEnd, nothing, saidAgain, settle, settledTo, type Heard } from '../lib/lines.ts';
 import type { Word } from '../lib/risk.ts';
 
 export type MicState = 'off' | 'asking' | 'connecting' | 'listening';
 // Why the mic is off, when it is off for a reason worth saying.
 export type MicNote = 'refused' | 'nomic' | 'notoken' | 'limit' | 'closed' | 'timeout' | 'hidden' | 'stopped';
-export const MIC_SECONDS = 60;
+export const MIC_SECONDS = 300;
+export const WARN_SECONDS = 30; // from here on the page offers to go on
 
 // Runs on the audio thread. Turns mic sound into 16-bit samples and hands them over about ten times a second.
 // Kept as text and loaded from memory, so it works wherever the page is served from.
@@ -29,15 +31,19 @@ class Pcm extends AudioWorkletProcessor {
 registerProcessor('pcm', Pcm);`;
 
 type Session = { stream?: MediaStream; ctx?: AudioContext; ws?: WebSocket; timers: number[] };
-type DgWord = { word: string; punctuated_word?: string; confidence: number };
+type DgWord = { word: string; punctuated_word?: string; confidence: number; start: number; end: number };
 
 export function useMic() {
   const [state, setState] = useState<MicState>('off');
   const [note, setNote] = useState<MicNote | null>(null);
-  const [finals, setFinals] = useState<Word[]>([]);
+  const [heard, setHeard] = useState<Heard>(nothing);
   const [interim, setInterim] = useState<Word[]>([]);
   const [left, setLeft] = useState(MIC_SECONDS);
+  const [more, setMore] = useState<'no' | 'asking' | 'refused'>('no'); // asking the server for more time
   const live = useRef<Session | null>(null);
+  const until = useRef(0); // when the mic turns itself off
+  const now = useRef(heard); // the lines as they are, for the socket
+  now.current = heard;
 
   // Releases the mic and closes the socket. Safe to call twice.
   const stop = useCallback((why: MicNote | null = 'stopped') => {
@@ -63,9 +69,12 @@ export function useMic() {
     live.current = s;
     const mine = () => live.current === s;
     setNote(null);
-    setFinals([]);
     setInterim([]);
     setLeft(MIC_SECONDS);
+    setMore('no');
+    // Lines and answers from before stay. Their sound is over, so nothing new can land in them.
+    setHeard(settle);
+    const base = lastEnd(now.current);
     setState('asking');
 
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext || !window.AudioWorkletNode) return stop('nomic');
@@ -124,10 +133,10 @@ export function useMic() {
       if (!mine()) return;
       held.splice(0).forEach((b) => ws.send(b));
       setState('listening');
-      const end = Date.now() + MIC_SECONDS * 1000;
+      until.current = Date.now() + MIC_SECONDS * 1000;
       const tick = () => {
         if (!mine()) return;
-        const secs = Math.ceil((end - Date.now()) / 1000);
+        const secs = Math.ceil((until.current - Date.now()) / 1000);
         if (secs <= 0) return stop('timeout');
         setLeft(secs);
         s.timers.push(window.setTimeout(tick, 250));
@@ -139,12 +148,12 @@ export function useMic() {
       const msg = JSON.parse(ev.data);
       if (msg.type !== 'Results') return;
       const got: Word[] = ((msg.channel?.alternatives?.[0]?.words ?? []) as DgWord[])
-        .map((w) => ({ text: w.punctuated_word ?? w.word, confidence: w.confidence }));
+        .map((w) => ({ text: w.punctuated_word ?? w.word, confidence: w.confidence, start: base + w.start, end: base + w.end }));
       // Only final words are kept and flagged, so a flag does not come and go.
       if (msg.is_final) {
-        if (got.length) setFinals((f) => [...f, ...got]);
+        if (got.length) setHeard((h) => hear(h, { start: base + (msg.start ?? 0), words: got }));
         setInterim([]);
-      } else setInterim(got);
+      } else setInterim(got.filter((w) => (w.end ?? 0) > settledTo(now.current)));
     };
     ws.onerror = () => mine() && stop('closed');
     ws.onclose = () => mine() && stop('closed');
@@ -162,5 +171,23 @@ export function useMic() {
     };
   }, [stop]);
 
-  return { state, note, finals, interim, left, start, stop };
+  // Five more minutes on the same mic, with no gap in the captions. The server counts it like a new start,
+  // so the limit per visitor holds.
+  const goOn = useCallback(async () => {
+    const s = live.current;
+    if (!s) return;
+    setMore('asking');
+    const ok = await fetch('/api/token', { method: 'POST' }).then((r) => r.ok, () => false);
+    if (live.current !== s) return;
+    if (ok) until.current = Date.now() + MIC_SECONDS * 1000;
+    setMore(ok ? 'no' : 'refused');
+  }, []);
+
+  return {
+    state, note, heard, interim, left, more, start, stop, goOn,
+    clear: useCallback(() => setHeard(nothing), []),
+    freeze: useCallback((id: number) => setHeard((h) => freeze(h, id)), []),
+    answer: useCallback((id: number, at: number, said: string | null) => setHeard((h) => answer(h, id, at, said)), []),
+    again: useCallback((id: number, yes: boolean) => setHeard((h) => saidAgain(h, id, yes)), []),
+  };
 }

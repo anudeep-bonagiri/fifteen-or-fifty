@@ -4,8 +4,9 @@
 // It starts its own dev server, and checks at 1280 and 390 px wide:
 //   words arrive, a number is marked (amber, or a thin line when it scored high), the tap card opens,
 //   the tap turns the word green, Stop releases the mic.
-// Then the mic turning itself off (page hidden, and once after 60 seconds) and the honest states:
+// Then the mic turning itself off when the page is hidden, and the honest states:
 // mic refused, no mic, token route answering an error, limit reached, no key.
+// The five minutes, the restart and the hard cases of live captions are in scripts/stream-walk.mjs, with no key.
 // SHOTS=dir saves a picture of the listening page at each width.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -17,13 +18,13 @@ const require = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url);
 const { chromium } = require('playwright');
 const PORT = Number(process.env.PORT ?? 4976);
 const URL_ = `http://localhost:${PORT}/`;
-const CLIPS = [['02', 'eight fifteen'], ['06', 'ten fifteen']];
+const CLIPS = [['loud/03', 'gate thirty'], ['cafe/06', 'ten fifteen']];
 const SIZES = [{ width: 1280, height: 800 }, { width: 390, height: 844 }];
 
 let failed = 0;
 const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failed++; };
 
-for (const [id] of CLIPS) if (!existsSync(`${root}clips/out/cafe/${id}.wav`)) { console.error('Test clips are missing. Run `npm run clips` first.'); process.exit(1); }
+for (const [id] of CLIPS) if (!existsSync(`${root}clips/out/${id}.wav`)) { console.error('Test clips are missing. Run `npm run clips` first.'); process.exit(1); }
 
 const server = spawn('node_modules/.bin/next', ['dev', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
 const done = () => server.kill();
@@ -60,27 +61,27 @@ const press = (page) => page.getByRole('button', { name: 'Use my mic' }).click()
 for (const size of SIZES) {
   for (const [id, phrase] of CLIPS) {
     const tag = `${size.width}px clip ${id}:`;
-    const wav = `${root}clips/out/cafe/${id}.wav`;
+    const wav = `${root}clips/out/${id}.wav`;
     const { browser, page, errors } = await open(size, ['--use-fake-ui-for-media-stream', `--use-file-for-fake-audio-capture=${wav}%noloop`]);
     check((await page.locator('#mic').innerText()).includes('goes to Deepgram'), `${tag} the page says where the sound goes before the press`);
     await press(page);
     await page.locator('[data-mic="listening"]').waitFor({ timeout: 15000 }).catch(() => {});
     check(await page.locator('[data-mic="listening"]').count() === 1, `${tag} "Listening" shows, with a Stop button`);
-    await page.locator('.split .pane').nth(1).locator('.flag, .heard').first().waitFor({ timeout: 20000 }).catch(() => {});
+    await page.locator('#mic .flag, #mic .heard').first().waitFor({ timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(2500); // let the rest of the sentence become final
-    const plain = (await page.locator('.caption.plain').innerText()).replace(/\s+/g, ' ').trim();
-    const flags = await page.locator('.flag').allInnerTexts();
-    const lines = await page.locator('.heard').allInnerTexts();
+    const plain = (await page.locator('#mic [data-line]').allInnerTexts()).join(' ').replace(/\s+/g, ' ').trim();
+    const flags = await page.locator('#mic .flag').allInnerTexts();
+    const lines = await page.locator('#mic .heard').allInnerTexts();
     console.log(`     clip said "${phrase}". caption: ${plain}`);
     console.log(`     flags: ${flags.join('  ') || 'none'}. thin lines: ${lines.join('  ') || 'none'}`);
     check(plain.split(' ').length >= 5, `${tag} caption words arrived`);
     check([...flags, ...lines].some((f) => /\d/.test(f)), `${tag} at least one number is marked`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${tag} no sideways scroll`);
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/mic-${size.width}-${id}.png` });
-    const pick = page.locator('.flag, .heard').filter({ hasText: /\d/ }).first();
+    const pick = page.locator('#mic .flag, #mic .heard').filter({ hasText: /\d/ }).last();
     await pick.click();
     check(await page.getByRole('dialog', { name: 'Ask the speaker' }).count() === 1, `${tag} the tap card opens`);
-    const button = page.locator('.card .slab').first();
+    const button = page.locator('.card .slab').nth(1);
     const said = (await button.innerText()).replace(/\s+/g, '');
     await button.click();
     const green = await page.locator('.okword').allInnerTexts();
@@ -105,17 +106,6 @@ for (const size of SIZES) {
     });
     const t = await tracks(page);
     check(await page.locator('[data-mic="hidden"]').count() === 1 && t.length === 1 && t[0] === 'ended', `${tag} page hidden: the mic turns off and the page says so`);
-    await browser.close();
-  }
-  if (size === SIZES[0]) {
-    const { browser, page } = await open(size, fake);
-    await press(page);
-    await page.locator('[data-mic="listening"]').waitFor({ timeout: 15000 }).catch(() => {});
-    const t0 = Date.now();
-    await page.locator('[data-mic="timeout"]').waitFor({ timeout: 75000 }).catch(() => {});
-    const secs = Math.round((Date.now() - t0) / 1000);
-    const t = await tracks(page);
-    check(await page.locator('[data-mic="timeout"]').count() === 1 && secs >= 58 && secs <= 63 && t[0] === 'ended', `${tag} left alone: the mic turns itself off after ${secs} s`);
     await browser.close();
   }
   const stillWorks = async (page) => {

@@ -1,6 +1,6 @@
 // Server only. Everything the page shows as a number or a sound row is read here from files in the repo:
 // the CMU dictionary, the sound-alike table, the play used by the flag budget test, the saved captions and the scoreboard.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOUNDALIKE } from '../lib/soundalike.ts';
 import { tag, toWords, type Word } from '../lib/risk.ts';
@@ -70,8 +70,8 @@ export function soundRows(a: string, b: string): Rows | null {
 
 // "9:15" and "9:50" differ in the minutes, so the rows are fifteen over fifty.
 function differingWords(x: string, y: string): [string, string] | null {
-  const px = x.split(':').map(Number);
-  const py = y.split(':').map(Number);
+  const px = x.replace('$', '').split(':').map(Number);
+  const py = y.replace('$', '').split(':').map(Number);
   for (let k = 0; k < px.length; k++) if (px[k] !== py[k]) return NAMES[px[k]] && NAMES[py[k]] ? [NAMES[px[k]], NAMES[py[k]]] : null;
   return null;
 }
@@ -79,7 +79,7 @@ function differingWords(x: string, y: string): [string, string] | null {
 export type Round = { index: number; options: [string, string]; rows: Rows | null };
 
 // The scene asks about the numbers and times the real tagger flags in this sentence.
-export const SCENE_SENTENCE = 'take 15 milligrams at 9:15 for 18 days';
+export const SCENE_SENTENCE = 'room 15 at 9:50 and bring $18';
 export function sceneRounds(): Round[] {
   return tag(toWords(SCENE_SENTENCE))
     .filter((f) => f.kind !== 'unit' && f.options.length > 1)
@@ -91,43 +91,46 @@ export function sceneRounds(): Round[] {
 }
 
 // The scoreboard, as scripts/scoreboard.mjs writes it. How a word is counted is at the top of that script.
-export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
-export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: { first: RuleTally; now: RuleTally } };
-export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; first: string; now: string };
-export type VoiceTally = { items: number; misheard: number; right: number; rightFlagged: number };
-export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, VoiceTally>; mishearings: Mishearing[] };
-export type Scoreboard = { first: Board; new?: Board; verdict?: string };
-export type Facts = { tableWords: number; pairs: number; playWords: number; playFlags: number; scoreboard: Scoreboard | null };
+export type RuleName = 'first' | 'second' | 'simple';
+export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; offered: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
+export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; onCard: number; right: number; rules: Record<RuleName, RuleTally> };
+export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; caught: Record<RuleName, string> };
+export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, Tally>; mishearings: Mishearing[] };
+export type Results = { sets: { first: Board; new: Board; fresh: Board }; winner: string };
+export type Facts = { tableWords: number; pairs: { number: number; unit: number; negation: number }; playWords: number; playFlags: number; results: Results };
 export function facts(): Facts {
   const entries = Object.values(SOUNDALIKE);
+  const pairs = (group: string) => entries.filter((e) => e.group === group).reduce((n, e) => n + e.partners.length, 0) / 2;
   const raw = read('data/talk/earnest.txt');
   const words = toWords(raw.slice(raw.indexOf('*** START'), raw.indexOf('*** END')));
-  // Written by `npm run scoreboard`. With no file the page says there are no results.
-  const scoreboard = existsSync(path.join(root, 'data/results.json')) ? (JSON.parse(read('data/results.json')) as Scoreboard) : null;
   return {
     tableWords: entries.length,
-    pairs: entries.reduce((n, e) => n + e.partners.length, 0) / 2,
+    pairs: { number: pairs('number'), unit: pairs('unit'), negation: pairs('negation') },
     playWords: words.length,
     playFlags: tag(words).length,
-    scoreboard,
+    results: JSON.parse(read('data/results.json')) as Results, // written by `npm run scoreboard`
   };
 }
 
-export type Clip = { id: string; name: string; said: string; heard: Word[] };
+export type Clip = { id: string; name: string; note: string; said: string; heard: Word[] };
 export type Recorded = { when: string; clips: Clip[] };
 
 // Clips to play: what the synthetic voice said, and the words and scores that came back in the saved run.
 // The sound files in public/clips are made from the very clips that were sent.
-export function recorded(want: { level: string; clip: string; name: string }[]): Recorded {
-  const run = JSON.parse(read('data/heard-first.json')) as { when: string; clips: { level: string; clip: string; words: Word[] }[] };
-  const script = (JSON.parse(read('clips/sentences.json')) as { clips: { id: string; text: string }[] }).clips;
-  return {
-    when: run.when.slice(0, 10),
-    clips: want.map(({ level, clip, name }) => ({
+const FILES = { first: ['data/heard-first.json', 'clips/sentences.json'], new: ['data/heard-new.json', 'clips/sentences-new.json'], fresh: ['data/heard-fresh.json', 'clips/sentences-fresh.json'] };
+export function recorded(want: { set: keyof typeof FILES; level: string; clip: string; name: string; note: string }[]): Recorded {
+  let when = '';
+  const clips = want.map(({ set, level, clip, name, note }) => {
+    const run = JSON.parse(read(FILES[set][0])) as { when: string; clips: { level: string; clip: string; words: Word[] }[] };
+    const script = (JSON.parse(read(FILES[set][1])) as { clips: { id: string; text: string }[] }).clips;
+    when = run.when.slice(0, 10);
+    return {
       id: `${level}-${clip}`,
       name,
+      note,
       said: script.find((s) => s.id === clip)!.text,
       heard: run.clips.find((c) => c.level === level && c.clip === clip)!.words.map(({ text, confidence }) => ({ text, confidence })),
-    })),
-  };
+    };
+  });
+  return { when, clips };
 }

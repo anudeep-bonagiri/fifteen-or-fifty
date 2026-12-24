@@ -222,7 +222,7 @@ export function flagShare(words: Word[]): number {
 
 // What the big buttons show: 15 becomes "1 5" so it cannot be misheard again.
 export function spellOut(option: string): string {
-  return /^[\d:.,]+$/.test(option) ? option.split('').join(' ') : option;
+  return /^[$£€]?[\d:.,]+$/.test(option) ? option.split('').join(' ') : option;
 }
 
 export function toWords(text: string): Word[] {

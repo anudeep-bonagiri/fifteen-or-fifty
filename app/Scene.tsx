@@ -80,6 +80,8 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
   const [view, setView] = useState<'reader' | 'speaker'>('speaker');
   const [phase, setPhase] = useState<'ask' | 'busy' | 'done'>('ask');
   const [picks, setPicks] = useState<string[]>([]);
+  const [redo, setRedo] = useState<number | null>(null); // a green answer was tapped and is being asked again
+  const [rowsOf, setRowsOf] = useState(0); // whose sound rows stand under the caption
   const [pressed, setPressed] = useState<number | null>(null);
   const [fallen, setFallen] = useState<number | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
@@ -174,7 +176,8 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
     if (phase !== 'ask') return;
     const id = ++run.current;
     const value = rounds[round].options[i];
-    const last = round === rounds.length - 1;
+    const again = redo !== null;
+    const last = again || round === rounds.length - 1;
     byKey.current = keyed;
     setPhase('busy');
     wrap.current?.getAnimations().forEach((a) => a.cancel());
@@ -220,12 +223,14 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
     // The word goes green, and the room goes quiet.
     noise.current?.pause();
     voice.current?.pause();
-    setPicks((p) => [...p, value]);
+    setPicks((p) => (again ? p.map((x, k) => (k === round ? value : x)) : [...p, value]));
+    setRedo(null);
+    setRowsOf(round);
     setFlight(null);
     setPressed(null);
     setFallen(null);
     if (last) {
-      setSeconds((performance.now() - t0.current) / 1000);
+      if (!again) setSeconds((performance.now() - t0.current) / 1000);
       setPhase('done');
       return;
     }
@@ -246,6 +251,13 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
     toSpeaker();
   };
 
+  const change = (k: number) => {
+    run.current++;
+    setRedo(k);
+    setRound(k);
+    toSpeaker();
+  };
+
   const setNoise = (on: boolean) => {
     setSound(on);
     soundOn.current = on;
@@ -257,8 +269,10 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
   };
 
   const [optA, optB] = rounds[round].options;
-  const question = `Did you say ${optA} or ${optB}?`;
-  const settled = picks.length > 0 ? rounds[picks.length - 1] : null;
+  // "room 15 or 50", so the speaker knows which number is meant
+  const lead = words[rounds[round].index - 1] === 'room' ? 'room ' : '';
+  const question = `Did you say ${lead}${optA} or ${optB}?`;
+  const settled = picks.length > 0 ? rounds[rowsOf] : null;
 
   return (
     <section className="scene" ref={scene} data-phase={phase} data-view={view} data-more={phase === 'done' || sound || undefined} aria-label="Try it: you are the speaker">
@@ -279,7 +293,7 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
                   const gap = j > 0 && ' ';
                   if (k === undefined) return [gap, w];
                   const r = rounds[k];
-                  const done = k < picks.length;
+                  const done = k < picks.length && redo !== k;
                   const open = !done && k === round && flight !== null;
                   return [
                     gap,
@@ -291,7 +305,8 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
                       className={cls('flagged', done && 'ok', open && 'open')}
                     >
                       <span className="label">{r.options[0]} / {r.options[1]}?</span>
-                      {done && <span className="value">{picks[k]}</span>}
+                      {done && phase !== 'done' && <span className="value">{picks[k]}</span>}
+                      {done && phase === 'done' && <button className="value" onClick={() => change(k)} aria-label={`${picks[k]}, confirmed by speaker. Tap to change it.`}>{picks[k]}</button>}
                       {done && <span className="tag">✓ confirmed by speaker</span>}
                     </span>,
                   ];
@@ -302,7 +317,7 @@ export default function Scene({ sentence, rounds }: { sentence: string; rounds: 
           <div className="under">
             {phase === 'done' && (
               <p className="box result" role="status">
-                You settled {picks.length} words{seconds !== null && seconds < 60 && <> in <b>{seconds.toFixed(1)}</b> seconds</>}. Nobody had to say it twice.
+                You settled {picks.length} words{seconds !== null && seconds < 60 && <> in <b>{seconds.toFixed(1)}</b> seconds</>}. Tap one to change it.
               </p>
             )}
             {settled?.rows && (
