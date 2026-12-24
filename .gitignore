@@ -27,3 +27,5 @@ docs/facts.json
 clips/out/
 .next/
 next-env.d.ts
+docs/inspo/
+docs/style.json
