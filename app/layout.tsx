@@ -4,6 +4,7 @@ import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
 import './globals.css';
 
 export const metadata = {
+  metadataBase: new URL("https://anudeepb.tech"),
   title: 'Fifteen or Fifty',
   description: 'Captions that flag the risky numbers and let the speaker tap the right one.',
 };
