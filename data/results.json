@@ -688,9 +688,9 @@
      "byLine": 21,
      "missed": 18,
      "rightFlagged": 53,
-     "flags": 108,
+     "flags": 109,
      "falseFlags": 59,
-     "flaggedWords": 254
+     "flaggedWords": 255
     }
    }
   },
@@ -791,9 +791,9 @@
       "byLine": 18,
       "missed": 10,
       "rightFlagged": 18,
-      "flags": 47,
+      "flags": 48,
       "falseFlags": 15,
-      "flaggedWords": 163
+      "flaggedWords": 164
      }
     }
    }

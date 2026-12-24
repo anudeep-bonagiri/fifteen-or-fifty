@@ -2,8 +2,8 @@
 // The working tool under the first screen: test clips, the mic and a typed box, each with plain captions beside
 // flagged captions and the tap card.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { tag, toWords, spellOut, type Flag, type Word } from '../lib/risk.ts';
-import type { Facts, Recorded } from './facts.ts';
+import { marks, toWords, spellOut, type Flag, type Word } from '../lib/risk.ts';
+import type { Facts, Recorded, RuleTally } from './facts.ts';
 import { MIC_SECONDS, useMic, type MicNote } from './useMic.ts';
 
 const START = 'Take 50 milligrams at 9:15, and you can skip breakfast.';
@@ -20,17 +20,48 @@ const MIC_NOTES: Record<MicNote, [string, string]> = {
 };
 const widthEm = (s: string) => [...s].reduce((n, ch) => n + (ch === ' ' ? 0.16 : /[\d]/.test(ch) ? 0.62 : ch === ':' ? 0.3 : 0.58), 0);
 
-// Plain captions beside flagged captions, and the card that opens on an amber word.
+// The card the speaker answers. With no sound-alike to offer, or when none is right, they type what they said.
+function Card({ flag, onSay, onClose }: { flag: Flag; onSay: (said: string) => void; onClose: () => void }) {
+  const [typing, setTyping] = useState(flag.options.length === 0);
+  const [said, setSaid] = useState('');
+  return (
+    <div className="card" role="dialog" aria-modal="true" aria-label="Ask the speaker">
+      <p className="box cardAsk">{flag.options.length ? 'Which one did you say?' : 'That part was not clear. What did you say?'}</p>
+      {!typing && (
+        <div className="cardButtons">
+          {flag.options.map((o, i) => (
+            <button key={o} autoFocus={i === 0} className="slab big" style={{ '--w': widthEm(spellOut(o)) } as CSSProperties} onClick={() => onSay(o)}>
+              <span className="num">{spellOut(o)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {typing && (
+        <form className="cardType" onSubmit={(e) => { e.preventDefault(); if (said.trim()) onSay(said.trim()); }}>
+          <input autoFocus value={said} onChange={(e) => setSaid(e.target.value)} aria-label="What you said" autoComplete="off" enterKeyHint="done" />
+          <button className="chip go">That is what I said</button>
+        </form>
+      )}
+      <p className="row">
+        {!typing && <button className="chip" onClick={() => setTyping(true)}>Something else</button>}
+        <button className="chip" onClick={onClose}>Go back</button>
+      </p>
+    </div>
+  );
+}
+
+// Plain captions beside flagged captions, and the card that opens on a marked word.
 function Captions({ words, soft }: { words: Word[]; soft?: ReactNode }) {
   const [asking, setAsking] = useState<Flag | null>(null);
   // word position -> what the speaker tapped
   const [confirmed, setConfirmed] = useState<Record<number, string>>({});
   const opener = useRef<HTMLElement | null>(null);
   const fresh = useRef<number | null>(null); // the word just confirmed, which takes the focus back from the card
-  const flags = useMemo(() => tag(words), [words]);
-  const flagAt = useMemo(() => new Map(flags.map((f) => [f.index, f])), [flags]);
-  // the second word of a two-word number is shown inside the flag of the first
-  const covered = useMemo(() => new Set(flags.flatMap((f) => (f.span > 1 ? [f.index + 1] : []))), [flags]);
+  const found = useMemo(() => marks(words), [words]);
+  const markAt = useMemo(() => new Map(found.map((f) => [f.index, f])), [found]);
+  // the other words of a two-word number or a noisy line are shown inside the mark of the first
+  const covered = useMemo(() => new Set(found.flatMap((f) => Array.from({ length: f.span - 1 }, (_, k) => f.index + k + 1))), [found]);
+  const flags = found.filter((f) => f.ask).length;
 
   const close = () => {
     setAsking(null);
@@ -64,9 +95,10 @@ function Captions({ words, soft }: { words: Word[]; soft?: ReactNode }) {
           <h3 className="box">Flagged captions</h3>
           <p className="caption">
             {words.map((w, i) => {
-              const flag = flagAt.get(i);
+              const mark = markAt.get(i);
               if (covered.has(i)) return null;
-              if (!flag) return <span key={i}>{w.text} </span>;
+              if (!mark) return <span key={i}>{w.text} </span>;
+              const printed = words.slice(i, i + mark.span).map((x) => x.text).join(' ');
               if (confirmed[i] !== undefined) {
                 return (
                   <span key={i}>
@@ -84,17 +116,22 @@ function Captions({ words, soft }: { words: Word[]; soft?: ReactNode }) {
                   </span>
                 );
               }
-              const label = flag.options.length > 1 ? `${flag.options.slice(0, 2).join(' / ')}?` : `${flag.options[0]}?`;
+              const open = (e: { currentTarget: HTMLElement }) => {
+                opener.current = e.currentTarget;
+                setAsking(mark);
+              };
+              if (!mark.ask) {
+                return (
+                  <span key={i}>
+                    <button className="heard" onClick={open} aria-label={`${printed}, scored high. Tap to ask the speaker anyway.`}>{printed}</button>{' '}
+                  </span>
+                );
+              }
+              const label = mark.kind === 'line' ? 'Too noisy. Say it again?' : `${mark.options.length ? mark.options.slice(0, 2).join(' / ') : printed}?`;
               return (
                 <span key={i}>
-                  <button
-                    className="flag"
-                    onClick={(e) => {
-                      opener.current = e.currentTarget;
-                      setAsking(flag);
-                    }}
-                    aria-label={`${w.text}, could be ${flag.options.slice(1).join(' or ') || 'wrong'}. Tap to ask the speaker.`}
-                  >
+                  {mark.kind === 'line' && <span className="noisy">{printed} </span>}
+                  <button className="flag" data-kind={mark.kind} onClick={open} aria-label={`${printed}, may be wrong. Tap to ask the speaker.`}>
                     {label}
                   </button>{' '}
                 </span>
@@ -102,36 +139,103 @@ function Captions({ words, soft }: { words: Word[]; soft?: ReactNode }) {
             })}
             {soft}
           </p>
-          {flags.length > 0 && <p className="box tiny">{flags.length} of {words.length} words flagged. Tap an amber word to ask the speaker.</p>}
+          {found.length > 0 && (
+            <p className="box tiny">
+              {flags > 0 ? 'Tap an amber word to ask the speaker.' : 'No word scored low here.'}
+              {flags < found.length && ' A thin line scored high. You can still tap it.'}
+            </p>
+          )}
         </section>
       </div>
 
       {asking && (
-        <div className="card" role="dialog" aria-modal="true" aria-label="Ask the speaker">
-          <p className="box cardAsk">Which one did you say?</p>
-          <div className="cardButtons">
-            {asking.options.map((o, i) => (
-              <button
-                key={o}
-                autoFocus={i === 0}
-                className="slab big"
-                style={{ '--w': widthEm(spellOut(o)) } as CSSProperties}
-                onClick={() => {
-                  fresh.current = asking.index;
-                  setConfirmed({ ...confirmed, [asking.index]: o });
-                  setAsking(null);
-                }}
-              >
-                <span className="num">{spellOut(o)}</span>
-              </button>
-            ))}
-          </div>
-          <button className="chip" onClick={close}>
-            Neither, go back
-          </button>
-        </div>
+        <Card
+          flag={asking}
+          onClose={close}
+          onSay={(said) => {
+            fresh.current = asking.index;
+            setConfirmed({ ...confirmed, [asking.index]: said });
+            setAsking(null);
+          }}
+        />
       )}
     </>
+  );
+}
+
+const share = (n: number, of: number) => `${n} of ${of}`;
+
+// How often the captions were wrong and how often each rule said so. Short on top, every count one press away.
+function Score({ board }: { board: Facts['scoreboard'] }) {
+  const test = board?.new;
+  if (!board || !test) return null;
+  const t = test.total;
+  const { first, now } = t.rules;
+  const line = (name: string, rule: RuleTally, of: { misheard: number; right: number; words: number }) => (
+    <tr key={name}>
+      <th scope="row">{name}</th><td>{share(rule.caught, of.misheard)}</td><td>{share(rule.rightFlagged, of.right)}</td><td>{Math.round((100 * rule.flaggedWords) / of.words)}%</td>
+    </tr>
+  );
+  const heads = (what: string) => (
+    <thead><tr><th scope="col">{what}</th><th scope="col">Misheard, flagged</th><th scope="col">Heard right, flagged too</th><th scope="col">Words marked</th></tr></thead>
+  );
+  const missed = test.mishearings.filter((m) => !m.now);
+  const calm = Object.entries(test.levels).filter(([name]) => name !== 'loud').map(([, l]) => l);
+  const sum = (of: (l: (typeof calm)[number]) => number) => calm.reduce((n, l) => n + of(l), 0);
+  return (
+    <section className="score" id="score">
+      <h2 className="box head">How often is it wrong?</h2>
+      <p className="box sum">
+        On {t.clips} new clips the captions misheard <strong>{t.misheard}</strong> risky words. This rule flagged{' '}
+        <strong>{now.caught}</strong> and missed <strong>{now.missed}</strong>. My first rule flagged {first.caught}.
+      </p>
+      <p className="box tiny">
+        It also flagged {now.rightFlagged} of the {t.right} heard right. The first rule flagged {first.rightFlagged}. Voices and noise are synthetic.
+      </p>
+      <details className="more">
+        <summary className="box tiny">The full test, and what it missed</summary>
+        <div className="boardwrap">
+          <table className="board">
+            {heads('')}
+            <tbody>
+              {line('First rule, first 60 clips', board.first.total.rules.first, board.first.total)}
+              {line('New rule, same clips, tuned on them', board.first.total.rules.now, board.first.total)}
+              {line('First rule, 60 new clips', first, t)}
+              {line('New rule, 60 new clips', now, t)}
+            </tbody>
+          </table>
+        </div>
+        <p className="box tiny">
+          I wrote the new rule down, then made {test.sentences} new sentences with other voices, doses and times, sent them
+          through Deepgram ({test.model}) once at three noise levels, and changed no limit after. Risky words are numbers,
+          clock times, dose units, can and can't.
+        </p>
+        <div className="boardwrap">
+          <table className="board">
+            {heads('New rule, new clips')}
+            <tbody>{Object.entries(test.levels).map(([name, l]) => line(`${name}, noise ${l.noiseDb} dB`, l.rules.now, l))}</tbody>
+          </table>
+        </div>
+        <p className="box tiny">
+          Before the run I set the bar: more caught than the first rule, fewer false alarms, at least half caught, and at
+          most 30% of the right ones flagged. It met the first three. It flagged {Math.round((100 * now.rightFlagged) / t.right)}% of the right ones, so it failed the last.
+        </p>
+        <p className="box tiny">
+          Most of the gain is in the loud clips. In the quiet and cafe clips it caught {sum((l) => l.rules.now.caught)} of{' '}
+          {sum((l) => l.misheard)} and the first rule caught {sum((l) => l.rules.first.caught)}. {now.byLine} of the {now.caught} it caught sat in a line
+          marked as too noisy, which is why it marks more words in all.
+        </p>
+        <p className="box tiny">The {missed.length} it missed:</p>
+        <ul className="misses">
+          {missed.map((m, i) => (
+            <li key={i} className="box tiny">
+              {m.level}, clip {m.clip}: said "{m.said}", caption printed {m.heard ? `"${m.heard}"` : 'nothing'}.
+            </li>
+          ))}
+        </ul>
+        <p className="box tiny">How a word is counted, and the plan written before the test, are at the top of scripts/scoreboard.mjs.</p>
+      </details>
+    </section>
   );
 }
 
@@ -177,12 +281,11 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
   const playRef = useRef(playClip);
   playRef.current = playClip;
   useEffect(() => {
-    const go = () => playRef.current('02');
+    const go = () => playRef.current(recorded?.clips[0]?.id ?? '');
     window.addEventListener('play-test-clip', go);
     return () => window.removeEventListener('play-test-clip', go);
   }, []);
 
-  const sb = facts.scoreboard;
   // Words the speech service may still change. Shown soft, never flagged.
   const soft = (
     <span className="soft">
@@ -196,11 +299,11 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
       {recorded && recorded.clips.length > 0 && (
         <section id="clips">
           <h2 className="box head">Test clips</h2>
-          <p className="box tiny">Recorded run. Synthetic voices and cafe noise.</p>
+          <p className="box tiny">Press one. Recorded run, synthetic voices and cafe noise.</p>
           <p className="row">
             {recorded.clips.map((c) => (
               <button key={c.id} className="chip" aria-pressed={clip?.id === c.id} onClick={() => playClip(c.id)}>
-                Play clip {c.id}
+                {c.name}
               </button>
             ))}
           </p>
@@ -249,63 +352,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         {typing && <Captions key={text} words={typedWords} />}
       </details>
 
-      <section className="score" id="score">
-        <h2 className="box head">Scoreboard</h2>
-        {!sb ? (
-          <p className="box">No results yet. The test on noisy clips has not been run, so there are no numbers to show.</p>
-        ) : (
-          <>
-            <p className="box sum">
-              {sb.total.clips} test clips, {sb.total.items} risky words. The captions misheard <strong>{sb.total.misheard}</strong>.
-              My rules flagged <strong>{sb.total.caught}</strong> of those {sb.total.misheard} and missed{' '}
-              <strong>{sb.total.missed}</strong>.
-            </p>
-            <p className="box tiny">
-              The voices and the cafe noise are synthetic, so these counts say nothing yet about real rooms or real voices.
-            </p>
-            <details className="more">
-              <summary className="box tiny">All {sb.mishearings.length} mishearings, flagged or not</summary>
-              <div className="boardwrap">
-                <table className="board">
-                  <thead>
-                    <tr><th scope="col">Noise</th><th scope="col">Risky words</th><th scope="col">Misheard</th><th scope="col">Flagged</th><th scope="col">Missed</th><th scope="col">Right, flagged too</th></tr>
-                  </thead>
-                  <tbody>
-                    {Object.entries(sb.levels).map(([name, t]) => (
-                      <tr key={name}>
-                        <th scope="row">{name} <small>{t.noiseDb} dB</small></th><td>{t.items}</td><td>{t.misheard}</td><td>{t.caught}</td><td>{t.missed}</td><td>{t.rightFlagged} of {t.right}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="box tiny">
-                {sb.total.lost} of the {sb.total.misheard} were dropped or printed as a plain word, and {sb.total.lostCaught} of
-                those got a flag. A flag can only sit on a word the caption prints. {sb.total.asNumber} were printed as another
-                number, and {sb.total.asNumberCaught} of those were flagged.
-              </p>
-              <ul className="misses">
-                {sb.mishearings.map((m, i) => (
-                  <li key={i} className="box tiny">
-                    {m.level}, clip {m.clip}: said "{m.said}", caption printed "{m.heard || 'nothing'}".{' '}
-                    <strong>{m.flagged ? 'Flagged.' : 'Not flagged.'}</strong>
-                  </li>
-                ))}
-              </ul>
-              <p className="box tiny">
-                Each clip was sent once through Deepgram ({sb.model}) on {sb.when.slice(0, 10)}. Risky words are numbers,
-                clock times, dose units, can and can't. The rules also flagged {sb.total.rightFlagged} of the {sb.total.right}{' '}
-                that were heard right. {sb.total.flags} of {sb.total.words} caption words carried a flag
-                ({((sb.total.flags / sb.total.words) * 100).toFixed(0)}%), because every test sentence is packed with numbers.
-              </p>
-              <p className="box tiny">
-                The noise figure is the noise level against the voice. How a word is counted is written at the top of
-                scripts/scoreboard.mjs.
-              </p>
-            </details>
-          </>
-        )}
-      </section>
+      <Score board={facts.scoreboard} />
 
       <details className="more">
         <summary className="box">How it works, limits and sources</summary>
@@ -314,8 +361,14 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           question, not a fix: a flagged word is right only after the speaker taps. It is not for clinical use.
         </p>
         <p className="box tiny">
-          Flags come from fixed rules and a sound-alike table built from the CMU pronouncing dictionary. A number is flagged when it has a sound-alike, comes before a dose unit, or is a clock time.
-          Names are not flagged yet. Nothing you type is saved or sent. With the mic on, only final words are flagged, so a flag does not come and go.
+          Deepgram hears the words and gives each one a score. Fixed rules read the scores. A number, time or dose unit is
+          flagged under 0.95. A plain word is flagged under 0.85 where a number belongs, like after "room", and under 0.6
+          anywhere. A line with too many low words is marked as too noisy. The second guess comes from a sound-alike table
+          built from the CMU pronouncing dictionary.
+        </p>
+        <p className="box tiny">
+          Typed text has no scores, so every number with a sound-alike is flagged there. Names are not flagged yet. Nothing
+          you type is saved or sent. With the mic on, only final words are flagged, so a flag does not come and go.
         </p>
         <p className="box tiny">
           The table holds {facts.tableWords} words and {facts.pairs} sound-alike pairs. On a public-domain play of{' '}
@@ -327,8 +380,8 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         </p>
         {recorded && (
           <p className="box tiny">
-            The captions under the test clips are what the speech service sent back in the recorded run of {recorded.when},{' '}
-            {recorded.noise}. The cafe sound and the voices are made with macOS voices. No real person is recorded.
+            The captions under the test clips are what the speech service sent back in the recorded run of {recorded.when}.
+            The cafe sound and the voices are made with macOS voices. No real person is recorded.
           </p>
         )}
         <p className="box tiny">

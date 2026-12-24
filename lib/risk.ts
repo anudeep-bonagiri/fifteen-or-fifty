@@ -68,6 +68,7 @@ function unitOf(token: string): string | null {
 export const DIGITS = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/;
 export const GLUED = /^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(mg|mcg|g|kg|ml)$/;
 export const valueOf = (token: string) => Number(token.replace(/,/g, ''));
+const SENTENCE_END = /[.?!]$/;
 const small = (token = '') => WORD_VALUE.get(token) ?? (/^\d+$/.test(token) ? Number(token) : undefined);
 
 // Numbers that sound like n, nearest first. Only whole words in the table have partners.
@@ -148,10 +149,10 @@ export function marks(words: Word[]): Flag[] {
   const out: Flag[] = [];
   const add = (index: number, span: number, kind: Kind, options: string[], ask: boolean) =>
     out.push({ index, span, kind, options: [...new Set(options)].slice(0, MAX_OPTIONS), ask });
-  // Two unclear words in a row are one flag.
+  // Two unclear words in a row are one flag, unless a sentence ended between them.
   const unclear = (index: number) => {
     const last = out[out.length - 1];
-    if (last?.kind === 'unclear' && last.index + last.span === index) last.span++;
+    if (last?.kind === 'unclear' && last.index + last.span === index && !SENTENCE_END.test(words[index - 1].text)) last.span++;
     else add(index, 1, 'unclear', [], true);
   };
 
@@ -192,7 +193,7 @@ function noisyLines(words: Word[], found: Flag[]): Flag[] {
   let out = found;
   let from = 0;
   words.forEach((w, i) => {
-    if (i < words.length - 1 && !/[.?!]$/.test(w.text)) return;
+    if (i < words.length - 1 && !SENTENCE_END.test(w.text)) return;
     const span = i + 1 - from;
     const low = words.slice(from, i + 1).filter((x) => x.confidence !== undefined && x.confidence < UNCLEAR).length;
     if (low >= NOISY_COUNT && low >= span * NOISY_SHARE) {

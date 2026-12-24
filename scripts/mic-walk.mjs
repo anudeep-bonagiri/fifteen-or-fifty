@@ -2,7 +2,8 @@
 // The real microphone of this computer is never opened. Run: npm run mic-walk
 // Needs DEEPGRAM_API_KEY (in .env.local), the clips from `npm run clips`, and Playwright (PLAYWRIGHT_FROM to point at it).
 // It starts its own dev server, and checks at 1280 and 390 px wide:
-//   words arrive, a number is flagged, the tap card opens, the tap turns the word green, Stop releases the mic.
+//   words arrive, a number is marked (amber, or a thin line when it scored high), the tap card opens,
+//   the tap turns the word green, Stop releases the mic.
 // Then the mic turning itself off (page hidden, and once after 60 seconds) and the honest states:
 // mic refused, no mic, token route answering an error, limit reached, no key.
 // SHOTS=dir saves a picture of the listening page at each width.
@@ -14,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url);
 const { chromium } = require('playwright');
-const PORT = 4973;
+const PORT = Number(process.env.PORT ?? 4976);
 const URL_ = `http://localhost:${PORT}/`;
 const CLIPS = [['02', 'eight fifteen'], ['06', 'ten fifteen']];
 const SIZES = [{ width: 1280, height: 800 }, { width: 390, height: 844 }];
@@ -64,17 +65,18 @@ for (const size of SIZES) {
     await press(page);
     await page.locator('[data-mic="listening"]').waitFor({ timeout: 15000 }).catch(() => {});
     check(await page.locator('[data-mic="listening"]').count() === 1, `${tag} "Listening" shows, with a Stop button`);
-    await page.locator('.split .pane').nth(1).locator('.flag').first().waitFor({ timeout: 20000 }).catch(() => {});
+    await page.locator('.split .pane').nth(1).locator('.flag, .heard').first().waitFor({ timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(2500); // let the rest of the sentence become final
     const plain = (await page.locator('.caption.plain').innerText()).replace(/\s+/g, ' ').trim();
     const flags = await page.locator('.flag').allInnerTexts();
+    const lines = await page.locator('.heard').allInnerTexts();
     console.log(`     clip said "${phrase}". caption: ${plain}`);
-    console.log(`     flags: ${flags.join('  ')}`);
+    console.log(`     flags: ${flags.join('  ') || 'none'}. thin lines: ${lines.join('  ') || 'none'}`);
     check(plain.split(' ').length >= 5, `${tag} caption words arrived`);
-    check(flags.some((f) => /\d/.test(f)), `${tag} at least one number is flagged`);
+    check([...flags, ...lines].some((f) => /\d/.test(f)), `${tag} at least one number is marked`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${tag} no sideways scroll`);
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/mic-${size.width}-${id}.png` });
-    const pick = page.locator('.flag').filter({ hasText: /\d/ }).first();
+    const pick = page.locator('.flag, .heard').filter({ hasText: /\d/ }).first();
     await pick.click();
     check(await page.getByRole('dialog', { name: 'Ask the speaker' }).count() === 1, `${tag} the tap card opens`);
     const button = page.locator('.card .slab').first();

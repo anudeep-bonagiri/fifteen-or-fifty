@@ -91,6 +91,11 @@ test('rule 6: a noisy line is one flag, and the line after it is left alone', ()
   assert.deepEqual(long.map((x) => x[1]), ['unclear', 'unclear', 'unclear']);
 });
 
+// Found in the run of the new clips (loud 34) and fixed after it. Caught, missed and false alarms stayed the same.
+test('an unclear run stops at a full stop, so flags never overlap', () => {
+  assert.deepEqual(amber('my=0.3', 'daughter.=0.4', "She's=0.3", 'been=0.2', '14.=0.5'), [['my daughter.', 'unclear'], ["She's been 14.", 'line']]);
+});
+
 test('buttons spell the digits apart', () => {
   assert.equal(spellOut('15'), '1 5');
   assert.equal(spellOut('2.5'), '2 . 5');

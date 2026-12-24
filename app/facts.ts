@@ -1,5 +1,5 @@
 // Server only. Everything the page shows as a number or a sound row is read here from files in the repo:
-// the CMU dictionary, the sound-alike table, the play used by the flag budget test, and docs/PROOF.md.
+// the CMU dictionary, the sound-alike table, the play used by the flag budget test, the saved captions and the scoreboard.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOUNDALIKE } from '../lib/soundalike.ts';
@@ -90,18 +90,12 @@ export function sceneRounds(): Round[] {
     });
 }
 
-// One row of the scoreboard, as scripts/scoreboard.mjs counts it. The counting rule is at the top of that script.
-export type Tally = { clips: number; items: number; misheard: number; caught: number; missed: number; right: number; rightFlagged: number; otherFlags: number; words: number; flags: number; asNumber: number; asNumberCaught: number; lost: number; lostCaught: number };
-export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; flagged: boolean; score: number | null };
-export type Scoreboard = {
-  when: string;
-  model: string;
-  sentences: number;
-  levels: Record<string, Tally & { noiseDb: number }>;
-  total: Tally;
-  byKind: Record<string, { items: number; misheard: number; caught: number; missed: number; rightFlagged: number }>;
-  mishearings: Mishearing[];
-};
+// The scoreboard, as scripts/scoreboard.mjs writes it. How a word is counted is at the top of that script.
+export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
+export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: { first: RuleTally; now: RuleTally } };
+export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; first: string; now: string };
+export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; mishearings: Mishearing[] };
+export type Scoreboard = { first: Board; new?: Board; verdict?: string };
 export type Facts = { tableWords: number; pairs: number; playWords: number; playFlags: number; scoreboard: Scoreboard | null };
 export function facts(): Facts {
   const entries = Object.values(SOUNDALIKE);
@@ -118,25 +112,21 @@ export function facts(): Facts {
   };
 }
 
-export type Clip = { id: string; said: string; heard: Word[] };
-export type Recorded = { when: string; noise: string; clips: Clip[] };
+export type Clip = { id: string; name: string; said: string; heard: Word[] };
+export type Recorded = { when: string; clips: Clip[] };
 
-// The newest passing spike run in docs/PROOF.md: what each synthetic clip said, what came back, and each word's score.
-export function recorded(ids: string[]): Recorded | null {
-  if (!existsSync(path.join(root, 'docs/PROOF.md'))) return null;
-  const runs = read('docs/PROOF.md').split(/^## /m).filter((r) => /^\S+ \S+ PASS command: `npm run -s spike`/.test(r));
-  const run = runs[runs.length - 1];
-  if (!run) return null;
-  const clips: Clip[] = [];
-  const re = /^Clip (\d+) said:\s+(.+)\n\s+heard:\s+.+\n\s+(.+=\d\.\d\d.*)$/gm;
-  for (let m = re.exec(run); m; m = re.exec(run)) {
-    if (!ids.includes(m[1])) continue;
-    const heard = m[3].trim().split(/\s+/).map((t) => {
-      const at = t.lastIndexOf('=');
-      return { text: t.slice(0, at), confidence: Number.parseFloat(t.slice(at + 1)) };
-    });
-    clips.push({ id: m[1], said: m[2].trim(), heard });
-  }
-  clips.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
-  return { when: run.slice(0, 16), noise: /Noise level: ([^.]+)\./.exec(run)?.[1] ?? '', clips };
+// Clips to play: what the synthetic voice said, and the words and scores that came back in the saved run.
+// The sound files in public/clips are made from the very clips that were sent.
+export function recorded(want: { level: string; clip: string; name: string }[]): Recorded {
+  const run = JSON.parse(read('data/heard-first.json')) as { when: string; clips: { level: string; clip: string; words: Word[] }[] };
+  const script = (JSON.parse(read('clips/sentences.json')) as { clips: { id: string; text: string }[] }).clips;
+  return {
+    when: run.when.slice(0, 10),
+    clips: want.map(({ level, clip, name }) => ({
+      id: `${level}-${clip}`,
+      name,
+      said: script.find((s) => s.id === clip)!.text,
+      heard: run.clips.find((c) => c.level === level && c.clip === clip)!.words.map(({ text, confidence }) => ({ text, confidence })),
+    })),
+  };
 }

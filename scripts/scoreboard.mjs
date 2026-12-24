@@ -26,6 +26,11 @@
 // - MIXED: only one of the two holds. WORSE: neither holds. Then the page says so.
 // - HELD UP: better, and it also catches at least half of the misheard words while flagging at most 30% of the right ones.
 // - If the new clips hold fewer than 10 misheard words, the test is too small to say, and the page says that.
+//
+// AFTER THE RUN. The answer was "better, but it did not hold up": 34 of 52 caught against 8, and 53 of 152 right ones
+// flagged against 95, which is 35% and over the 30% line. No threshold was changed. One coding mistake was fixed: a run
+// of unclear words could cross a full stop into the next line, so two flags overlapped in one clip. The fix added one
+// flag on one word (109 flags, not 108) and changed nothing that was caught, missed or a false alarm.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { firstRule } from '../lib/first-rule.ts';
 import { tag } from '../lib/risk.ts';
