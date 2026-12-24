@@ -12,14 +12,14 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); }
-body { margin: 0; font-family: var(--mono); font-weight: 700; color: #fff; background: var(--paper); line-height: 1.45; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--display); font-weight: 700; color: #fff; background: var(--paper); line-height: 1.45; -webkit-text-size-adjust: 100%; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Every sentence is a caption: white type in a solid black box. */
 .box { width: fit-content; max-width: 62ch; margin: 0; padding: 0.28em 0.6em; background: var(--ink); color: #fff; font-size: 16px; }
 .box a { color: #fff; }
 .tiny { font-size: 14px; font-weight: 500; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; border: 0; background: var(--ink); color: #fff; font: 500 13px/1 var(--mono); word-spacing: -0.4ch; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; border: 0; background: var(--ink); color: #fff; font: 600 14px/1 var(--display); word-spacing: -0.4ch; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a.chip { text-decoration: underline; text-underline-offset: 3px; }
 .chip:focus-visible, .box a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .chip:active { scale: 0.97; }
