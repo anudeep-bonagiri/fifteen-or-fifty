@@ -20,12 +20,12 @@ export const MAX_OPTIONS = 3;
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const WORD_VALUE = new Map<string, number>();
+export const WORD_VALUE = new Map<string, number>();
 ONES.forEach((w, i) => WORD_VALUE.set(w, i));
 TENS.forEach((w, i) => WORD_VALUE.set(w, (i + 2) * 10));
 const VALUE_WORD = new Map<number, string>([...WORD_VALUE].map(([w, v]) => [v, w]));
 
-const UNIT_SHORT: Record<string, string> = {
+export const UNIT_SHORT: Record<string, string> = {
   mg: 'milligrams', mcg: 'micrograms', g: 'grams', kg: 'kilograms', ml: 'milliliters', l: 'liters',
 };
 const CLOCK_WORDS = new Set(['am', 'pm', 'a.m', 'p.m', "o'clock", 'oclock']);
