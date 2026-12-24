@@ -23,10 +23,12 @@ const widthEm = (s: string) => [...s].reduce((n, ch) => n + (ch === ' ' ? 0.16 :
 
 export function Tiles({ rows, col }: { rows: Rows; col?: boolean }) {
   const say = (k: 'a' | 'b') => rows.cells.map((c) => c[k]).filter(Boolean).join(' ');
-  const place = (i: number, j: number | string) => ({ '--i': i, '--j': j }) as CSSProperties;
+  const place = (i: number, j: number) => ({ '--i': i, '--j': j }) as CSSProperties;
+  const extraA = rows.cells.some((c) => c.a && !c.b);
+  const extraB = rows.cells.some((c) => c.b && !c.a);
   return (
     <div
-      className={cls('tiles', col && 'col')}
+      className={cls('tiles', col && 'col', extraA && 'up', extraB && 'down')}
       role="img"
       aria-label={`Sounds from the CMU dictionary. ${rows.a}: ${say('a')}. ${rows.b}: ${say('b')}. ${rows.apart} apart.`}
     >
@@ -39,7 +41,10 @@ export function Tiles({ rows, col }: { rows: Rows; col?: boolean }) {
             <span key={`b${k}`} className={cls('t', !c.same && 'diff')} style={place(k + 2, 2)}>{c.b}</span>,
           ]
         ) : (
-          <span key={k} className="t diff tall" style={place(k + 2, '1 / 3')}>{c.a ?? c.b}</span>
+          [
+            <span key={`x${k}`} className={cls('t diff tall', c.a ? 'up' : 'down')} style={place(k + 2, c.a ? 1 : 2)}>{c.a ?? c.b}</span>,
+            <span key={`o${k}`} className="t none" style={place(k + 2, c.a ? 2 : 1)} />,
+          ]
         ),
       )}
     </div>
@@ -109,7 +114,7 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
     for (let i = 1; i <= words.length; i++) {
       if (run.current !== id) return;
       setTyped(i);
-      await sleep(160);
+      await sleep(110);
     }
     await sleep(1600);
     if (run.current === id) toSpeaker();
@@ -128,10 +133,14 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
   useEffect(() => {
     const el = cap.current;
     if (!el || !wrap.current) return;
-    const set = () => wrap.current?.style.setProperty('--caph', `${el.offsetHeight}px`);
+    const set = () => {
+      wrap.current?.style.setProperty('--caph', `${el.offsetHeight}px`);
+      wrap.current?.style.setProperty('--capb', `${el.offsetTop + el.offsetHeight}px`);
+    };
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
+    if (el.parentElement) ro.observe(el.parentElement);
     return () => ro.disconnect();
   }, []);
 
@@ -274,15 +283,22 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
       <div className="turn" ref={wrap}>
         {/* The reader's side. It reads upright before the turn and upside down on the far edge after it. */}
         <div className="reader">
+          <div className="top" aria-hidden={view === 'speaker'}>
+            <p className="box name">Fifteen or Fifty</p>
+            <p className="box claim">Captions that flag risky numbers. The speaker taps the right one.</p>
+          </div>
           <p className="cap" ref={cap} aria-hidden={view === 'speaker'}>
             {words.map((w, i) => {
               const k = roundOf.get(i);
               const shown = i < typed || phase !== 'intro' || picks.length > 0;
-              if (k === undefined) return <span key={i} className={cls('w', !shown && 'wait')}>{w} </span>;
+              const caret = phase === 'intro' && picks.length === 0 && i === typed - 1 && typed < words.length && <span className="caret" />;
+              const gap = i > 0 && <span key={`g${i}`} className={cls('w gap', !shown && 'wait')}> </span>;
+              if (k === undefined) return [gap, <span key={i} className={cls('w', !shown && 'wait')}>{w}{caret}</span>];
               const r = rounds[k];
               const done = k < picks.length;
               const open = !done && k === round && asking;
-              return (
+              return [
+                gap,
                 <span key={i} className={cls('w', !shown && 'wait')}>
                   <span
                     ref={(el) => {
@@ -293,17 +309,23 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
                     <span className="label">{r.options[0]} / {r.options[1]}?</span>
                     {done && <span className="value">{picks[k]}</span>}
                     {done && <span className="tag">confirmed by speaker</span>}
-                  </span>{' '}
-                </span>
-              );
+                  </span>
+                  {caret}
+                </span>,
+              ];
             })}
           </p>
           <div className="under">
             {phase !== 'done' && now.rows && (
               <div className={cls('sounds', (typed <= now.index && phase === 'intro') && 'wait')}>
                 <Tiles rows={now.rows} />
-                <p className="box tiny">{now.rows.apart === 1 ? 'One sound apart' : `${now.rows.apart} sounds apart`}, from the CMU dictionary</p>
+                <p className="box tiny same">{now.rows.apart === 1 ? 'One sound apart' : `${now.rows.apart} sounds apart`} (CMU dictionary)</p>
               </div>
+            )}
+            {phase !== 'done' && (
+              <p className={cls('box next', (typed <= now.index && phase === 'intro') && 'wait')}>
+                Heard: {optA} or {optB}. Not guessing. The speaker taps one.
+              </p>
             )}
             {phase === 'done' && (
               <div className="payoff">
@@ -363,11 +385,13 @@ export default function Scene({ sentence, rounds, facts }: { sentence: string; r
       </div>
 
       <p className="strip">
-        <button className="chip" role="switch" aria-checked={sound} onClick={toggleSound}>
-          Cafe sound: {sound ? 'on' : 'off'}
-        </button>
-        <a className="chip" href="#clips">Play a test clip</a>
+        <a className="chip main" href="#clips">Play a test clip</a>
         <a className="chip" href="#mic">Use my mic</a>
+        <button className="chip" role="switch" aria-checked={sound} onClick={toggleSound}>
+          Cafe sound
+          <span className="track" aria-hidden="true"><span className="knob" /></span>
+          {sound ? 'on' : 'off'}
+        </button>
       </p>
       <p className="sr" aria-live="polite">
         {phase === 'ask' ? `Did you say ${optA} or ${optB}? Choose one.` : phase === 'done' ? 'All three words confirmed by speaker.' : ''}
