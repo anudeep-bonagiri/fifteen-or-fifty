@@ -19,7 +19,20 @@ After the first test someone pointed out that one line, "flag any word that scor
 - Noise: a different recipe. The first two sets had four people talking over each other and pink noise. This one is a tiled hall with nobody talking: an echo on the voice, a low rumble, bursts of steam and a till that beeps. Levels against the voice: -10, -3 and +3 dB.
 - Numbers go up to 99, because the counting code reads no hundreds.
 
-**What came of it:** see the end of this file once the run is done.
+**What came of it:** the one-line rule won, so the page uses it. No limit was changed after the run.
+
+| 60 fresh clips | Misheard, flagged | Heard right, flagged too | All words marked | Caught less false alarms |
+|---|---|---|---|---|
+| First rule | 26 of 141 | 47 of 57 | 16% | -64 |
+| Rule A, the second rule | 60 of 141 | 29 of 57 | 38% | -8 |
+| **Rule B, under 0.85** | **62 of 141** | **21 of 57** | 46% | **7** |
+
+- This set turned out far harder than the first two: 141 of 198 risky words were misheard, against 52 of 204 and 32 of 213. The old computer voices, the echo and the louder noise all play a part, and I can not say how much each one does.
+- The +3 dB level was too loud to test a flag rule. 62 of its 66 risky words were misheard, and 14 clips in the set came back with no words at all.
+- 58 of the 79 words rule B missed were never printed, so there was nothing to flag.
+- Without the +3 dB clips rule B caught 46 of 79 with 18 false alarms in 53, and rule A 44 with 25. Same winner.
+- What was really said was one of the choices on a flagged card for only 4 of the 141, and 6 if every number with a thin line is tapped too.
+- "can't" was printed as "can" nine times. Rule B flagged two of them. The rest scored 0.93 or more.
 
 ## Plan 1, 2026-12-24: does the second rule beat the first?
 
