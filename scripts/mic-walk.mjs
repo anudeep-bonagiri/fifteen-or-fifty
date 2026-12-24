@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const require = createRequire(process.env.PLAYWRIGHT_FROM ?? '/Users/anudeepbonagiri/dev/design-book/audit/node_modules/');
+const require = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url);
 const { chromium } = require('playwright');
 const PORT = 4973;
 const URL_ = `http://localhost:${PORT}/`;
