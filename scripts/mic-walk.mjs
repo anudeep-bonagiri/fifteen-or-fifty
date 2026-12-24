@@ -116,7 +116,9 @@ for (const size of SIZES) {
     await browser.close();
   }
   const stillWorks = async (page) => {
+    await page.getByText('Type your own sentence').click();
     await page.locator('#typed').fill('Take 50 milligrams at 9:15');
+    await page.locator('.flag').first().waitFor({ timeout: 3000 }).catch(() => {});
     return (await page.locator('.flag').count()) >= 2 && (await page.locator('[data-mic="listening"]').count()) === 0;
   };
   {
@@ -150,7 +152,7 @@ for (const size of SIZES) {
   {
     const { browser, page } = await open(size, ['--use-fake-ui-for-media-stream'], (p) => p.route('**/api/token', (route) =>
       route.request().method() === 'GET' ? route.fulfill({ status: 200, contentType: 'application/json', body: '{"connected":false}' }) : route.continue()));
-    check(await page.getByRole('button', { name: 'Use my mic' }).isDisabled() && (await page.locator('#mic').innerText()).includes('Not connected'), `${tag} no key on the server: "Not connected", and the mic button is off`);
+    check(!(await page.locator('#mic').isVisible()), `${tag} no key on the server: the mic section is hidden`);
     await browser.close();
   }
 }
