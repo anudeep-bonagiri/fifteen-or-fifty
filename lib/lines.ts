@@ -3,12 +3,17 @@
 // Words come in as finished pieces of sound, each with its start and end. A line runs to a full stop.
 // The moment the speaker is asked about a line, that line is frozen: its words can no longer change, and anything
 // heard later starts a new line. So an answer can never cover words it was not about, and never comes loose.
-import type { Flag, Word } from './risk.ts';
+//
+// Words are shown the moment they are heard, with no marks. The marks come with check(), when the second listener has
+// answered for that piece of sound, or when it has failed to. They never move or remove a word.
+import { doubtMarks } from './agree.ts';
+import { marks, type Flag, type Word } from './risk.ts';
 
 export type Line = {
   id: number;
   words: Word[];
-  said: Record<number, string>; // word position of a mark -> what the speaker said
+  marks: Flag[]; // what is in doubt, and the numbers that can be tapped anyway
+  said: Record<string, string>; // key of a mark -> what the speaker said
   frozen: boolean; // a card was opened on it, or the mic session it came from is over
   open: boolean; // the next words still belong to it
   again: boolean; // too noisy, and the speaker has said it again on a later line
@@ -18,6 +23,9 @@ export type Piece = { start: number; words: Word[] };
 
 export const nothing: Heard = { lines: [], next: 1 };
 const ENDS = /[.?!]$/;
+// A word only the second listener heard stands in front of a printed word, so the two need different names.
+export const keyOf = (m: Flag) => (m.span ? `${m.index}` : `+${m.index}`);
+export const NOTHING = 'nothing there';
 const middle = (w: Word) => ((w.start ?? 0) + (w.end ?? 0)) / 2;
 const endOf = (line: Line) => line.words[line.words.length - 1]?.end ?? 0;
 const change = (h: Heard, id: number, to: (line: Line) => Line): Heard => ({ ...h, lines: h.lines.map((l) => (l.id === id ? to(l) : l)) });
@@ -31,7 +39,7 @@ function add(h: Heard, words: Word[]): Heard {
   let next = h.next;
   for (const w of words) {
     let last = lines[lines.length - 1];
-    if (!last || !last.open || last.frozen) lines.push((last = { id: next++, words: [], said: {}, frozen: false, open: true, again: false }));
+    if (!last || !last.open || last.frozen) lines.push((last = { id: next++, words: [], marks: [], said: {}, frozen: false, open: true, again: false }));
     lines[lines.length - 1] = { ...last, words: [...last.words, w], open: !ENDS.test(w.text) };
   }
   return { lines, next };
@@ -47,22 +55,44 @@ export function hear(h: Heard, piece: Piece): Heard {
     .map((l) => {
       if (l.frozen || endOf(l) <= from) return l;
       const words = l.words.filter((w) => middle(w) < from);
-      return words.length === l.words.length ? l : { ...l, words, open: !ENDS.test(words[words.length - 1]?.text ?? '') };
+      return words.length === l.words.length ? l : { ...l, words, marks: l.marks.filter((m) => m.index + m.span <= words.length), open: !ENDS.test(words[words.length - 1]?.text ?? '') };
     })
     .filter((l) => l.words.length > 0);
   return add({ lines: kept, next: h.next }, fresh);
 }
 
-// Words with no timings, from a saved clip or the typed box.
-export const fromWords = (words: Word[]): Heard => add(nothing, words);
+// The marks for words that are already on the page. second: what the second listener heard in the same sound,
+// or null when there is no second listener, and then the one-line rule in lib/risk.ts decides.
+export function check(h: Heard, words: Word[], second: Word[] | null): Heard {
+  const found = second ? doubtMarks(words, second) : marks(words);
+  return {
+    ...h,
+    lines: h.lines.map((l) => {
+      const extra: Flag[] = [];
+      for (const m of found) {
+        // The word it stands on, or stands before. After the last word it hangs on to that one.
+        const last = m.span === 0 && m.index === words.length;
+        const at = l.words.indexOf(words[last ? m.index - 1 : m.index]) + (last ? 1 : 0);
+        if (at < (last ? 1 : 0)) continue;
+        const span = Math.min(m.span, l.words.length - at);
+        const clash = l.marks.some((x) => keyOf(x) === keyOf({ ...m, index: at }) || (x.index < at + span && at < x.index + x.span));
+        if (!clash) extra.push({ ...m, index: at, span });
+      }
+      return extra.length ? { ...l, marks: [...l.marks, ...extra].sort((a, b) => a.index - b.index || a.span - b.span) } : l;
+    }),
+  };
+}
+
+// Words that are all there from the start: a saved clip, with what the second listener heard, or typed text.
+export const fromWords = (words: Word[], second: Word[] | null = null): Heard => check(add(nothing, words), words, second);
 
 // A card is open on this line.
 export const freeze = (h: Heard, id: number): Heard => change(h, id, (l) => (l.frozen ? l : { ...l, frozen: true }));
 // What the speaker said, or null to take the answer back.
-export function answer(h: Heard, id: number, at: number, said: string | null): Heard {
+export function answer(h: Heard, id: number, key: string, said: string | null): Heard {
   return change(h, id, (l) => {
-    const { [at]: _, ...rest } = l.said;
-    return { ...l, frozen: true, said: said === null ? rest : { ...l.said, [at]: said } };
+    const { [key]: _, ...rest } = l.said;
+    return { ...l, frozen: true, said: said === null ? rest : { ...l.said, [key]: said } };
   });
 }
 export const saidAgain = (h: Heard, id: number, again: boolean): Heard => change(h, id, (l) => ({ ...l, frozen: true, again }));
@@ -73,15 +103,22 @@ export const BLANK = '\u0000';
 // The words around the one in question, with a blank in its place: "from day? ___ and you". Another word in doubt keeps
 // its question mark, and a number in doubt shows as "?" alone, so the card never hands the speaker a wrong number.
 // An answered word shows its answer.
-export function around(line: Line, marks: Flag[], at: Flag, reach = 4): string[] {
+export function around(line: Line, at: Flag, reach = 4): string[] {
   const out: string[] = [];
   let here = 0;
-  for (let i = 0; i < line.words.length; i++) {
-    const m = marks.find((f) => f.index === i);
-    if (m && m.index === at.index) { here = out.length; out.push(BLANK); }
-    else if (m && line.said[i] !== undefined) out.push(line.said[i]);
-    else if (m?.ask) out.push(m.options.length ? '?' : `${line.words.slice(i, i + m.span).map((w) => w.text).join(' ').replace(/[.,?!;:]+$/, '')}?`);
-    else { out.push(line.words[i].text); continue; }
+  for (let i = 0; i <= line.words.length; i++) {
+    for (const m of line.marks.filter((f) => f.index === i && f.span === 0)) {
+      const said = line.said[keyOf(m)];
+      if (keyOf(m) === keyOf(at)) { here = out.length; out.push(BLANK); } else if (said && said !== NOTHING) out.push(said);
+    }
+    if (i === line.words.length) break;
+    const m = line.marks.find((f) => f.index === i && f.span > 0);
+    if (!m) { out.push(line.words[i].text); continue; }
+    const printed = line.words.slice(i, i + m.span).map((w) => w.text).join(' ');
+    if (keyOf(m) === keyOf(at)) { here = out.length; out.push(BLANK); }
+    else if (line.said[keyOf(m)] !== undefined) out.push(line.said[keyOf(m)]);
+    else if (m.ask) out.push(['number', 'time', 'dose'].includes(m.kind) ? '?' : `${printed.replace(/[.,?!;:]+$/, '')}?`);
+    else out.push(printed);
     i += m.span - 1;
   }
   const from = Math.max(0, here - reach);
