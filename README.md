@@ -8,6 +8,8 @@ Live page: https://anudeepb.tech/hackathon/ai-for-humanity
 
 This is an educational prototype. It is not a medical device. This file describes only what runs today.
 
+![In a loud room, plain captions marked 0 of 141 wrong words. Fifteen or Fifty marked 58](docs/media/ours-vs-theirs.png)
+
 ## What runs today
 
 - **The first screen.** Two big slabs, 15 and 50. Tap one and it lands in a sample caption as confirmed by speaker. Two more questions follow, and any answer can be tapped again to change it. It needs no key and no mic.
