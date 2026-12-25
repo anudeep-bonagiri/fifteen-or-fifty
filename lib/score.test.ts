@@ -35,6 +35,18 @@ test('every clip lists items that are in its sentence, and a perfect caption sco
   }
 });
 
+test('the real set follows its own rule: 260 clips, at most 4 from one speaker, and a perfect caption scores no mishearing', () => {
+  const real = load('sentences-real.json') as (Clip & { speaker: string | null; pile: string; source: string; seconds: number })[];
+  const count = (of: (c: (typeof real)[number]) => string) => real.reduce<Record<string, number>>((n, c) => ({ ...n, [of(c)]: (n[of(c)] ?? 0) + 1 }), {});
+  assert.deepEqual(count((c) => c.pile), { clock: 60, measure: 55, "can't": 45, number: 65, can: 35 });
+  assert.equal(new Set(real.map((c) => c.source)).size, 260);
+  assert.ok(Object.values(count((c) => c.speaker ?? c.source)).every((n) => n <= 4));
+  for (const c of real) {
+    assert.ok(c.items.length > 0 && c.seconds >= 1.5 && c.seconds <= 12, c.id);
+    assert.ok(scoreClip(c.text, c.items, toWords(c.text), []).items.every((i) => i.right), c.id);
+  }
+});
+
 test('no set reuses a sentence or a clock time, and the fresh voices never read for rule A', () => {
   const times = sets.map((clips) => clips.flatMap((c) => c.items.filter((i) => i.kind === 'time').map((i) => i.words)));
   assert.equal(new Set(times.flat()).size, times.flat().length);

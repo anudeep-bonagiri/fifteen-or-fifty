@@ -38,6 +38,88 @@ Every number so far comes from computer voices over made-up noise. This plan use
 
 **Budget:** under 1 dollar for Deepgram, about 25 minutes of talk at three levels for two models at $0.0048 a minute each. If it would go over, the run stops.
 
+### What came of it
+
+**It did not hold up on real people.** By the bar above, two listeners had to be 5 points better than the one-line rule. They were 8 points worse: 38 against 47. No limit was changed after the run, and the rule on the page is still the same one.
+
+| 780 clips of real people | Misheard, flagged | Heard right, flagged too | All words marked | Caught less false alarms | Truth on a button |
+|---|---|---|---|---|---|
+| One line, under 0.85 | 241 of 345 | 134 of 576 | 38% | 47 | 12 |
+| **Two listeners, the page's own** | 193 of 345 | 101 of 576 | 16% | 38 | 46 |
+| quiet, one line | 34 of 53 | 38 of 254 | 27% | 49 | 4 |
+| quiet, two listeners | 28 of 53 | 32 of 254 | 9% | 40 | 12 |
+| busy, one line | 75 of 95 | 54 of 212 | 38% | 53 | 5 |
+| busy, two listeners | 61 of 95 | 37 of 212 | 16% | 47 | 17 |
+| loud, one line | 132 of 197 | 42 of 110 | 55% | 29 | 3 |
+| loud, two listeners | 104 of 197 | 32 of 110 | 30% | 24 | 17 |
+
+- **Does the pair still catch wrong words?** Yes, more than half: 193 of 345. The one-line rule catches 241.
+- **What the pair is still better at.** It marks 16% of all words against 38%, flags fewer right ones, and has the real answer on a button 46 times against 12.
+- **236 of the 345 were never printed at all.** At the loud level the captions lost or misheard 197 of 307.
+- **"Can't" came out as "can"** or "cannot" as "can" 9 times. The pair flagged 5.
+- **One thing I found after the run.** nova-3 prints "5AM". Whisper mostly does too, but when it prints "5 a.m." the rule takes that for a disagreement. In 35 of the 101 wrong flags both models had heard the word right, and 23 of those are clock times. I haven't fixed it, because a changed rule needs fresh clips. It wouldn't have changed the result: with all 35 gone the pair would score 44, still under 47.
+
+**Would another second listener catch more? No.** None of the three open models met the bar.
+
+| Second listener | Misheard, flagged | Heard right, flagged too | All words marked | Caught less false alarms | Truth on a button |
+|---|---|---|---|---|---|
+| Whisper large, the page's own | 193 of 345 | 101 of 576 | 16% | 38 | 46 |
+| Whisper large-v3 | 181 of 345 | 162 of 576 | 18% | 24 | 50 |
+| Parakeet TDT 0.6B v2 | 171 of 345 | 130 of 576 | 14% | 27 | 49 |
+| Canary 1B v2 | 189 of 345 | 199 of 576 | 17% | 20 | 34 |
+| EdAcc clips only: Whisper large | 157 of 279 | 63 of 447 | 16% | 42 | 46 |
+| EdAcc clips only: Whisper large-v3 | 143 of 279 | 70 of 447 | 18% | 36 | 43 |
+| EdAcc clips only: Parakeet TDT 0.6B v2 | 136 of 279 | 51 of 447 | 13% | 37 | 43 |
+| EdAcc clips only: Canary 1B v2 | 144 of 279 | 88 of 447 | 15% | 32 | 31 |
+
+The open models mostly write "5 a.m.", so the same spelling trouble costs them more than it costs Whisper large. The EdAcc clips hardly have it, and none of the three does better there either.
+
+**By accent, two listeners.** Three noise levels for each line. Most accents have a handful of lines, so these are counts and not rates to quote.
+
+| Accent, as EdAcc labels it | People's lines | Clips | Misheard | Misheard, flagged | Heard right, flagged too |
+|---|---|---|---|---|---|
+| French | 2 | 6 | 0 of 6 | 0 of 0 | 0 of 6 |
+| Dutch | 4 | 12 | 1 of 12 | 0 of 1 | 1 of 11 |
+| European | 7 | 21 | 5 of 30 | 3 of 5 | 1 of 25 |
+| Indian English | 10 | 30 | 7 of 39 | 5 of 7 | 4 of 32 |
+| Brazilian | 4 | 12 | 3 of 15 | 2 of 3 | 0 of 12 |
+| Japanese | 4 | 12 | 3 of 15 | 1 of 3 | 2 of 12 |
+| Indonesian English | 4 | 12 | 4 of 15 | 3 of 4 | 0 of 11 |
+| Egyptian | 7 | 21 | 6 of 21 | 3 of 6 | 1 of 15 |
+| South African English | 7 | 21 | 8 of 27 | 6 of 8 | 6 of 19 |
+| Italian | 11 | 33 | 10 of 33 | 5 of 10 | 3 of 23 |
+| Mainstream US English | 9 | 27 | 12 of 39 | 9 of 12 | 3 of 27 |
+| Spanish | 11 | 33 | 13 of 42 | 7 of 13 | 5 of 29 |
+| Latin American | 7 | 21 | 12 of 36 | 4 of 12 | 0 of 24 |
+| Romanian | 4 | 12 | 4 of 12 | 2 of 4 | 2 of 8 |
+| Eastern European | 9 | 27 | 9 of 27 | 7 of 9 | 5 of 18 |
+| Indonesian | 4 | 12 | 4 of 12 | 1 of 4 | 1 of 8 |
+| Southern British English | 11 | 33 | 14 of 36 | 5 of 14 | 4 of 22 |
+| Irish English | 10 | 30 | 12 of 30 | 8 of 12 | 1 of 18 |
+| Chinese | 8 | 24 | 12 of 30 | 7 of 12 | 0 of 18 |
+| Lithuanian | 8 | 24 | 10 of 24 | 4 of 10 | 2 of 14 |
+| Nigerian English | 11 | 33 | 19 of 36 | 11 of 19 | 4 of 17 |
+| Jamaican English | 11 | 33 | 24 of 45 | 10 of 24 | 4 of 21 |
+| Scottish English | 8 | 24 | 16 of 30 | 10 of 16 | 3 of 14 |
+| Bulgarian | 4 | 12 | 17 of 30 | 9 of 17 | 1 of 13 |
+| Vietnamese | 8 | 24 | 14 of 24 | 9 of 14 | 4 of 10 |
+| Kenyan English | 8 | 24 | 19 of 30 | 13 of 19 | 4 of 11 |
+| Catalan | 4 | 12 | 8 of 12 | 6 of 8 | 2 of 4 |
+| Ghanaian English | 1 | 3 | 2 of 3 | 2 of 2 | 0 of 1 |
+| Israeli | 4 | 12 | 11 of 15 | 5 of 11 | 0 of 4 |
+| SLURP, no label | 60 | 180 | 66 of 195 | 36 of 66 | 38 of 129 |
+| **English is the first language** | 75 | 225 | 120 of 273 | 74 of 120 | 29 of 153 |
+| **Another first language** | 125 | 375 | 159 of 453 | 83 of 159 | 34 of 294 |
+
+It is far from even. Jamaican English had 24 of 45 misheard and Indian English 7 of 39. People whose first language is English were misheard more often in this set than people with another one. The clips differ in microphone, speed and topic too, so I can't say how much of that is the accent.
+
+**The checks**
+- The second count (`python3 -I scripts/second_count.py`) gives 340 misheard, 184 flagged, 105 of 581 right ones flagged, and 233 and 137 for the one-line rule. It sees 10 of the 921 items differently. I read all 10. In 5 only the flag was counted another way. In the other 5 the scoreboard was wrong twice ("COVID-nineteen", "20 six") and the second count three times, so by hand it is 343 misheard and not 345.
+- Drawing the 260 lines again by chance, the pair scored between 17 and 1 points under the one-line rule in 95 of 100 draws.
+- 9 of the 307 items are doubtful, because all three open models heard the same other thing with no noise added. Without them: 185 of 324 and 98 of 570 for the pair, 228 and 131 for the one-line rule.
+- Whisper answered in 0.5 seconds in the middle case. 28 of the 780 answers took more than 6 seconds and the slowest took 2 minutes. The page would have used the one-line rule for those 28. Counted that way the pair catches 194 of 345 and flags 102 of 576.
+- Both Deepgram models heard 75.9 minutes each. At $0.0048 a minute that is about 73 cents.
+
 ## Plan 3, 2026-12-24: does a second listener do better than one score?
 
 The one-line rule asks one recogniser how sure it is. It cannot see a mistake the recogniser is sure of, like "can" for "can't" at 0.999. So: let a second, different recogniser listen to the same sound, and put a word in doubt when the two disagree.

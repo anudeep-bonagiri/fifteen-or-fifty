@@ -199,6 +199,9 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           Sources:{' '}
           <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener noreferrer">CMU pronouncing dictionary</a>.{' '}
           <a href="https://www.gutenberg.org/ebooks/844" target="_blank" rel="noopener noreferrer">The Importance of Being Earnest, Project Gutenberg</a>.{' '}
+          Test only: real voices from <a href="https://groups.inf.ed.ac.uk/edacc/" target="_blank" rel="noopener noreferrer">EdAcc</a>, CC BY-SA 4.0, and{' '}
+          <a href="https://github.com/pswietojanski/slurp" target="_blank" rel="noopener noreferrer">SLURP</a>, CC BY-NC 4.0. Real noise from{' '}
+          <a href="https://zenodo.org/records/1227121" target="_blank" rel="noopener noreferrer">DEMAND</a>, CC BY 4.0.{' '}
           Type: <a href="https://www.brailleinstitute.org/freefont/" target="_blank" rel="noopener noreferrer">Atkinson Hyperlegible, Braille Institute</a>, SIL Open Font License.
         </p>
       </details>

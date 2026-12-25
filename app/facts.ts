@@ -96,10 +96,16 @@ export type RuleTally = { caught: number; inPlace: number; besideHole: number; b
 export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: Record<RuleName, RuleTally> };
 export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; caught: Record<RuleName, string> };
 export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, Tally>; mishearings: Mishearing[]; secondMs: { model: string; median: number; worst: number } };
-export type Results = { sets: { first: Board; new: Board; fresh: Board }; winner: string };
+// The real set, recorded people in recorded rooms, is also counted by first language, and with other second listeners.
+export type OpenModel = 'whisper-large-v3' | 'parakeet-tdt-0.6b-v2' | 'canary-1b-v2';
+export type RealBoard = Board & { by: { firstLanguage: Record<'English' | 'another', Tally> }; total: Tally & { rules: Record<OpenModel, RuleTally> } };
+export type Results = { sets: { first: Board; new: Board; fresh: Board; real: RealBoard }; winner: string };
 export type Facts = { tableWords: number; pairs: { number: number; unit: number; negation: number }; playWords: number; playFlags: number; results: Results };
 export function facts(): Facts {
   const entries = Object.values(SOUNDALIKE);
+  const results = JSON.parse(read('data/results.json')) as Results; // written by `npm run scoreboard`
+  // The page lists misheard words of the fresh set only. The other lists stay out of what a phone has to load.
+  for (const set of [results.sets.first, results.sets.new, results.sets.real]) set.mishearings = [];
   const pairs = (group: string) => entries.filter((e) => e.group === group).reduce((n, e) => n + e.partners.length, 0) / 2;
   const raw = read('data/talk/earnest.txt');
   const words = toWords(raw.slice(raw.indexOf('*** START'), raw.indexOf('*** END')));
@@ -108,7 +114,7 @@ export function facts(): Facts {
     pairs: { number: pairs('number'), unit: pairs('unit'), negation: pairs('negation') },
     playWords: words.length,
     playFlags: tag(words).length,
-    results: JSON.parse(read('data/results.json')) as Results, // written by `npm run scoreboard`
+    results,
   };
 }
 

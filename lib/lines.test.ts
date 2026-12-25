@@ -121,7 +121,7 @@ test('a late second answer cannot touch a line that was answered, and still mark
 });
 
 test('cutting the captions into lines changes no flag on any saved clip', () => {
-  for (const f of ['first', 'new', 'fresh']) {
+  for (const f of ['first', 'new', 'fresh', 'real']) {
     const load = (path: string) => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8')).clips as { level: string; clip: string; words: Word[] }[];
     const again = load(`second/whisper-large-${f}.json`);
     for (const c of load(`heard-${f}.json`)) {

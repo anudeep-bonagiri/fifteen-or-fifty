@@ -5,10 +5,11 @@ import type { Board, Results, RuleName, Tally } from './facts.ts';
 const share = (n: number, of: number) => `${n} of ${of}`;
 const pct = (n: number, of: number) => Math.round((100 * n) / of);
 const RULES: [RuleName, string][] = [['first', 'First rule: what the word is'], ['second', 'Second rule: six limits'], ['simple', 'One line: under 0.85'], ['two', 'Two listeners disagree']];
-const SETS: ['first' | 'new' | 'fresh', string][] = [
-  ['first', 'First 60 clips. Used to tune the second rule and the two listeners.'],
-  ['new', 'Next 60. Used to pick 0.85 and to tune the two listeners.'],
-  ['fresh', 'Fresh 60. No rule was tuned on them.'],
+const SETS: ['first' | 'new' | 'fresh' | 'real', string][] = [
+  ['first', 'Computer voices, first 60 clips. Used to tune the second rule and the two listeners.'],
+  ['new', 'Computer voices, next 60. Used to pick 0.85 and to tune the two listeners.'],
+  ['fresh', 'Computer voices, fresh 60. No rule was tuned on them.'],
+  ['real', 'Real people in real noise, 780 clips. No rule was tuned on them.'],
 ];
 
 function Table({ caption, rows }: { caption: string; rows: [string, Tally, RuleName][] }) {
@@ -30,7 +31,10 @@ function Table({ caption, rows }: { caption: string; rows: [string, Tally, RuleN
 }
 
 export default function Score({ results }: { results: Results }) {
-  const { fresh } = results.sets;
+  const { fresh, real } = results.sets;
+  const r = real.total;
+  const language = real.by.firstLanguage;
+  const byNoise = (levels: Board['levels']) => Object.entries(levels).flatMap(([name, l]): [string, Tally, RuleName][] => [[`${name}, one listener`, l, 'simple'], [`${name}, two listeners`, l, 'two']]);
   const t = fresh.total;
   const { simple: one, two } = t.rules;
   const missed = fresh.mishearings.filter((m) => !m.caught.two);
@@ -43,11 +47,15 @@ export default function Score({ results }: { results: Results }) {
     <section className="score" id="score">
       <h2 className="box head">Does it work?</h2>
       <p className="box sum">
-        On {t.clips} fresh, noisy clips it flagged <strong>{share(two.caught, t.misheard)}</strong> misheard words and{' '}
-        <strong>{share(two.rightFlagged, t.right)}</strong> right ones. With one listener it was {one.caught} and {one.rightFlagged}.
+        On {r.clips} noisy clips of real people it flagged <strong>{share(r.rules.two.caught, r.misheard)}</strong> misheard words and{' '}
+        <strong>{share(r.rules.two.rightFlagged, r.right)}</strong> right ones.
       </p>
       <p className="box tiny">
-        What was really said was on a button {two.offered} times, up from {one.offered}. It still misses {two.missed}. Computer voices, made-up noise.
+        One listener alone flagged {r.rules.simple.caught} and {r.rules.simple.rightFlagged}, so two listeners didn't pass my own test. They mark fewer words,{' '}
+        {pct(r.rules.two.flaggedWords, r.words)}% against {pct(r.rules.simple.flaggedWords, r.words)}%, and had the right answer on a button {r.rules.two.offered} times against {r.rules.simple.offered}.
+      </p>
+      <p className="box tiny">
+        On {t.clips} clips of computer voices in made-up noise it flagged {share(two.caught, t.misheard)} and {share(two.rightFlagged, t.right)}. One listener: {one.caught} and {one.rightFlagged}.
       </p>
       <details className="more">
         <summary className="box tiny">The full test, all four rules</summary>
@@ -58,15 +66,17 @@ export default function Score({ results }: { results: Results }) {
         {[...SETS].reverse().map(([k, name]) => <Table key={k} caption={name} rows={RULES.map(([r, label]) => [label, results.sets[k].total, r])} />)}
         <p className="box tiny">Risky words are numbers, clock times, dose units, can and can't.</p>
         <Table
-          caption="Fresh clips, by noise"
-          rows={Object.entries(fresh.levels).flatMap(([name, l]): [string, Tally, RuleName][] => [[`${name}, one listener`, l, 'simple'], [`${name}, two listeners`, l, 'two']])}
+          caption="Real people, by noise and first language"
+          rows={[...byNoise(real.levels), ['first language English, two listeners', language.English, 'two'], ['another first language, two listeners', language.another, 'two']]}
         />
+        <Table caption="Computer voices, fresh clips, by noise" rows={byNoise(fresh.levels)} />
         <ul className="misses">
-          <li className="box tiny">{silent} of the {missed.length} it missed were never printed at all. In a hall that loud it does not work.</li>
-          <li className="box tiny">"Can't" was printed as "can" {swapped.length} times, and only {swapped.filter((m) => m.caught.two).length} were flagged. Mostly both listeners heard "can".</li>
-          <li className="box tiny">One voice had {share(best.misheard, best.items)} risky words misheard and another {share(worst.misheard, worst.items)}. Real accents may differ as much.</li>
+          <li className="box tiny">Real people: {r.nothing} of the {r.misheard} misheard words were never printed at all. Accents came out unevenly, and all of them are in docs/TEST_PLAN.md.</li>
+          <li className="box tiny">Computer voices: {silent} of the {missed.length} it missed were never printed at all. In a hall that loud it does not work.</li>
+          <li className="box tiny">Computer voices: "can't" was printed as "can" {swapped.length} times, and only {swapped.filter((m) => m.caught.two).length} were flagged. Mostly both listeners heard "can".</li>
+          <li className="box tiny">One computer voice had {share(best.misheard, best.items)} risky words misheard and another {share(worst.misheard, worst.items)}.</li>
           <li className="box tiny">
-            Whisper answered in {(fresh.secondMs.median / 1000).toFixed(1)} seconds in the middle case and {(fresh.secondMs.worst / 1000).toFixed(1)} at worst. It doubles the cost, to about one cent a minute.
+            On the real clips Whisper answered in {(real.secondMs.median / 1000).toFixed(1)} seconds in the middle case, and the slowest took {Math.round(real.secondMs.worst / 60000)} minutes. After 6 seconds the page stops waiting and goes by the score. Whisper doubles the cost, to about one cent a minute.
           </li>
         </ul>
         <p className="box tiny">The plans written before each test are in docs/TEST_PLAN.md, and how a word is counted is at the top of scripts/scoreboard.mjs.</p>
