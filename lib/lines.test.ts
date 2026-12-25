@@ -43,6 +43,12 @@ test('words that arrive while a card is open start a new line', () => {
   assert.deepEqual(h.lines[0].said, { 1: '50' });
 });
 
+test('a repeat gets its own line, also when the card was opened on an older one', () => {
+  let h = stream(piece(0, 'a b c. He has a'));
+  h = hear(freeze(h, 1), piece(4, 'You can stand'));
+  assert.deepEqual(shown(h), ['a b c.', 'He has a', 'You can stand']);
+});
+
 test('a line that is revised after the answer keeps its words and its answer, and only the new part is added', () => {
   let h = answer(stream(piece(0, 'it is in room 15=0.7')), 1, '4', '50');
   // the service sends the same sound again, heard differently, with more after it

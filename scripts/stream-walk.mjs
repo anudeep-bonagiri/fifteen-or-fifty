@@ -1,6 +1,7 @@
 // Walks the live captions at phone size with a FAKE speech service: no key, no sound, no network. The words are
 // typed below, so the hard cases can be tested on purpose: words that arrive while a card is open, sound that is
-// sent again after an answer, a noisy line that gets repeated, a restart, and the last seconds of the five minutes.
+// sent again after an answer, a noisy line that gets repeated, a second listener that answers late or not at all,
+// a restart, and the last seconds of the five minutes.
 // Run: npm run stream-walk      (PLAYWRIGHT_FROM to point at Playwright, URL to use a server that is already up)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -31,6 +32,14 @@ let starts = 0;
 await page.route('**/api/token', (r) => (r.request().method() === 'GET'
   ? r.fulfill({ json: { connected: true } })
   : (starts++, r.fulfill(starts > 3 ? { status: 429, json: {} } : { json: { access_token: 'fake', expires_in: 30 } }))));
+// The second listener. again[] holds what it says next, with how long it takes. With nothing there it fails.
+const again = [];
+await page.route('**/api/second', async (r) => {
+  const next = again.shift();
+  if (!next) return r.fulfill({ status: 504, json: {} });
+  await new Promise((done) => setTimeout(done, next.wait));
+  return r.fulfill({ json: { words: next.text.split(' ').map((text, i) => ({ text, start: 0.3 + i * 0.3, end: 0.5 + i * 0.3 })) } });
+});
 await page.addInitScript(() => {
   navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream;
   const Real = window.WebSocket;
@@ -53,7 +62,7 @@ await page.goto(site, { waitUntil: 'networkidle' });
 
 let taps = 0;
 const tap = async (l) => { taps++; await l.click(); await page.waitForTimeout(150); };
-const say = async (...a) => { await page.evaluate((x) => window.say(...x), a); await page.waitForTimeout(80); };
+const say = async (...a) => { await page.evaluate((x) => window.say(...x), a); await page.waitForTimeout(200); };
 const card = page.getByRole('dialog', { name: 'Ask the speaker' });
 const lines = async () => (await page.locator('#mic [data-line]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
 const button = (name) => page.getByRole('button', { name, exact: true });
@@ -121,7 +130,7 @@ const forOther = taps;
 await say(11, 'We=0.4 caught=0.2 static=0.2 at=0.1 front.');
 taps = 0;
 await tap(page.locator('#mic .flag[data-kind="line"]'));
-check((await card.innerText()).includes('Too noisy. Please say that again.') && (await card.locator('input').count()) === 0, 'a noisy line asks the speaker to say it again, with no typing box');
+check((await card.innerText()).includes('Too noisy. Please say that again.') && (await card.innerText()).includes('Listening.') && (await card.locator('input').count()) === 0, 'a noisy line asks the speaker to say it again, with no typing box');
 await shot('again');
 await say(15, 'You can not stand', false);
 check((await card.innerText()).includes('You can not stand'), 'the card shows the repeat as it is heard');
@@ -130,11 +139,35 @@ await tap(button('Done'));
 now = await lines();
 check(now[now.length - 1] === "You can't stand at the front." && now[now.length - 2].includes('said again below'), 'the repeat is on a new line under the noisy one');
 const forNoise = taps;
-await say(19, 'but never with alcohol');
-check((await lines()).includes('but never with alcohol'), 'the next words are not hidden under anything');
+await say(19, 'but never with alcohol.');
+check((await lines()).includes('but never with alcohol.'), 'the next words are not hidden under anything');
 await shot('lines');
 
-// 7. Five minutes, going on, and starting again.
+// 7. The second listener. The first one is sure of $38, so its score alone would never flag it.
+again.push({ text: 'Your total is $13 today', wait: 700 });
+await say(24, 'Your total is $38 today.');
+check((await lines()).pop() === 'Your total is $38 today.', 'the words show at once, before the second listener answers');
+await page.waitForTimeout(900);
+check((await page.locator('#mic .flag').last().innerText()) === '$38 / $13?', 'the word turns amber when the two disagree, though it scored 0.99');
+taps = 0;
+await tap(page.locator('#mic .flag').last());
+check((await card.locator('.slab').count()) === 2, 'the card offers both readings');
+await shot('both');
+await tap(button('$13'));
+check((await lines()).pop() === 'Your total is $13 ✓ confirmed by speaker today.', 'and the second one can be the right one');
+const forPrice = taps;
+again.push({ text: 'The class is 80 at 9.15', wait: 0 });
+await say(29, 'The class is at 9:15.');
+check((await page.locator('#mic .flag').last().innerText()) === '+ 80?', 'a number only the second listener heard shows as missing');
+await tap(page.locator('#mic .flag').last());
+await shot('missing');
+check((await card.innerText()).includes('Did you say 80 there?'), 'the card asks about it');
+await tap(button('Yes, 80'));
+check((await lines()).pop().startsWith('The class is 80 ✓'), 'and it lands in its place');
+await say(33, 'Go to gate 13=0.7 now.');
+check((await page.locator('#mic .flag').last().innerText()) === '13 / 30?' && (await page.locator('#mic').innerText()).includes('The second listener is not answering'), 'with no second answer the score decides, and the page says so');
+
+// 8. Five minutes, going on, and starting again.
 await page.clock.fastForward(275 * 1000);
 await page.waitForTimeout(400);
 await tap(button('Keep listening'));
@@ -158,7 +191,7 @@ check((await lines()).length === 0, 'the lines go only when asked');
 
 check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
 check(errors.length === 0, `no page errors ${errors.join(' | ')}`);
-console.log(`Taps from amber to green: ${forNumber} for a number on a button, ${forOther} for 16 on the keypad, ${forNoise} for a noisy line said again.`);
+console.log(`Taps from amber to green: ${forNumber} for a sound-alike on a button, ${forPrice} for a price the second listener got right, ${forOther} for 16 on the keypad, ${forNoise} for a noisy line said again.`);
 await browser.close();
 if (failed) { console.error(`FAIL: ${failed} check(s) failed.`); process.exit(1); }
 console.log('PASS: live captions with a fake speech service, at 390 px.');

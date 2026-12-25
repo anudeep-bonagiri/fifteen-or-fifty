@@ -524,3 +524,50 @@ missed by the 0.85 rule: loud 60 "can" printed as "nothing"
 On the fresh clips: net -8.3 for the second rule, 7.1 for the 0.85 rule. By the plan the page uses: simple.
 Wrote data/results.json.
 ```
+
+## 2026-12-24 20:08 PASS command: `node scripts/mic-walk.mjs`
+Commit: bc504bc
+Exit 0 in 82 s
+```
+ok   1280px clip cafe/15: the page says where the sound goes before the press
+ok   1280px clip cafe/15: "Listening" shows, with a Stop button
+     clip said "thirteen dollars". caption: My / Your? total is 13 / $38? almost / use? 06/03/1950 / $3.50? and you can't pay in cash.
+     flags: My / Your?  13 / $38?  almost / use?  06/03/1950 / $3.50?. thin lines: none
+ok   1280px clip cafe/15: caption words arrived
+ok   1280px clip cafe/15: at least one number is marked
+ok   1280px clip cafe/15: no sideways scroll
+ok   1280px clip cafe/15: the tap card opens
+[42 lines left out]
+ok   390px clip cafe/15: Stop releases the mic track
+ok   390px clip cafe/15: the page says it stopped and keeps the words
+ok   390px clip cafe/15: no page errors 
+ok   390px clip cafe/06: the page says where the sound goes before the press
+ok   390px clip cafe/06: "Listening" shows, with a Stop button
+     clip said "ten fifteen". caption: Room 14 opens at 10:15, and you can wait inside.
+     flags: none. thin lines: 14  10:15,
+ok   390px clip cafe/06: caption words arrived
+ok   390px clip cafe/06: at least one number is marked
+ok   390px clip cafe/06: no sideways scroll
+ok   390px clip cafe/06: the tap card opens
+ok   390px clip cafe/06: the tap turns it green: 10:50 ✓ confirmed by speaker
+ok   390px clip cafe/06: the mic is still on while listening
+ok   390px clip cafe/06: Stop releases the mic track
+ok   390px clip cafe/06: the page says it stopped and keeps the words
+ok   390px clip cafe/06: no page errors 
+ok   390px page hidden: the mic turns off and the page says so
+ok   390px mic refused: the page says "Mic refused"
+ok   390px mic refused: the typed box still flags, nothing claims to listen
+ok   390px no mic: the page says "No mic"
+ok   390px token route answers 503: the page says "No token"
+ok   390px token route answers 503: the mic is released
+ok   390px token route answers 503: the typed box still flags
+ok   390px token route answers 502: the page says "No token"
+ok   390px token route answers 502: the mic is released
+ok   390px token route answers 502: the typed box still flags
+ok   390px token route answers 429: the page says "Limit reached"
+ok   390px token route answers 429: the mic is released
+ok   390px token route answers 429: the typed box still flags
+ok   390px no key on the server: the mic section is hidden
+ok   the second listener answered 6 of 6 pieces, 1387 ms in the middle case, 2535 ms at worst
+PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.
+```

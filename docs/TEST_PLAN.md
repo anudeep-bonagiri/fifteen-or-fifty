@@ -53,6 +53,28 @@ When 3 or more words of a line, and at least half of it, are doubted by point 3,
 - If the rule is changed after seeing the fresh 60, they are spent. Then 60 new clips are made and run once, and only those count.
 - Budget: under 2 dollars for everything.
 
+### What came of it
+
+**Two listeners won by the plan, so the page uses them.** Caught less false alarms is 18 against 7 for the one-line rule, and they mark 32% of the words against 46%. No limit was changed after the run.
+
+| 60 fresh clips | Misheard, flagged | Heard right, flagged too | All words marked | Caught less false alarms | Truth on a button |
+|---|---|---|---|---|---|
+| One line, under 0.85 | 62 of 141 | 21 of 57 | 46% | 7 | 4 |
+| **Two listeners** | **58 of 141** | **13 of 57** | **32%** | **18** | **19** |
+| quiet, one line | 22 of 35 | 10 of 31 | 36% | 31 | 3 |
+| quiet, two listeners | 24 of 35 | 8 of 31 | 22% | 43 | 14 |
+| busy, one line | 24 of 44 | 8 of 22 | 48% | 18 | 1 |
+| busy, two listeners | 21 of 44 | 3 of 22 | 30% | 34 | 4 |
+| loud, one line | 16 of 62 | 3 of 4 | 91% | -49 | 0 |
+| loud, two listeners | 13 of 62 | 2 of 4 | 89% | -29 | 1 |
+
+- **It does not catch more.** 58 is 4 fewer than 62. What it does is ask less about words that were right, mark fewer words, and have the right answer ready far more often.
+- 62 of the 83 it missed were never printed at all. In a hall that loud neither rule works.
+- "can't" printed as "can" is still the worst thing left: nine times, two flagged, because Whisper mostly heard "can" too.
+- Delay: Whisper answered in 1.2 seconds in the middle case over these 60 clips and 5.3 at worst. On the first two sets the worst was 19 seconds, so the page waits 6 seconds and then falls back to the one-line rule.
+- Price: Deepgram lists Whisper large and nova-3 at $0.0048 a minute each, so a second listener doubles it to about one cent a minute. Whisper takes only a few requests at a time on one account, so many visitors at once would push some of them back to the one-line rule.
+- Everything in plan 3 cost about 50 cents at list price.
+
 ## Plan 2, 2026-12-24: is my rule better than one line of code?
 
 After the first test a review of the project pointed out that one line, "flag any word that scored under 0.85", did better than my second rule on the same 60 clips: 35 of 52 misheard words caught with 23 false alarms, against 34 with 53. But 0.85 was picked after looking at those clips, so that is a hint and not a result. This settles it.

@@ -18,10 +18,11 @@ const require = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url);
 const { chromium } = require('playwright');
 const PORT = Number(process.env.PORT ?? 4976);
 const URL_ = `http://localhost:${PORT}/`;
-const CLIPS = [['loud/03', 'gate thirty'], ['cafe/06', 'ten fifteen']];
+const CLIPS = [['cafe/15', 'thirteen dollars'], ['cafe/06', 'ten fifteen']];
 const SIZES = [{ width: 1280, height: 800 }, { width: 390, height: 844 }];
 
 let failed = 0;
+const replies = []; // what each request to the second listener gave, and how long it took
 const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failed++; };
 
 for (const [id] of CLIPS) if (!existsSync(`${root}clips/out/${id}.wav`)) { console.error('Test clips are missing. Run `npm run clips` first.'); process.exit(1); }
@@ -49,6 +50,7 @@ async function open(size, args, prepare) {
   const page = await (await browser.newContext({ viewport: size })).newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('requestfinished', async (r) => { if (r.url().endsWith('/api/second')) replies.push([(await r.response())?.status(), Math.round(r.timing().responseEnd)]); });
   await page.addInitScript(spy);
   if (prepare) await prepare(page);
   await page.goto(URL_, { waitUntil: 'networkidle' });
@@ -68,7 +70,7 @@ for (const size of SIZES) {
     await page.locator('[data-mic="listening"]').waitFor({ timeout: 15000 }).catch(() => {});
     check(await page.locator('[data-mic="listening"]').count() === 1, `${tag} "Listening" shows, with a Stop button`);
     await page.locator('#mic .flag, #mic .heard').first().waitFor({ timeout: 20000 }).catch(() => {});
-    await page.waitForTimeout(2500); // let the rest of the sentence become final
+    await page.waitForTimeout(6000); // the rest of the sentence, and the second listener's answers
     const plain = (await page.locator('#mic [data-line]').allInnerTexts()).join(' ').replace(/\s+/g, ' ').trim();
     const flags = await page.locator('#mic .flag').allInnerTexts();
     const lines = await page.locator('#mic .heard').allInnerTexts();
@@ -151,6 +153,8 @@ for (const size of SIZES) {
 }
 
 done();
+const waits = replies.filter(([s]) => s === 200).map(([, ms]) => ms).sort((a, b) => a - b);
+check(waits.length > 0, `the second listener answered ${waits.length} of ${replies.length} pieces, ${waits[waits.length >> 1]} ms in the middle case, ${waits[waits.length - 1]} ms at worst`);
 if (failed) { console.error(`FAIL: ${failed} check(s) failed.`); process.exit(1); }
 console.log('PASS: live captions from a fake mic, the tap card, Stop, the mic turning itself off, and every refused state, at 1280 and 390 px.');
 process.exit(0);

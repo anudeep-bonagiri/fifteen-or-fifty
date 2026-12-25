@@ -1,10 +1,12 @@
 'use client';
 // Live captions from the visitor's mic. The sound goes from the browser straight to Deepgram's listen socket,
 // opened with a short-lived token from /api/token (the same call that passed in spike/spike.mjs).
+// Each finished piece of sound also goes to a second listener, through /api/second. The words never wait for it.
 // Nothing is stored: the lines and answers live in this page's memory and go when it closes.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { answer, freeze, hear, lastEnd, nothing, saidAgain, settle, settledTo, type Heard } from '../lib/lines.ts';
+import { answer, check, freeze, hear, lastEnd, nothing, saidAgain, settle, settledTo, type Heard } from '../lib/lines.ts';
 import type { Word } from '../lib/risk.ts';
+import { PAD, Tape } from '../lib/wav.ts';
 
 export type MicState = 'off' | 'asking' | 'connecting' | 'listening';
 // Why the mic is off, when it is off for a reason worth saying.
@@ -31,6 +33,20 @@ class Pcm extends AudioWorkletProcessor {
 registerProcessor('pcm', Pcm);`;
 
 type Session = { stream?: MediaStream; ctx?: AudioContext; ws?: WebSocket; timers: number[] };
+// What the second listener heard in one piece, or null when it did not answer. Words in the padding belong to the
+// pieces on either side.
+async function hearAgain(tape: Tape, start: number, seconds: number): Promise<Word[] | null> {
+  const { wav, from } = tape.cut(start - PAD, start + seconds + PAD);
+  try {
+    const res = await fetch('/api/second', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const { words } = (await res.json()) as { words: { text: string; start: number; end: number }[] };
+    return words.filter((w) => { const at = from + (w.start + w.end) / 2; return at >= start && at <= start + seconds; });
+  } catch {
+    return null;
+  }
+}
+
 type DgWord = { word: string; punctuated_word?: string; confidence: number; start: number; end: number };
 
 export function useMic() {
@@ -39,6 +55,7 @@ export function useMic() {
   const [heard, setHeard] = useState<Heard>(nothing);
   const [interim, setInterim] = useState<Word[]>([]);
   const [left, setLeft] = useState(MIC_SECONDS);
+  const [second, setSecond] = useState(true); // the second listener answered the last time it was asked
   const [more, setMore] = useState<'no' | 'asking' | 'refused'>('no'); // asking the server for more time
   const live = useRef<Session | null>(null);
   const until = useRef(0); // when the mic turns itself off
@@ -93,6 +110,8 @@ export function useMic() {
     if (!mine()) return s.stream.getTracks().forEach((t) => t.stop());
     setState('connecting');
 
+    const tape = new Tape(s.ctx.sampleRate);
+    const send = (sound: ArrayBuffer) => { s.ws?.send(sound); tape.add(new Int16Array(sound)); };
     // Sound heard while the socket is still opening is held for a few seconds, so the first words are not lost.
     const held: ArrayBuffer[] = [];
     try {
@@ -101,7 +120,7 @@ export function useMic() {
       if (!mine()) return;
       const node = new AudioWorkletNode(s.ctx, 'pcm');
       node.port.onmessage = (ev: MessageEvent<ArrayBuffer>) => {
-        if (s.ws?.readyState === WebSocket.OPEN) s.ws.send(ev.data);
+        if (s.ws?.readyState === WebSocket.OPEN) send(ev.data);
         else if (held.length < 50) held.push(ev.data);
       };
       s.ctx.createMediaStreamSource(s.stream).connect(node);
@@ -131,7 +150,7 @@ export function useMic() {
     s.ws = ws;
     ws.onopen = () => {
       if (!mine()) return;
-      held.splice(0).forEach((b) => ws.send(b));
+      held.splice(0).forEach(send);
       setState('listening');
       until.current = Date.now() + MIC_SECONDS * 1000;
       const tick = () => {
@@ -151,7 +170,14 @@ export function useMic() {
         .map((w) => ({ text: w.punctuated_word ?? w.word, confidence: w.confidence, start: base + w.start, end: base + w.end }));
       // Only final words are kept and flagged, so a flag does not come and go.
       if (msg.is_final) {
-        if (got.length) setHeard((h) => hear(h, { start: base + (msg.start ?? 0), words: got }));
+        if (got.length) {
+          setHeard((h) => hear(h, { start: base + (msg.start ?? 0), words: got }));
+          // The words are on the page. Their marks come when the second listener has answered.
+          void hearAgain(tape, msg.start ?? 0, msg.duration ?? 0).then((again) => {
+            setSecond(again !== null);
+            setHeard((h) => check(h, got, again));
+          });
+        }
         setInterim([]);
       } else setInterim(got.filter((w) => (w.end ?? 0) > settledTo(now.current)));
     };
@@ -184,10 +210,10 @@ export function useMic() {
   }, []);
 
   return {
-    state, note, heard, interim, left, more, start, stop, goOn,
+    state, note, heard, interim, left, more, second, start, stop, goOn,
     clear: useCallback(() => setHeard(nothing), []),
     freeze: useCallback((id: number) => setHeard((h) => freeze(h, id)), []),
-    answer: useCallback((id: number, at: number, said: string | null) => setHeard((h) => answer(h, id, at, said)), []),
+    answer: useCallback((id: number, key: string, said: string | null) => setHeard((h) => answer(h, id, key, said)), []),
     again: useCallback((id: number, yes: boolean) => setHeard((h) => saidAgain(h, id, yes)), []),
   };
 }

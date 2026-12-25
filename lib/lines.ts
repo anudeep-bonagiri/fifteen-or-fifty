@@ -86,8 +86,8 @@ export function check(h: Heard, words: Word[], second: Word[] | null): Heard {
 // Words that are all there from the start: a saved clip, with what the second listener heard, or typed text.
 export const fromWords = (words: Word[], second: Word[] | null = null): Heard => check(add(nothing, words), words, second);
 
-// A card is open on this line.
-export const freeze = (h: Heard, id: number): Heard => change(h, id, (l) => (l.frozen ? l : { ...l, frozen: true }));
+// A card is open on this line. Whatever is said from now on starts a new line, also when a later line was still open.
+export const freeze = (h: Heard, id: number): Heard => ({ ...h, lines: h.lines.map((l) => ({ ...l, open: false, frozen: l.frozen || l.id === id })) });
 // What the speaker said, or null to take the answer back.
 export function answer(h: Heard, id: number, key: string, said: string | null): Heard {
   return change(h, id, (l) => {

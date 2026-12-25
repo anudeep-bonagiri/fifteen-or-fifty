@@ -91,11 +91,11 @@ export function sceneRounds(): Round[] {
 }
 
 // The scoreboard, as scripts/scoreboard.mjs writes it. How a word is counted is at the top of that script.
-export type RuleName = 'first' | 'second' | 'simple';
+export type RuleName = 'first' | 'second' | 'simple' | 'two';
 export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; offered: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
-export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; onCard: number; right: number; rules: Record<RuleName, RuleTally> };
+export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: Record<RuleName, RuleTally> };
 export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; caught: Record<RuleName, string> };
-export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, Tally>; mishearings: Mishearing[] };
+export type Board = { when: string; model: string; sentences: number; total: Tally; levels: Record<string, Tally & { noiseDb: number }>; byVoice: Record<string, Tally>; mishearings: Mishearing[]; secondMs: { model: string; median: number; worst: number } };
 export type Results = { sets: { first: Board; new: Board; fresh: Board }; winner: string };
 export type Facts = { tableWords: number; pairs: { number: number; unit: number; negation: number }; playWords: number; playFlags: number; results: Results };
 export function facts(): Facts {
@@ -112,10 +112,10 @@ export function facts(): Facts {
   };
 }
 
-export type Clip = { id: string; name: string; note: string; said: string; heard: Word[] };
+export type Clip = { id: string; name: string; note: string; said: string; heard: Word[]; second: Word[] };
 export type Recorded = { when: string; clips: Clip[] };
 
-// Clips to play: what the synthetic voice said, and the words and scores that came back in the saved run.
+// Clips to play: what the synthetic voice said, and what both listeners sent back in the saved runs.
 // The sound files in public/clips are made from the very clips that were sent.
 const FILES = { first: ['data/heard-first.json', 'clips/sentences.json'], new: ['data/heard-new.json', 'clips/sentences-new.json'], fresh: ['data/heard-fresh.json', 'clips/sentences-fresh.json'] };
 export function recorded(want: { set: keyof typeof FILES; level: string; clip: string; name: string; note: string }[]): Recorded {
@@ -123,6 +123,7 @@ export function recorded(want: { set: keyof typeof FILES; level: string; clip: s
   const clips = want.map(({ set, level, clip, name, note }) => {
     const run = JSON.parse(read(FILES[set][0])) as { when: string; clips: { level: string; clip: string; words: Word[] }[] };
     const script = (JSON.parse(read(FILES[set][1])) as { clips: { id: string; text: string }[] }).clips;
+    const again = JSON.parse(read(`data/second/whisper-large-${set}.json`)) as { clips: { level: string; clip: string; words: Word[] }[] };
     when = run.when.slice(0, 10);
     return {
       id: `${level}-${clip}`,
@@ -130,6 +131,7 @@ export function recorded(want: { set: keyof typeof FILES; level: string; clip: s
       note,
       said: script.find((s) => s.id === clip)!.text,
       heard: run.clips.find((c) => c.level === level && c.clip === clip)!.words.map(({ text, confidence }) => ({ text, confidence })),
+      second: again.clips.find((c) => c.level === level && c.clip === clip)!.words.map(({ text }) => ({ text })),
     };
   });
   return { when, clips };

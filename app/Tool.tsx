@@ -2,6 +2,7 @@
 // The working tool under the first screen: test clips, the mic and a typed box. The captions themselves are in Captions.tsx.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { answer, freeze, fromWords, saidAgain } from '../lib/lines.ts';
+import { UNBACKED } from '../lib/agree.ts';
 import { toWords, UNSURE, type Word } from '../lib/risk.ts';
 import Captions, { type Mode } from './Captions.tsx';
 import type { Facts, Recorded } from './facts.ts';
@@ -24,14 +25,14 @@ const MIC_NOTES: Record<MicNote, [string, string]> = {
 };
 const clock = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 
-// Captions of words that are all there from the start: a saved clip or typed text.
-function Fixed({ words, mode }: { words: Word[]; mode: Mode }) {
-  const [heard, set] = useState(() => fromWords(words));
+// Captions of words that are all there from the start: a saved clip, with what the second listener heard, or typed text.
+function Fixed({ words, second = null, mode }: { words: Word[]; second?: Word[] | null; mode: Mode }) {
+  const [heard, set] = useState(() => fromWords(words, second));
   return (
     <Captions
       heard={heard} mode={mode}
       freeze={(id) => set((h) => freeze(h, id))}
-      answer={(id, at, said) => set((h) => answer(h, id, at, said))}
+      answer={(id, key, said) => set((h) => answer(h, id, key, said))}
       again={(id, yes) => set((h) => saidAgain(h, id, yes))}
     />
   );
@@ -96,7 +97,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
       {recorded && recorded.clips.length > 0 && (
         <section id="clips">
           <h2 className="box head">Test clips</h2>
-          <p className="box tiny">Press one. Recorded run, synthetic voices and cafe noise.</p>
+          <p className="box tiny">Press one. Saved runs, computer voices and made-up noise.</p>
           <p className="row">
             {recorded.clips.map((c) => (
               <button key={c.id} className="chip" aria-pressed={clip?.id === c.id} onClick={() => playClip(c.id)}>
@@ -109,7 +110,7 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
               <audio ref={player} controls preload="none" src={`/clips/${clip.id}.m4a`} />
               <p className="box said">The voice said: {clip.said}</p>
               {clip.note && <p className="box tiny">{clip.note}</p>}
-              <Fixed key={playing?.run} words={clip.heard} mode="clip" />
+              <Fixed key={playing?.run} words={clip.heard} second={clip.second} mode="clip" />
             </>
           )}
         </section>
@@ -142,8 +143,10 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           </p>
         )}
         <p className="box tiny">
-          The sound from your mic goes to Deepgram to be turned into words. This page saves nothing. Ask the other person first.
+          The sound from your mic goes to Deepgram, where two different models listen to it. Words show at once and turn amber
+          about a second later. This page saves nothing. Ask the other person first.
         </p>
+        {mic.state === 'listening' && !mic.second && <p className="box tiny">The second listener is not answering, so words are flagged by their score alone.</p>}
         {(mic.state === 'listening' || lines > 0) && (
           <Captions
             heard={mic.heard} mode={mic.state === 'listening' ? 'live' : 'off'} soft={soft} interim={interim}
@@ -168,13 +171,14 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           question, not a fix: a flagged word is right only after the speaker taps. It is not for clinical use.
         </p>
         <p className="box tiny">
-          Deepgram hears the words and gives each one a score. Any word that scored under {UNSURE} is flagged. When too much of a
-          line scored low, the whole line is. The other choices on the card come from a sound-alike table built from the CMU
-          pronouncing dictionary.
+          Two speech models hear the same sound: Deepgram nova-3 writes the caption, and Whisper large listens again. A number, a
+          time, a unit, or a can or can't is flagged when the two disagree. Any other word is flagged when Whisper did not hear it
+          and nova-3 scored it under {UNBACKED}. The card offers both readings, then a sound-alike.
         </p>
         <p className="box tiny">
-          Typed text has no scores, so every number with a sound-alike is flagged there. Names are not flagged yet. Nothing
-          you type is saved or sent. With the mic on, only final words are flagged, so a flag does not come and go.
+          Whisper sometimes makes up words when nobody speaks, so it never writes in the caption. If it does not answer, any word
+          that scored under {UNSURE} is flagged. Typed text has no sound, so every number with a sound-alike is flagged there. Nothing
+          you type is saved or sent. Names are not flagged yet.
         </p>
         <p className="box tiny">
           The table holds {facts.tableWords} words. Compared sound by sound, they make {facts.pairs.number} number pairs like fifteen and
@@ -187,8 +191,8 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         </p>
         {recorded && (
           <p className="box tiny">
-            The captions under the test clips are what the speech service sent back in the recorded run of {recorded.when}.
-            The cafe sound and the voices are made with macOS voices. No real person is recorded.
+            The captions under the test clips are what the two speech models sent back in the saved runs of {recorded.when}.
+            The noise and the voices are made with macOS voices. No real person is recorded.
           </p>
         )}
         <p className="box tiny">
