@@ -1,6 +1,27 @@
 # Test plans, written before each test
 
-Both plans were committed before the clips they talk about were made. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
+Every plan was committed before the runs it talks about. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
+
+## Plan 3, 2026-12-24: does a second listener do better than one score?
+
+The one-line rule asks one recogniser how sure it is. It cannot see a mistake the recogniser is sure of, like "can" for "can't" at 0.999. So: let a second, different recogniser listen to the same sound, and put a word in doubt when the two disagree.
+
+### Part 1. Picking the second listener, on the first two sets only
+
+- Candidates: Deepgram nova-2, Deepgram's older "enhanced" and "base" families, OpenAI's Whisper large as Deepgram runs it, and a Google Gemini model that takes sound. nova-3 stays the one that writes the caption.
+- Each candidate hears the 120 clips of the first two sets once, and is never told what nova-3 heard. The fresh 60 are not sent to any of them in this part.
+- Both readings are put into one spelling first (canon in lib/score.ts): number words become digits, "8:15" and "eight fifteen" become 8 and 15, "mg" becomes milligrams. Then they are lined up word for word, a number with a number where there is one.
+- I pick the candidate that gives the best result below on the two sets together. The limits of the rule are tuned on the same two sets. The final rule, the candidate and the reason are written here and committed before the fresh clips are sent.
+
+### Part 2. The comparison, on the fresh 60, once
+
+- The rule from part 1 against the one-line rule, both scored on the caption nova-3 already gave for those 60 clips. The second listener hears each clip once.
+- Three numbers: the share of misheard risky words caught, the share of rightly heard ones flagged, and the share of all caption words marked.
+- **Better:** caught less false alarms is at least 5 points higher than the one-line rule's, and it marks at most 5 points more of the words. Anything else is not better, and the page keeps the one-line rule.
+- Reported for quiet, busy and loud apart, whatever they say.
+- Also reported: how often what was really said is one of the choices on a flagged card. It was 4 of 141. If the second reading is right often enough to raise that, both readings go on the card.
+- If the rule is changed after seeing the fresh 60, they are spent. Then 60 new clips are made and run once, and only those count.
+- Budget: under 2 dollars for everything.
 
 ## Plan 2, 2026-12-24: is my rule better than one line of code?
 
