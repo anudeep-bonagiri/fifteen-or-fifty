@@ -13,7 +13,6 @@
     "misheard": 32,
     "asNumber": 11,
     "nothing": 11,
-    "onCard": 5,
     "right": 181,
     "rules": {
      "first": {
@@ -51,6 +50,18 @@
       "flags": 62,
       "falseFlags": 38,
       "flaggedWords": 118
+     },
+     "two": {
+      "caught": 25,
+      "inPlace": 13,
+      "besideHole": 3,
+      "byLine": 9,
+      "missed": 7,
+      "offered": 12,
+      "rightFlagged": 5,
+      "flags": 33,
+      "falseFlags": 5,
+      "flaggedWords": 61
      }
     }
    },
@@ -63,7 +74,6 @@
      "misheard": 2,
      "asNumber": 0,
      "nothing": 1,
-     "onCard": 1,
      "right": 69,
      "rules": {
       "first": {
@@ -101,6 +111,18 @@
        "flags": 13,
        "falseFlags": 10,
        "flaggedWords": 15
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 1,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 2,
+       "rightFlagged": 1,
+       "flags": 4,
+       "falseFlags": 1,
+       "flaggedWords": 5
       }
      }
     },
@@ -112,7 +134,6 @@
      "misheard": 7,
      "asNumber": 3,
      "nothing": 1,
-     "onCard": 1,
      "right": 64,
      "rules": {
       "first": {
@@ -150,6 +171,18 @@
        "flags": 25,
        "falseFlags": 13,
        "flaggedWords": 39
+      },
+      "two": {
+       "caught": 7,
+       "inPlace": 6,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 6,
+       "rightFlagged": 2,
+       "flags": 11,
+       "falseFlags": 2,
+       "flaggedWords": 15
       }
      }
     },
@@ -161,7 +194,6 @@
      "misheard": 23,
      "asNumber": 8,
      "nothing": 9,
-     "onCard": 3,
      "right": 48,
      "rules": {
       "first": {
@@ -199,6 +231,18 @@
        "flags": 24,
        "falseFlags": 15,
        "flaggedWords": 64
+      },
+      "two": {
+       "caught": 16,
+       "inPlace": 6,
+       "besideHole": 1,
+       "byLine": 9,
+       "missed": 7,
+       "offered": 4,
+       "rightFlagged": 2,
+       "flags": 18,
+       "falseFlags": 2,
+       "flaggedWords": 41
       }
      }
     }
@@ -211,7 +255,6 @@
      "misheard": 0,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 21,
      "rules": {
       "first": {
@@ -249,6 +292,18 @@
        "flags": 3,
        "falseFlags": 3,
        "flaggedWords": 5
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
       }
      }
     },
@@ -259,7 +314,6 @@
      "misheard": 1,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 1,
      "right": 20,
      "rules": {
       "first": {
@@ -297,6 +351,18 @@
        "flags": 4,
        "falseFlags": 4,
        "flaggedWords": 5
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
       }
      }
     },
@@ -307,7 +373,6 @@
      "misheard": 2,
      "asNumber": 1,
      "nothing": 1,
-     "onCard": 1,
      "right": 19,
      "rules": {
       "first": {
@@ -345,6 +410,18 @@
        "flags": 6,
        "falseFlags": 4,
        "flaggedWords": 7
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 1,
+       "falseFlags": 0,
+       "flaggedWords": 1
       }
      }
     },
@@ -355,7 +432,6 @@
      "misheard": 1,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 17,
      "rules": {
       "first": {
@@ -393,6 +469,18 @@
        "flags": 0,
        "falseFlags": 0,
        "flaggedWords": 0
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
       }
      }
     },
@@ -403,7 +491,6 @@
      "misheard": 1,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 1,
      "right": 20,
      "rules": {
       "first": {
@@ -441,6 +528,18 @@
        "flags": 4,
        "falseFlags": 3,
        "flaggedWords": 5
+      },
+      "two": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 0,
+       "flags": 2,
+       "falseFlags": 0,
+       "flaggedWords": 3
       }
      }
     },
@@ -451,7 +550,6 @@
      "misheard": 0,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 12,
      "rules": {
       "first": {
@@ -489,6 +587,18 @@
        "flags": 8,
        "falseFlags": 8,
        "flaggedWords": 11
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 1,
+       "falseFlags": 1,
+       "flaggedWords": 1
       }
      }
     },
@@ -499,7 +609,6 @@
      "misheard": 0,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 12,
      "rules": {
       "first": {
@@ -537,6 +646,18 @@
        "flags": 0,
        "falseFlags": 0,
        "flaggedWords": 0
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
       }
      }
     },
@@ -547,7 +668,6 @@
      "misheard": 0,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 9,
      "rules": {
       "first": {
@@ -585,6 +705,18 @@
        "flags": 1,
        "falseFlags": 1,
        "flaggedWords": 1
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
       }
      }
     },
@@ -595,7 +727,6 @@
      "misheard": 1,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 0,
      "right": 11,
      "rules": {
       "first": {
@@ -633,6 +764,18 @@
        "flags": 3,
        "falseFlags": 2,
        "flaggedWords": 5
+      },
+      "two": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 1,
+       "flags": 3,
+       "falseFlags": 1,
+       "flaggedWords": 3
       }
      }
     },
@@ -643,7 +786,6 @@
      "misheard": 4,
      "asNumber": 2,
      "nothing": 2,
-     "onCard": 0,
      "right": 5,
      "rules": {
       "first": {
@@ -681,6 +823,18 @@
        "flags": 3,
        "falseFlags": 0,
        "flaggedWords": 7
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 3,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 0,
+       "flags": 2,
+       "falseFlags": 0,
+       "flaggedWords": 6
       }
      }
     },
@@ -691,7 +845,6 @@
      "misheard": 1,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 0,
      "right": 11,
      "rules": {
       "first": {
@@ -729,6 +882,18 @@
        "flags": 5,
        "falseFlags": 3,
        "flaggedWords": 7
+      },
+      "two": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 3,
+       "falseFlags": 1,
+       "flaggedWords": 5
       }
      }
     },
@@ -739,7 +904,6 @@
      "misheard": 5,
      "asNumber": 1,
      "nothing": 3,
-     "onCard": 0,
      "right": 4,
      "rules": {
       "first": {
@@ -777,6 +941,18 @@
        "flags": 6,
        "falseFlags": 2,
        "flaggedWords": 11
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 2,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 3,
+       "offered": 2,
+       "rightFlagged": 0,
+       "flags": 3,
+       "falseFlags": 0,
+       "flaggedWords": 3
       }
      }
     },
@@ -787,7 +963,6 @@
      "misheard": 4,
      "asNumber": 1,
      "nothing": 1,
-     "onCard": 0,
      "right": 8,
      "rules": {
       "first": {
@@ -825,6 +1000,18 @@
        "flags": 2,
        "falseFlags": 0,
        "flaggedWords": 14
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 3,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 3,
+       "falseFlags": 1,
+       "flaggedWords": 14
       }
      }
     },
@@ -835,7 +1022,6 @@
      "misheard": 5,
      "asNumber": 1,
      "nothing": 3,
-     "onCard": 0,
      "right": 4,
      "rules": {
       "first": {
@@ -873,6 +1059,18 @@
        "flags": 8,
        "falseFlags": 3,
        "flaggedWords": 19
+      },
+      "two": {
+       "caught": 5,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 3,
+       "missed": 0,
+       "offered": 2,
+       "rightFlagged": 0,
+       "flags": 3,
+       "falseFlags": 0,
+       "flaggedWords": 13
       }
      }
     },
@@ -883,7 +1081,6 @@
      "misheard": 7,
      "asNumber": 2,
      "nothing": 1,
-     "onCard": 2,
      "right": 8,
      "rules": {
       "first": {
@@ -921,6 +1118,18 @@
        "flags": 9,
        "falseFlags": 5,
        "flaggedWords": 21
+      },
+      "two": {
+       "caught": 7,
+       "inPlace": 6,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 5,
+       "rightFlagged": 0,
+       "flags": 12,
+       "falseFlags": 1,
+       "flaggedWords": 12
       }
      }
     }
@@ -936,7 +1145,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -949,7 +1159,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -962,7 +1173,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -975,7 +1187,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -988,7 +1201,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -1001,7 +1215,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -1014,7 +1229,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -1027,7 +1243,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -1040,7 +1257,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -1053,7 +1271,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1066,7 +1285,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -1079,7 +1299,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1092,7 +1313,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1105,7 +1327,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -1118,7 +1341,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -1131,7 +1355,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1144,7 +1369,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1157,7 +1383,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1170,7 +1397,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -1183,7 +1411,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1196,7 +1425,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1209,7 +1439,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -1222,7 +1453,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1235,7 +1467,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1248,7 +1481,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1261,7 +1495,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1274,7 +1509,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1287,7 +1523,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -1300,7 +1537,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -1313,7 +1551,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -1326,7 +1565,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -1339,7 +1579,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     }
    ],
@@ -1347,6 +1588,11 @@
     "median": 13,
     "worst": 1869,
     "updates": 294
+   },
+   "secondMs": {
+    "model": "whisper-large",
+    "median": 1117,
+    "worst": 6208
    }
   },
   "new": {
@@ -1362,7 +1608,6 @@
     "misheard": 52,
     "asNumber": 15,
     "nothing": 13,
-    "onCard": 3,
     "right": 152,
     "rules": {
      "first": {
@@ -1400,6 +1645,18 @@
       "flags": 140,
       "falseFlags": 65,
       "flaggedWords": 309
+     },
+     "two": {
+      "caught": 39,
+      "inPlace": 30,
+      "besideHole": 5,
+      "byLine": 4,
+      "missed": 13,
+      "offered": 25,
+      "rightFlagged": 12,
+      "flags": 106,
+      "falseFlags": 20,
+      "flaggedWords": 153
      }
     }
    },
@@ -1412,7 +1669,6 @@
      "misheard": 3,
      "asNumber": 0,
      "nothing": 0,
-     "onCard": 1,
      "right": 65,
      "rules": {
       "first": {
@@ -1450,6 +1706,18 @@
        "flags": 23,
        "falseFlags": 15,
        "flaggedWords": 29
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 2,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 2,
+       "rightFlagged": 2,
+       "flags": 9,
+       "falseFlags": 6,
+       "flaggedWords": 9
       }
      }
     },
@@ -1461,7 +1729,6 @@
      "misheard": 10,
      "asNumber": 5,
      "nothing": 0,
-     "onCard": 2,
      "right": 58,
      "rules": {
       "first": {
@@ -1499,6 +1766,18 @@
        "flags": 48,
        "falseFlags": 26,
        "flaggedWords": 82
+      },
+      "two": {
+       "caught": 8,
+       "inPlace": 7,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 2,
+       "offered": 6,
+       "rightFlagged": 4,
+       "flags": 27,
+       "falseFlags": 6,
+       "flaggedWords": 36
       }
      }
     },
@@ -1510,7 +1789,6 @@
      "misheard": 39,
      "asNumber": 10,
      "nothing": 13,
-     "onCard": 0,
      "right": 29,
      "rules": {
       "first": {
@@ -1548,6 +1826,18 @@
        "flags": 69,
        "falseFlags": 24,
        "flaggedWords": 198
+      },
+      "two": {
+       "caught": 29,
+       "inPlace": 21,
+       "besideHole": 5,
+       "byLine": 3,
+       "missed": 10,
+       "offered": 17,
+       "rightFlagged": 6,
+       "flags": 70,
+       "falseFlags": 8,
+       "flaggedWords": 108
       }
      }
     }
@@ -1560,7 +1850,6 @@
      "misheard": 6,
      "asNumber": 2,
      "nothing": 1,
-     "onCard": 0,
      "right": 18,
      "rules": {
       "first": {
@@ -1598,6 +1887,18 @@
        "flags": 10,
        "falseFlags": 6,
        "flaggedWords": 36
+      },
+      "two": {
+       "caught": 6,
+       "inPlace": 5,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 6,
+       "rightFlagged": 0,
+       "flags": 13,
+       "falseFlags": 0,
+       "flaggedWords": 15
       }
      }
     },
@@ -1608,7 +1909,6 @@
      "misheard": 6,
      "asNumber": 2,
      "nothing": 0,
-     "onCard": 0,
      "right": 12,
      "rules": {
       "first": {
@@ -1646,6 +1946,18 @@
        "flags": 15,
        "falseFlags": 7,
        "flaggedWords": 54
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 3,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 2,
+       "offered": 2,
+       "rightFlagged": 3,
+       "flags": 15,
+       "falseFlags": 5,
+       "flaggedWords": 27
       }
      }
     },
@@ -1656,7 +1968,6 @@
      "misheard": 5,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 2,
      "right": 16,
      "rules": {
       "first": {
@@ -1694,6 +2005,18 @@
        "flags": 19,
        "falseFlags": 9,
        "flaggedWords": 32
+      },
+      "two": {
+       "caught": 5,
+       "inPlace": 4,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 4,
+       "rightFlagged": 4,
+       "flags": 15,
+       "falseFlags": 3,
+       "flaggedWords": 26
       }
      }
     },
@@ -1704,7 +2027,6 @@
      "misheard": 5,
      "asNumber": 2,
      "nothing": 2,
-     "onCard": 0,
      "right": 13,
      "rules": {
       "first": {
@@ -1742,6 +2064,18 @@
        "flags": 9,
        "falseFlags": 2,
        "flaggedWords": 17
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 2,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 3,
+       "rightFlagged": 1,
+       "flags": 10,
+       "falseFlags": 1,
+       "flaggedWords": 16
       }
      }
     },
@@ -1752,7 +2086,6 @@
      "misheard": 4,
      "asNumber": 2,
      "nothing": 0,
-     "onCard": 1,
      "right": 14,
      "rules": {
       "first": {
@@ -1790,6 +2123,18 @@
        "flags": 23,
        "falseFlags": 7,
        "flaggedWords": 34
+      },
+      "two": {
+       "caught": 3,
+       "inPlace": 2,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 1,
+       "offered": 1,
+       "rightFlagged": 0,
+       "flags": 7,
+       "falseFlags": 1,
+       "flaggedWords": 10
       }
      }
     },
@@ -1800,7 +2145,6 @@
      "misheard": 4,
      "asNumber": 3,
      "nothing": 0,
-     "onCard": 0,
      "right": 20,
      "rules": {
       "first": {
@@ -1838,6 +2182,18 @@
        "flags": 9,
        "falseFlags": 5,
        "flaggedWords": 19
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 4,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 3,
+       "rightFlagged": 1,
+       "flags": 9,
+       "falseFlags": 2,
+       "flaggedWords": 9
       }
      }
     },
@@ -1848,7 +2204,6 @@
      "misheard": 2,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 0,
      "right": 16,
      "rules": {
       "first": {
@@ -1886,6 +2241,18 @@
        "flags": 20,
        "falseFlags": 10,
        "flaggedWords": 28
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 2,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 2,
+       "rightFlagged": 1,
+       "flags": 10,
+       "falseFlags": 2,
+       "flaggedWords": 11
       }
      }
     },
@@ -1896,7 +2263,6 @@
      "misheard": 11,
      "asNumber": 0,
      "nothing": 8,
-     "onCard": 0,
      "right": 13,
      "rules": {
       "first": {
@@ -1934,6 +2300,18 @@
        "flags": 7,
        "falseFlags": 1,
        "flaggedWords": 22
+      },
+      "two": {
+       "caught": 3,
+       "inPlace": 2,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 8,
+       "offered": 2,
+       "rightFlagged": 1,
+       "flags": 6,
+       "falseFlags": 1,
+       "flaggedWords": 13
       }
      }
     },
@@ -1944,7 +2322,6 @@
      "misheard": 4,
      "asNumber": 1,
      "nothing": 2,
-     "onCard": 0,
      "right": 14,
      "rules": {
       "first": {
@@ -1982,6 +2359,18 @@
        "flags": 13,
        "falseFlags": 7,
        "flaggedWords": 45
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 2,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 1,
+       "flags": 15,
+       "falseFlags": 3,
+       "flaggedWords": 20
       }
      }
     },
@@ -1992,7 +2381,6 @@
      "misheard": 5,
      "asNumber": 1,
      "nothing": 0,
-     "onCard": 0,
      "right": 16,
      "rules": {
       "first": {
@@ -2030,6 +2418,18 @@
        "flags": 15,
        "falseFlags": 11,
        "flaggedWords": 22
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 4,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 1,
+       "rightFlagged": 0,
+       "flags": 6,
+       "falseFlags": 2,
+       "flaggedWords": 6
       }
      }
     }
@@ -2045,7 +2445,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -2058,7 +2459,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2071,7 +2473,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2084,7 +2487,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -2097,7 +2501,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2110,7 +2515,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2123,7 +2529,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -2136,7 +2543,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -2149,7 +2557,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -2162,7 +2571,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2175,7 +2585,8 @@
      "caught": {
       "first": "word",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2188,7 +2599,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2201,7 +2613,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -2214,7 +2627,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2227,7 +2641,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2240,7 +2655,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2253,7 +2669,8 @@
      "caught": {
       "first": "beside",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -2266,7 +2683,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2279,7 +2697,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2292,7 +2711,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2305,7 +2725,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -2318,7 +2739,8 @@
      "caught": {
       "first": "word",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2331,7 +2753,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2344,7 +2767,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2357,7 +2781,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2370,7 +2795,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2383,7 +2809,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2396,7 +2823,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2409,7 +2837,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2422,7 +2851,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2435,7 +2865,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2448,7 +2879,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2461,7 +2893,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -2474,7 +2907,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2487,7 +2921,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2500,7 +2935,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -2513,7 +2949,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2526,7 +2963,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2539,7 +2977,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -2552,7 +2991,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2565,7 +3005,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -2578,7 +3019,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -2591,7 +3033,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2604,7 +3047,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -2617,7 +3061,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -2630,7 +3075,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -2643,7 +3089,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2656,7 +3103,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2669,7 +3117,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2682,7 +3131,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -2695,7 +3145,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -2708,7 +3159,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     }
    ],
@@ -2716,6 +3168,11 @@
     "median": 20,
     "worst": 2009,
     "updates": 407
+   },
+   "secondMs": {
+    "model": "whisper-large",
+    "median": 1282,
+    "worst": 19228
    }
   },
   "fresh": {
@@ -2731,7 +3188,6 @@
     "misheard": 141,
     "asNumber": 33,
     "nothing": 76,
-    "onCard": 6,
     "right": 57,
     "rules": {
      "first": {
@@ -2769,6 +3225,18 @@
       "flags": 150,
       "falseFlags": 50,
       "flaggedWords": 253
+     },
+     "two": {
+      "caught": 58,
+      "inPlace": 39,
+      "besideHole": 14,
+      "byLine": 5,
+      "missed": 83,
+      "offered": 19,
+      "rightFlagged": 13,
+      "flags": 117,
+      "falseFlags": 18,
+      "flaggedWords": 174
      }
     }
    },
@@ -2781,7 +3249,6 @@
      "misheard": 35,
      "asNumber": 14,
      "nothing": 7,
-     "onCard": 4,
      "right": 31,
      "rules": {
       "first": {
@@ -2819,6 +3286,18 @@
        "flags": 70,
        "falseFlags": 27,
        "flaggedWords": 97
+      },
+      "two": {
+       "caught": 24,
+       "inPlace": 18,
+       "besideHole": 5,
+       "byLine": 1,
+       "missed": 11,
+       "offered": 14,
+       "rightFlagged": 8,
+       "flags": 45,
+       "falseFlags": 8,
+       "flaggedWords": 60
       }
      }
     },
@@ -2830,7 +3309,6 @@
      "misheard": 44,
      "asNumber": 14,
      "nothing": 16,
-     "onCard": 2,
      "right": 22,
      "rules": {
       "first": {
@@ -2868,6 +3346,18 @@
        "flags": 65,
        "falseFlags": 21,
        "flaggedWords": 108
+      },
+      "two": {
+       "caught": 21,
+       "inPlace": 17,
+       "besideHole": 4,
+       "byLine": 0,
+       "missed": 23,
+       "offered": 4,
+       "rightFlagged": 3,
+       "flags": 53,
+       "falseFlags": 7,
+       "flaggedWords": 67
       }
      }
     },
@@ -2879,7 +3369,6 @@
      "misheard": 62,
      "asNumber": 5,
      "nothing": 53,
-     "onCard": 0,
      "right": 4,
      "rules": {
       "first": {
@@ -2917,6 +3406,18 @@
        "flags": 15,
        "falseFlags": 2,
        "flaggedWords": 48
+      },
+      "two": {
+       "caught": 13,
+       "inPlace": 4,
+       "besideHole": 5,
+       "byLine": 4,
+       "missed": 49,
+       "offered": 1,
+       "rightFlagged": 2,
+       "flags": 19,
+       "falseFlags": 3,
+       "flaggedWords": 47
       }
      }
     }
@@ -2929,7 +3430,6 @@
      "misheard": 25,
      "asNumber": 7,
      "nothing": 12,
-     "onCard": 1,
      "right": 14,
      "rules": {
       "first": {
@@ -2967,6 +3467,18 @@
        "flags": 31,
        "falseFlags": 14,
        "flaggedWords": 50
+      },
+      "two": {
+       "caught": 9,
+       "inPlace": 7,
+       "besideHole": 1,
+       "byLine": 1,
+       "missed": 16,
+       "offered": 4,
+       "rightFlagged": 1,
+       "flags": 25,
+       "falseFlags": 4,
+       "flaggedWords": 28
       }
      }
     },
@@ -2977,7 +3489,6 @@
      "misheard": 28,
      "asNumber": 6,
      "nothing": 15,
-     "onCard": 0,
      "right": 11,
      "rules": {
       "first": {
@@ -3015,6 +3526,18 @@
        "flags": 28,
        "falseFlags": 6,
        "flaggedWords": 57
+      },
+      "two": {
+       "caught": 13,
+       "inPlace": 10,
+       "besideHole": 2,
+       "byLine": 1,
+       "missed": 15,
+       "offered": 2,
+       "rightFlagged": 7,
+       "flags": 29,
+       "falseFlags": 7,
+       "flaggedWords": 45
       }
      }
     },
@@ -3025,7 +3548,6 @@
      "misheard": 29,
      "asNumber": 7,
      "nothing": 13,
-     "onCard": 3,
      "right": 10,
      "rules": {
       "first": {
@@ -3063,6 +3585,18 @@
        "flags": 38,
        "falseFlags": 14,
        "flaggedWords": 62
+      },
+      "two": {
+       "caught": 14,
+       "inPlace": 7,
+       "besideHole": 5,
+       "byLine": 2,
+       "missed": 15,
+       "offered": 5,
+       "rightFlagged": 2,
+       "flags": 24,
+       "falseFlags": 4,
+       "flaggedWords": 42
       }
      }
     },
@@ -3073,7 +3607,6 @@
      "misheard": 6,
      "asNumber": 3,
      "nothing": 2,
-     "onCard": 0,
      "right": 12,
      "rules": {
       "first": {
@@ -3111,6 +3644,18 @@
        "flags": 21,
        "falseFlags": 7,
        "flaggedWords": 30
+      },
+      "two": {
+       "caught": 5,
+       "inPlace": 3,
+       "besideHole": 1,
+       "byLine": 1,
+       "missed": 1,
+       "offered": 2,
+       "rightFlagged": 2,
+       "flags": 12,
+       "falseFlags": 1,
+       "flaggedWords": 20
       }
      }
     },
@@ -3121,7 +3666,6 @@
      "misheard": 41,
      "asNumber": 8,
      "nothing": 29,
-     "onCard": 2,
      "right": 1,
      "rules": {
       "first": {
@@ -3159,6 +3703,18 @@
        "flags": 18,
        "falseFlags": 2,
        "flaggedWords": 29
+      },
+      "two": {
+       "caught": 13,
+       "inPlace": 9,
+       "besideHole": 4,
+       "byLine": 0,
+       "missed": 28,
+       "offered": 6,
+       "rightFlagged": 0,
+       "flags": 18,
+       "falseFlags": 1,
+       "flaggedWords": 23
       }
      }
     },
@@ -3169,7 +3725,6 @@
      "misheard": 12,
      "asNumber": 2,
      "nothing": 5,
-     "onCard": 0,
      "right": 9,
      "rules": {
       "first": {
@@ -3207,6 +3762,18 @@
        "flags": 14,
        "falseFlags": 7,
        "flaggedWords": 25
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 3,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 8,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 9,
+       "falseFlags": 1,
+       "flaggedWords": 16
       }
      }
     }
@@ -3222,7 +3789,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3235,7 +3803,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -3248,7 +3817,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3261,7 +3831,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -3274,7 +3845,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -3287,7 +3859,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "beside"
      }
     },
     {
@@ -3300,7 +3873,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -3313,7 +3887,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3326,7 +3901,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3339,7 +3915,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3352,7 +3929,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3365,7 +3943,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3378,7 +3957,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3391,7 +3971,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3404,7 +3985,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -3417,7 +3999,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -3430,7 +4013,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3443,7 +4027,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3456,7 +4041,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3469,7 +4055,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -3482,7 +4069,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -3495,7 +4083,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -3508,7 +4097,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3521,7 +4111,8 @@
      "caught": {
       "first": "word",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3534,7 +4125,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3547,7 +4139,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3560,7 +4153,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3573,7 +4167,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3586,7 +4181,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3599,7 +4195,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3612,7 +4209,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3625,7 +4223,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3638,7 +4237,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": ""
      }
     },
     {
@@ -3651,7 +4251,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3664,7 +4265,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": ""
      }
     },
     {
@@ -3677,7 +4279,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3690,7 +4293,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -3703,7 +4307,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": ""
      }
     },
     {
@@ -3716,7 +4321,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "beside"
+      "simple": "beside",
+      "two": ""
      }
     },
     {
@@ -3729,7 +4335,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -3742,7 +4349,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -3755,7 +4363,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3768,7 +4377,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3781,7 +4391,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3794,7 +4405,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3807,7 +4419,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "beside"
      }
     },
     {
@@ -3820,7 +4433,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3833,7 +4447,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -3846,7 +4461,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3859,7 +4475,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3872,7 +4489,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3885,7 +4503,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3898,7 +4517,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3911,7 +4531,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3924,7 +4545,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": ""
+      "simple": "",
+      "two": "word"
      }
     },
     {
@@ -3937,7 +4559,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -3950,7 +4573,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3963,7 +4587,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -3976,7 +4601,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -3989,7 +4615,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4002,7 +4629,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4015,7 +4643,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4028,7 +4657,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4041,7 +4671,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -4054,7 +4685,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -4067,7 +4699,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4080,7 +4713,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4093,7 +4727,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4106,7 +4741,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -4119,7 +4755,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4132,7 +4769,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4145,7 +4783,8 @@
      "caught": {
       "first": "",
       "second": "beside",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -4158,7 +4797,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -4171,7 +4811,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "word"
+      "simple": "word",
+      "two": ""
      }
     },
     {
@@ -4184,7 +4825,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4197,7 +4839,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4210,7 +4853,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4223,7 +4867,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4236,7 +4881,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": "beside"
+      "simple": "beside",
+      "two": "beside"
      }
     },
     {
@@ -4249,7 +4895,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4262,7 +4909,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4275,7 +4923,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4288,7 +4937,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4301,7 +4951,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4314,7 +4965,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4327,7 +4979,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4340,7 +4993,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4353,7 +5007,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4366,7 +5021,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -4379,7 +5035,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -4392,7 +5049,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4405,7 +5063,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4418,7 +5077,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4431,7 +5091,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -4444,7 +5105,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -4457,7 +5119,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4470,7 +5133,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4483,7 +5147,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4496,7 +5161,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -4509,7 +5175,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -4522,7 +5189,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -4535,7 +5203,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4548,7 +5217,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4561,7 +5231,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4574,7 +5245,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4587,7 +5259,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4600,7 +5273,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4613,7 +5287,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4626,7 +5301,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4639,7 +5315,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4652,7 +5329,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4665,7 +5343,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4678,7 +5357,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4691,7 +5371,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -4704,7 +5385,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "line"
      }
     },
     {
@@ -4717,7 +5399,8 @@
      "caught": {
       "first": "word",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4730,7 +5413,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4743,7 +5427,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4756,7 +5441,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4769,7 +5455,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4782,7 +5469,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4795,7 +5483,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4808,7 +5497,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4821,7 +5511,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4834,7 +5525,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4847,7 +5539,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4860,7 +5553,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4873,7 +5567,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4886,7 +5581,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4899,7 +5595,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4912,7 +5609,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4925,7 +5623,8 @@
      "caught": {
       "first": "",
       "second": "word",
-      "simple": "word"
+      "simple": "word",
+      "two": "word"
      }
     },
     {
@@ -4938,7 +5637,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -4951,7 +5651,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -4964,7 +5665,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": ""
      }
     },
     {
@@ -4977,7 +5679,8 @@
      "caught": {
       "first": "word",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "word"
      }
     },
     {
@@ -4990,7 +5693,8 @@
      "caught": {
       "first": "",
       "second": "line",
-      "simple": "line"
+      "simple": "line",
+      "two": "beside"
      }
     },
     {
@@ -5003,7 +5707,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -5016,7 +5721,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -5029,7 +5735,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     },
     {
@@ -5042,7 +5749,8 @@
      "caught": {
       "first": "",
       "second": "",
-      "simple": ""
+      "simple": "",
+      "two": ""
      }
     }
    ],
@@ -5050,8 +5758,13 @@
     "median": -9,
     "worst": 2164,
     "updates": 329
+   },
+   "secondMs": {
+    "model": "whisper-large",
+    "median": 1242,
+    "worst": 5273
    }
   }
  },
- "winner": "simple"
+ "winner": "two"
 }
