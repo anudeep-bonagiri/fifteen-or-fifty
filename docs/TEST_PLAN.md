@@ -73,7 +73,7 @@ When 3 or more words of a line, and at least half of it, are doubted by point 3,
 - "can't" printed as "can" is still the worst thing left: nine times, two flagged, because Whisper mostly heard "can" too.
 - Delay: Whisper answered in 1.2 seconds in the middle case over these 60 clips and 5.3 at worst. On the first two sets the worst was 19 seconds, so the page waits 6 seconds and then falls back to the one-line rule.
 - Price: Deepgram lists Whisper large and nova-3 at $0.0048 a minute each, so a second listener doubles it to about one cent a minute. Whisper takes only a few requests at a time on one account, so many visitors at once would push some of them back to the one-line rule.
-- Everything in plan 3 cost about 50 cents at list price.
+- Everything in plan 3 cost about 50 cents: 13 cents for Whisper and Gemini at today's list price, and the rest is my estimate for Deepgram's older models, which its price page no longer lists.
 
 ## Plan 2, 2026-12-24: is my rule better than one line of code?
 

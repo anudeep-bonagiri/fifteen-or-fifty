@@ -52,8 +52,8 @@ export default function Score({ results }: { results: Results }) {
       <details className="more">
         <summary className="box tiny">The full test, all four rules</summary>
         <p className="box tiny">
-          I tried four ways to decide which words to ask about. Each time I wrote down what would count as better before the run. The
-          page uses the last one: two different speech models hear the same sound, and a word is in doubt when they disagree.
+          I tried four ways to decide which words to ask about. From the second one on, I wrote down what would count as better before
+          the run. The page uses the last one: two different speech models hear the same sound, and a word is in doubt when they disagree.
         </p>
         {[...SETS].reverse().map(([k, name]) => <Table key={k} caption={name} rows={RULES.map(([r, label]) => [label, results.sets[k].total, r])} />)}
         <p className="box tiny">Risky words are numbers, clock times, dose units, can and can't.</p>
