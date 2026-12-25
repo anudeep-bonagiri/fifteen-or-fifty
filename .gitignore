@@ -27,6 +27,7 @@ docs/facts.json
 clips/out/
 clips/out-new/
 clips/out-fresh/
+clips/out-real/
 .next/
 next-env.d.ts
 docs/inspo/

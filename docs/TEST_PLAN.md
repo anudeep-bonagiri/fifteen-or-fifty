@@ -2,6 +2,42 @@
 
 Every plan was committed before the runs it talks about. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
 
+## Plan 4, 2026-12-25: does it hold up on real people in real noise?
+
+Every number so far comes from computer voices over made-up noise. This plan uses recorded people and recorded rooms. The rule in lib/agree.ts does not change, before or after.
+
+**The voices.** 260 clips, picked by a rule with a fixed seed and not by hand. The whole rule is at the top of [scripts/real_clips.py](../scripts/real_clips.py).
+- 200 from EdAcc, the Edinburgh International Accents of English Corpus (CC BY-SA 4.0): real conversations between two people, written out by professional transcribers, with each speaker's accent and first language labelled. 55 lines with a number and a clock word, a price or a measure, 45 with can't or cannot, 65 with another number, 35 with can. The accents take turns, and no speaker has more than 4 clips.
+- 60 from SLURP (words CC BY 4.0, sound CC BY-NC 4.0): people asking a home assistant for something, some close to the microphone and some across the room. All have a clock time, because people in EdAcc hardly ever say one. SLURP has no accent labels here.
+- Lines with laughs or overlaps, with numbers the counting code cannot read, or with a risky word said twice in a row are left out by the rule.
+- What this set is short of: prices, doses, and times like "nine fifty". People in these recordings rarely say them.
+
+**The noise.** DEMAND (CC BY 4.0): recordings of a cafeteria, a restaurant, a busy street and a crowded station. The clips take the four rooms in turn, each from a random second.
+
+**The levels.** Quiet, busy and loud, with the noise at -10, -3 and +3 dB against the voice. These are the levels of the fresh computer clips. Voice and noise are both set to the same loudness first. That makes 780 clips.
+
+**Who listens.**
+- The page's own pair, each clip once: Deepgram nova-3 over the live socket, and Whisper large as Deepgram runs it.
+- Three open models as other second listeners, on a rented GPU: OpenAI Whisper large-v3, NVIDIA Parakeet TDT 0.6B v2 and NVIDIA Canary 1B v2. They get the same 780 clips and are never told what nova-3 heard. They also hear the 260 clips with no noise added.
+
+**What counts.** The same as before, by scripts/scoreboard.mjs:
+- **Misheard:** the caption words in the place of a number, unit, can or can't are not what was said, or nothing was printed.
+- **Flagged:** a misheard one with an amber mark on it, or on the spot where it is missing.
+- **Wrongly flagged:** one that was heard right and still has an amber mark.
+- One thing is added to the count, and not to the rule: a number stuck to other letters, like "10AM", "10-minute" or "3D", counts as the number.
+
+**What decides.**
+1. The rule **holds up on real voices** if it meets the bar of plan 3 again: caught less false alarms at least 5 points above the one-line rule's, and at most 5 points more of the words marked. If not, the page says it did not hold up.
+2. Another second listener **catches more** if its caught less false alarms is at least 5 points above the page's own pair, and it marks at most 5 points more of the words.
+
+**Checks.**
+- A second count by a separate script that shares no code with the first: it turns every number into spoken words and lines the words up. Every place the two counts differ is read by hand and listed.
+- The written-out lines can be wrong too. Where all three open models hear the same other thing in the clip with no noise added, that item is called doubtful, and the counts are given without those as well.
+- Counts are given by noise level, by accent and by first language (English or not), with how many clips each, whatever they say. A single accent has only a handful of clips, so those are counts and not rates to quote.
+- These sets are public, so any of these models may have trained on them. I can not check that.
+
+**Budget:** under 1 dollar for Deepgram, about 25 minutes of talk at three levels for two models at $0.0048 a minute each. If it would go over, the run stops.
+
 ## Plan 3, 2026-12-24: does a second listener do better than one score?
 
 The one-line rule asks one recogniser how sure it is. It cannot see a mistake the recogniser is sure of, like "can" for "can't" at 0.999. So: let a second, different recogniser listen to the same sound, and put a word in doubt when the two disagree.
