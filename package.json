@@ -11,6 +11,7 @@
     "clips": "sh scripts/make_clips.sh",
     "spike": "node spike/spike.mjs",
     "listen": "node scripts/listen.mjs",
+    "second": "node scripts/second.mjs",
     "scoreboard": "node scripts/scoreboard.mjs",
     "mic-walk": "node scripts/mic-walk.mjs",
     "stream-walk": "node scripts/stream-walk.mjs"

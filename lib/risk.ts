@@ -11,13 +11,14 @@
 import { SOUNDALIKE } from './soundalike.ts';
 
 export type Word = { text: string; confidence?: number; start?: number; end?: number };
-export type Kind = 'number' | 'time' | 'dose' | 'unit' | 'negation' | 'unclear' | 'line';
+export type Kind = 'number' | 'time' | 'dose' | 'unit' | 'negation' | 'unclear' | 'line' | 'missing';
 export type Flag = {
   index: number; // position in the word list
   span: number; // how many words it covers: 2 for "forty five", the whole line for a noisy line
   kind: Kind;
   options: string[]; // what was heard first, then what it could have been. Empty when only the speaker knows.
-  ask: boolean; // true: an amber flag. false: a thin line, heard with a high score, still there to tap
+  ask: boolean; // true: an amber flag. false: a thin line, not in doubt, still there to tap
+  adds?: number; // a missing word has span 0: it stands before word `index` and puts this many words on the screen
 };
 
 export const UNSURE = 0.85;
@@ -50,7 +51,7 @@ export function clean(text: string): string {
   return text.toLowerCase().replace(/’/g, "'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
 }
 
-function unitOf(token: string): string | null {
+export function unitOf(token: string): string | null {
   if (UNIT_SHORT[token]) return UNIT_SHORT[token];
   return SOUNDALIKE[token]?.group === 'unit' ? token : null;
 }
@@ -59,7 +60,7 @@ function unitOf(token: string): string | null {
 export const DIGITS = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/;
 export const GLUED = /^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(mg|mcg|g|kg|ml)$/;
 export const valueOf = (token: string) => Number(token.replace(/,/g, ''));
-const SENTENCE_END = /[.?!]$/;
+export const SENTENCE_END = /[.?!]$/;
 const small = (token = '') => WORD_VALUE.get(token) ?? (/^\d+$/.test(token) ? Number(token) : undefined);
 
 // Numbers that sound like n, nearest first. Only whole words in the table have partners.

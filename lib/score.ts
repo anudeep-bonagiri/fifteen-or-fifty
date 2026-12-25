@@ -71,7 +71,9 @@ export function lineUp(said: string[], heard: string[]): number[] {
   return to;
 }
 
-type Mark = { index: number; span: number; kind?: string; options?: string[] };
+// A mark with span 0 stands before word `index`: the second listener heard something the caption does not print.
+// `adds` is how many words it puts on the screen, and they count as marked words.
+type Mark = { index: number; span: number; kind?: string; options?: string[]; adds?: number };
 export type ClipScore = {
   items: Scored[];
   words: number; // caption words
@@ -113,11 +115,21 @@ export function scoreClip(text: string, items: Item[], heard: Word[], flags: Mar
     return [...new Set(out)].filter((x) => !owned.has(x) || cover.get(x)?.kind === 'line');
   };
 
+  // The marks that stand in a hole: after the last printed word before it, and not after the first one behind it.
+  const inHole = (a: number, len: number): Mark[] => {
+    let left = -1;
+    let right = heard.length;
+    for (let i = 0; i < a; i++) if (to[i] >= 0) left = wordOf(to[i]);
+    for (let i = to.length - 1; i >= a + len; i--) if (to[i] >= 0) right = wordOf(to[i]);
+    return flags.filter((f) => f.span === 0 && f.index > left && f.index <= right);
+  };
+
   const scored = spots.map(({ item, want, a, places, at }) => {
     const scores = at.map((x) => heard[x].confidence).filter((c) => c !== undefined);
     // "right" is compared joined, so that "930" for "nine thirty" is a way of writing it and not a mishearing.
     const right = places.map((j) => got[j].tok).join('') === want.join('');
-    const hits = (at.length ? at : around(a, want.length)).map((x) => cover.get(x)).filter((f) => f !== undefined);
+    const onWords = (at.length ? at : around(a, want.length)).map((x) => cover.get(x)).filter((f) => f !== undefined);
+    const hits = at.length ? onWords : [...onWords, ...inHole(a, want.length)];
     return {
       kind: item.kind,
       said: item.words,
@@ -140,6 +152,8 @@ export function scoreClip(text: string, items: Item[], heard: Word[], flags: Mar
     else if (!s.at.length) around(s.a, s.want.length).forEach((x) => wrongWord.add(x));
     else s.at.forEach((x) => wrongWord.add(x));
   });
-  const falseFlags = flags.filter((f) => !Array.from({ length: f.span }, (_, k) => f.index + k).some((x) => wrongWord.has(x))).length;
-  return { items: scored, words: heard.length, flags: flags.length, flaggedWords: cover.size, falseFlags };
+  const holes = new Set(said.flatMap((_, i) => (to[i] < 0 ? inHole(i, 1) : [])));
+  const falseFlags = flags.filter((f) => (f.span === 0 ? !holes.has(f) : !Array.from({ length: f.span }, (_, k) => f.index + k).some((x) => wrongWord.has(x)))).length;
+  const added = flags.reduce((n, f) => n + (f.adds ?? 0), 0);
+  return { items: scored, words: heard.length + added, flags: flags.length, flaggedWords: cover.size + added, falseFlags };
 }

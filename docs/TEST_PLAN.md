@@ -13,6 +13,36 @@ The one-line rule asks one recogniser how sure it is. It cannot see a mistake th
 - Both readings are put into one spelling first (canon in lib/score.ts): number words become digits, "8:15" and "eight fifteen" become 8 and 15, "mg" becomes milligrams. Then they are lined up word for word, a number with a number where there is one.
 - I pick the candidate that gives the best result below on the two sets together. The limits of the rule are tuned on the same two sets. The final rule, the candidate and the reason are written here and committed before the fresh clips are sent.
 
+### What part 1 gave, written before the fresh clips were sent
+
+**The pick: Whisper large**, as Deepgram runs it. On the first two sets nova-3 misheard 84 risky words.
+
+| Second listener | Has the truth where nova-3 was wrong | Is wrong where nova-3 was right |
+|---|---|---|
+| **Whisper large** | **37 of 84** | **18 of 333** |
+| Gemini Transcribe 1 | 19 of 84 | 35 of 333 |
+| Deepgram nova-2 | 13 of 84 | 34 of 333 |
+| Deepgram enhanced | 5 of 84 | 66 of 333 |
+| Deepgram base | 3 of 84 | 75 of 333 |
+
+It also adds no new company: the same Deepgram that hears the caption runs it, so the sound goes to nobody else.
+
+**The rule** (lib/agree.ts). A caption word is in doubt when:
+1. it is a number, a clock time, a unit, or can / can't, and Whisper did not hear the same, or
+2. Whisper heard one of those where the caption has another word or no word, or
+3. it is any other word, Whisper did not hear it, and it scored under 0.6.
+
+When 3 or more words of a line, and at least half of it, are doubted by point 3, the line gets one flag. When Whisper hears nothing, the one-line rule is used. Numbers next to each other count as one, so "12 40", "12:40" and "1240" are the same. "9.30" is a time unless a unit follows.
+
+**The choices on the card:** what the caption printed, what Whisper heard, then a sound-alike from the table.
+
+| First two sets together, used for tuning | Misheard, flagged | Heard right, flagged too | All words marked | Truth on a button |
+|---|---|---|---|---|
+| One line, under 0.85 | 59 of 84 | 48 of 333 | 28% | 1 of 84 |
+| Two listeners | 64 of 84 | 17 of 333 | 14% | 37 of 84 |
+
+**Left out, before the fresh test:** showing Whisper's words when the caption printed nothing. On 16 clips of noise with nobody speaking Whisper wrote words for 9 of them, such as "Thank you for watching!", and on one test clip it wrote "I told you she was a bad person" three times. So an empty caption stays empty.
+
 ### Part 2. The comparison, on the fresh 60, once
 
 - The rule from part 1 against the one-line rule, both scored on the caption nova-3 already gave for those 60 clips. The second listener hears each clip once.
