@@ -20,26 +20,35 @@
 //    item in the line. The share of words marked is every caption word under a flag, risky or not, and every word
 //    a flag adds to the caption because only the second listener heard it.
 // 6. A misheard item is OFFERED when it is caught and what was really said is one of the choices on the card.
+// 7. For the count only, a number stuck to other letters is read as the number: "10AM", "10-minute" and "3D" are
+//    10, 10 and 3. The rules never see this. They get the caption as it was printed.
+// The real set (recorded people, plan 4) is counted the same way. There, three open models stand in for the second
+// listener too, and an item is DOUBTFUL when all three hear the same other thing in the clip with no noise added.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { firstRule } from '../lib/first-rule.ts';
 import { secondRule } from '../lib/second-rule.ts';
 import { doubt } from '../lib/agree.ts';
 import { tag } from '../lib/risk.ts';
-import { scoreClip } from '../lib/score.ts';
+import { canon, scoreClip } from '../lib/score.ts';
 
 const root = new URL('..', import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 // Each rule gets the caption's words, and the last one also what the second listener heard.
 const RULES = { first: firstRule, second: secondRule, simple: tag, two: doubt };
 const NAMES = { first: 'first rule ', second: 'second rule', simple: 'under 0.85 ', two: 'two listeners' };
+// Other second listeners, heard on the real set only. The rule is the same one.
+const OPEN = ['whisper-large-v3', 'parakeet-tdt-0.6b-v2', 'canary-1b-v2'];
+for (const o of OPEN) NAMES[o] = `with ${o}`;
 const SETS = [
   ['first', 'clips/sentences.json', 'First 60 clips: the second rule was tuned on them'],
   ['new', 'clips/sentences-new.json', 'Next 60 clips: 0.85 was picked after seeing them'],
   ['fresh', 'clips/sentences-fresh.json', 'Fresh 60 clips: no rule had seen them'],
+  ['real', 'clips/sentences-real.json', '780 clips of recorded people in recorded rooms: no rule had seen them'],
 ];
+// Point 7. The number of words stays the same, so every flag still points at the word it was put on.
+const forCount = (words) => words.map((w) => ({ ...w, text: w.text.replace(/^([^a-z0-9]*\d+(?::\d\d)?)(?:-?(?:am|pm|a\.m\.?|p\.m\.?|d)|-[a-z]+(?:-[a-z]+)*)([^a-z0-9]*)$/i, '$1$2') }));
 
 const blank = () => ({ caught: 0, inPlace: 0, besideHole: 0, byLine: 0, missed: 0, offered: 0, rightFlagged: 0, flags: 0, falseFlags: 0, flaggedWords: 0 });
-const each = (of) => Object.fromEntries(Object.keys(RULES).map((r) => [r, of(r)]));
 const pct = (a, b) => (b ? (100 * a) / b : 0);
 // The one number the plan compares: the share of misheard words caught, less the share of right ones flagged.
 const net = (t, r) => pct(t.rules[r].caught, t.misheard) - pct(t.rules[r].rightFlagged, t.right);
@@ -47,19 +56,42 @@ const net = (t, r) => pct(t.rules[r].caught, t.misheard) - pct(t.rules[r].rightF
 function board(name, file, title) {
   const heard = json(`data/heard-${name}.json`);
   const clips = json(file).clips;
-  const again = json(`data/second/whisper-large-${name}.json`);
+  const listener = (model) => {
+    const run = json(`data/second/${model}-${name}.json`);
+    return { ...run, at: new Map(run.clips.map((c) => [`${c.level} ${c.clip}`, c.words])) };
+  };
+  const again = listener('whisper-large');
+  const open = name === 'real' ? Object.fromEntries(OPEN.map((o) => [o, listener(o)])) : {};
+  const rules = [...Object.keys(RULES), ...Object.keys(open)];
+  const each = (of) => Object.fromEntries(rules.map((r) => [r, of(r)]));
   const group = () => ({ clips: 0, words: 0, items: 0, misheard: 0, asNumber: 0, nothing: 0, right: 0, rules: each(blank) });
   const total = group();
   const levels = Object.fromEntries(Object.entries(heard.levels).map(([l, noiseDb]) => [l, { noiseDb, ...group() }]));
   const byVoice = {}; // does a rule treat one voice worse than another
+  // The real set only: by the set a clip is from, and by the speaker's first language. "sure" leaves out doubtful items.
+  const by = name === 'real' ? { source: {}, firstLanguage: {} } : null;
+  const sure = by && group();
+  const itself = (words) => forCount(words).map((w) => w.text);
+  const doubtful = new Map(); // clip -> the numbers of its doubtful items
+  if (by) for (const c of clips) {
+    const heardPlain = OPEN.map((o) => scoreClip(c.text, c.items, forCount(open[o].at.get(`plain ${c.id}`)), []).items);
+    const same = (n) => new Set(heardPlain.map((items) => canon(itself([{ text: items[n].heard }])[0].split(' ')).map((x) => x.tok).join(' '))).size === 1;
+    doubtful.set(c.id, new Set(c.items.map((_, n) => n).filter((n) => heardPlain.every((items) => !items[n].right) && same(n))));
+  }
   const mishearings = [];
   for (const c of heard.clips) {
     const script = clips.find((x) => x.id === c.clip);
-    const echo = again.clips.find((x) => x.level === c.level && x.clip === c.clip).words;
-    const got = each((r) => scoreClip(script.text, script.items, c.words, RULES[r](c.words, echo)));
-    const all = [total, levels[c.level], (byVoice[script.voice] ??= group())];
-    for (const t of all) { t.clips++; t.words += c.words.length; }
+    const at = `${c.level} ${c.clip}`;
+    const got = each((r) => scoreClip(script.text, script.items, forCount(c.words), open[r] ? doubt(c.words, open[r].at.get(at)) : RULES[r](c.words, again.at.get(at))));
+    const whole = [total, levels[c.level], (byVoice[script.voice] ??= group())];
+    if (by) {
+      whole.push((by.source[script.source.split('/')[0]] ??= group()), sure);
+      if (script.l1) whole.push((by.firstLanguage[/English$/.test(script.l1) ? 'English' : 'another'] ??= group()));
+    }
+    for (const t of whole) { t.clips++; t.words += c.words.length; }
     got.simple.items.forEach((item, n) => {
+      const unsure = doubtful.get(c.clip)?.has(n) ?? false;
+      const all = unsure ? whole.filter((t) => t !== sure) : whole;
       for (const t of all) {
         t.items++;
         if (item.right) t.right++;
@@ -78,16 +110,17 @@ function board(name, file, title) {
         }
         return how;
       });
-      if (!item.right) mishearings.push({ level: c.level, clip: c.clip, kind: item.kind, said: item.said, heard: item.heard, score: item.score, caught });
+      if (!item.right) mishearings.push({ level: c.level, clip: c.clip, kind: item.kind, said: item.said, heard: item.heard, score: item.score, caught, ...(by ? { item: n, doubtful: unsure } : {}) });
     });
-    for (const r of Object.keys(RULES)) for (const t of all) {
+    for (const r of rules) for (const t of whole) {
       t.rules[r].flags += got[r].flags; t.rules[r].falseFlags += got[r].falseFlags; t.rules[r].flaggedWords += got[r].flaggedWords;
     }
   }
   const waits = again.clips.map((c) => c.ms).sort((a, b) => a - b);
   const lags = heard.clips.flatMap((c) => c.lags).sort((a, b) => a - b);
   return {
-    title, when: heard.when, model: heard.model, note: heard.note, sentences: heard.sentences, total, levels, byVoice, mishearings,
+    title, when: heard.when, model: heard.model, note: heard.note, sentences: heard.sentences, total, levels, byVoice,
+    ...(by ? { by, sure, doubtful: [...doubtful].flatMap(([id, ns]) => [...ns].map((n) => `${id} ${clips.find((c) => c.id === id).items[n].words}`)) } : {}), mishearings,
     lagMs: { median: lags[Math.floor(lags.length / 2)], worst: lags[lags.length - 1], updates: lags.length },
     secondMs: { model: again.model, median: waits[waits.length >> 1], worst: waits[waits.length - 1] },
   };
@@ -114,6 +147,10 @@ for (const [name, file, title] of SETS) {
   for (const [l, t] of Object.entries(b.levels)) line(`${l} ${t.noiseDb} dB`, t);
   line('total', b.total);
   for (const [v, t] of Object.entries(b.byVoice)) console.log(`voice ${v}: ${t.misheard} of ${t.items} misheard, false alarms ${t.rules.simple.rightFlagged} (under 0.85) and ${t.rules.two.rightFlagged} (two listeners) of ${t.right}`);
+  if (b.by) {
+    for (const [what, groups] of Object.entries(b.by)) for (const [k, t] of Object.entries(groups)) line(`${what}: ${k}`, t);
+    line(`without ${b.doubtful.length} doubtful items`, b.sure);
+  }
   for (const m of b.mishearings.filter((x) => !x.caught.two)) console.log(`missed by two listeners: ${m.level} ${m.clip} "${m.said}" printed as "${m.heard || 'nothing'}"${m.score === null ? '' : `, score ${m.score}`}`);
 }
 if (results.sets.fresh) {
@@ -123,6 +160,14 @@ if (results.sets.fresh) {
   const lead = net(t, 'two') - net(t, 'simple');
   results.winner = lead >= 5 && marked('two') <= marked('simple') + 5 ? 'two' : 'simple';
   console.log(`\nOn the fresh clips: net ${net(t, 'simple').toFixed(1)} for the 0.85 rule, ${net(t, 'two').toFixed(1)} for two listeners, which mark ${marked('two').toFixed(0)}% of words against ${marked('simple').toFixed(0)}%. By the plan the page uses: ${results.winner}.`);
+}
+if (results.sets.real) {
+  // Plan 4 in docs/TEST_PLAN.md, as code.
+  const t = results.sets.real.total;
+  const marked = (r) => pct(t.rules[r].flaggedWords, t.words);
+  const beats = (a, b) => net(t, a) - net(t, b) >= 5 && marked(a) <= marked(b) + 5;
+  results.real = { holdsUp: beats('two', 'simple'), catchMore: OPEN.filter((o) => beats(o, 'two')) };
+  console.log(`\nOn real voices: net ${net(t, 'simple').toFixed(1)} for the 0.85 rule, ${net(t, 'two').toFixed(1)} for two listeners. ${results.real.holdsUp ? 'It holds up' : 'It does not hold up'} by the plan. Open listeners that catch more: ${results.real.catchMore.join(', ') || 'none'}.`);
 }
 writeFileSync(new URL('data/results.json', root), `${JSON.stringify(results, null, 1)}\n`);
 console.log('Wrote data/results.json.');

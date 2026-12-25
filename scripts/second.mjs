@@ -1,6 +1,6 @@
 // A second listener: sends test clips to another recogniser, each clip once, and saves the words that came back.
 // It is never told what nova-3 heard. Nothing is scored here: that is scripts/scoreboard.mjs.
-// Run: npm run second -- nova-2 first new      (candidate, then the sets: first, new, fresh)
+// Run: npm run second -- nova-2 first new      (candidate, then the sets: first, new, fresh, real)
 // Candidates: nova-2, enhanced, base, whisper-large (Deepgram) and gemini-transcribe-1 (Google).
 // Needs DEEPGRAM_API_KEY or GEMINI_API_KEY in .env.local. A clip already saved is not sent again.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('..', import.meta.url);
 const fail = (line) => { console.error(line); process.exit(1); };
 const [name, ...sets] = process.argv.slice(2);
-const FILES = { first: ['clips/sentences.json', 'clips/out'], new: ['clips/sentences-new.json', 'clips/out-new'], fresh: ['clips/sentences-fresh.json', 'clips/out-fresh'] };
+const FILES = { first: ['clips/sentences.json', 'clips/out'], new: ['clips/sentences-new.json', 'clips/out-new'], fresh: ['clips/sentences-fresh.json', 'clips/out-fresh'], real: ['clips/sentences-real.json', 'clips/out-real'] };
 
 function secret(id) {
   if (process.env[id]) return process.env[id].trim();

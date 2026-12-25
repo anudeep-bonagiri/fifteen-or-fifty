@@ -4,6 +4,7 @@
 // Run: npm run listen -- first      (clips/sentences.json      -> data/heard-first.json)
 //      npm run listen -- new        (clips/sentences-new.json  -> data/heard-new.json)
 //      npm run listen -- fresh      (clips/sentences-fresh.json -> data/heard-fresh.json)
+//      npm run listen -- real       (clips/sentences-real.json  -> data/heard-real.json, real people in real noise)
 // Needs DEEPGRAM_API_KEY and the clips from `npm run clips`. A clip already in the saved file is not sent
 // again, so a run cut short by the network carries on from where it stopped.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -14,9 +15,10 @@ const SETS = {
   first: { file: 'clips/sentences.json', out: 'clips/out' },
   new: { file: 'clips/sentences-new.json', out: 'clips/out-new' },
   fresh: { file: 'clips/sentences-fresh.json', out: 'clips/out-fresh' },
+  real: { file: 'clips/sentences-real.json', out: 'clips/out-real' }, // made by scripts/real_clips.py
 };
 const name = process.argv[2] ?? '';
-const which = SETS[name] ?? fail('Say which set: first, new or fresh.');
+const which = SETS[name] ?? fail('Say which set: first, new, fresh or real.');
 const saved = new URL(`data/heard-${name}.json`, root);
 
 function readKey() {
@@ -94,7 +96,9 @@ function listen(token, audio) {
   });
 }
 
-const note = 'Synthetic macOS voices over synthetic noise. No real person. Each clip sent once, live, through the Deepgram listen socket.';
+const note = name === 'real'
+  ? 'Recorded people (EdAcc and SLURP) over recorded rooms (DEMAND). Each clip sent once, live, through the Deepgram listen socket.'
+  : 'Synthetic macOS voices over synthetic noise. No real person. Each clip sent once, live, through the Deepgram listen socket.';
 const before = existsSync(saved) ? JSON.parse(readFileSync(saved, 'utf8')) : null;
 const when = before?.when ?? new Date().toISOString();
 const clips = before?.clips ?? [];
@@ -103,15 +107,22 @@ const save = () => {
   const head = JSON.stringify({ when, model: MODEL, note, levels: set.levels, sentences: set.clips.length });
   writeFileSync(saved, `${head.slice(0, -1)},"clips":[\n${clips.map((c) => JSON.stringify(c)).join(',\n')}\n]}\n`);
 };
-console.log(`${name} set: ${set.clips.length} sentences at ${levels.length} noise levels. Voices and noise are synthetic. Model ${MODEL}.`);
-for (const level of levels) for (const clip of set.clips) {
-  if (clips.some((c) => c.level === level && c.clip === clip.id)) continue;
-  const audio = pcm(wav(level, clip.id));
-  const r = await listen(await mintToken(), audio);
-  if (!r.opened) fail(`Clip ${clip.id} at ${level}: the socket did not open.`);
-  clips.push({ level, clip: clip.id, seconds: round(audio.length / 32000, 2), words: r.words, drafts: r.drafts, lags: r.lags });
-  save();
-  // Only that it was heard. What was heard is printed by the scoreboard.
-  console.log(`${level} ${clip.id}: ${r.words.length} words`);
-}
-console.log(`Saved ${clips.length} clips in data/heard-${name}.json`);
+console.log(`${name} set: ${set.clips.length} sentences at ${levels.length} noise levels. ${note} Model ${MODEL}.`);
+const order = levels.flatMap((level) => set.clips.map((c) => `${level} ${c.id}`));
+const place = (c) => order.indexOf(`${c.level} ${c.clip}`);
+const todo = order.filter((o) => !clips.some((c) => `${c.level} ${c.clip}` === o));
+// The real set is long, so eight clips play side by side, each at its own natural speed.
+await Promise.all(Array.from({ length: name === 'real' ? 8 : 1 }, async () => {
+  for (let next = todo.shift(); next; next = todo.shift()) {
+    const [level, id] = next.split(' ');
+    const audio = pcm(wav(level, id));
+    const r = await listen(await mintToken(), audio);
+    if (!r.opened) fail(`Clip ${id} at ${level}: the socket did not open.`);
+    clips.push({ level, clip: id, seconds: round(audio.length / 32000, 2), words: r.words, drafts: r.drafts, lags: r.lags });
+    clips.sort((a, b) => place(a) - place(b));
+    save();
+    // Only that it was heard. What was heard is printed by the scoreboard.
+    console.log(`${level} ${id}: ${r.words.length} words`);
+  }
+}));
+console.log(`Saved ${clips.length} clips in data/heard-${name}.json, ${(clips.reduce((n, c) => n + c.seconds, 0) / 60).toFixed(1)} minutes of sound.`);
