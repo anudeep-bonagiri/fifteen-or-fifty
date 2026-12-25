@@ -36,6 +36,7 @@ function Card({ line, flag, mode, repeat, onSay, onAgain, onClose }: CardProps) 
   useEffect(() => {
     const d = box.current;
     d?.showModal();
+    if (d) d.scrollTop = 0; // the browser scrolls to the button it puts the focus on, past the first line on a short screen
     return () => d?.close();
   }, []);
   // Tab goes round inside the card and never to the page behind it.
