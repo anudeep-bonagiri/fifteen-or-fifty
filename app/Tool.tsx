@@ -2,7 +2,7 @@
 // The working tool under the first screen: test clips, the mic and a typed box. The captions themselves are in Captions.tsx.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { answer, freeze, fromWords, saidAgain } from '../lib/lines.ts';
-import { UNBACKED } from '../lib/agree.ts';
+import { PLAIN } from '../lib/ask.ts';
 import { toWords, UNSURE, type Word } from '../lib/risk.ts';
 import Captions, { type Mode } from './Captions.tsx';
 import type { Facts, Recorded } from './facts.ts';
@@ -85,13 +85,16 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
   // Words the speech service may still change. Shown soft, never flagged.
   const interim = mic.interim.map((w) => w.text).join(' ');
   const lines = mic.heard.lines.length;
+  const test = facts.results.sets.unseen.total;
   const soft = mic.state === 'listening' && <span className="soft">{interim || (lines === 0 && 'Waiting for words.')}</span>;
 
   return (
     <main className="tool" id="tool">
       <p className="box">
         For deaf and hard of hearing people reading captions at a desk, a gate or a till. The person who said the number
-        confirms it, so nobody has to hear it. <a href={REPO} target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        confirms it, so nobody has to hear it. On {test.clips} noisy clips of real people it caught {test.rules.five.caught} of{' '}
+        {test.misheard} misheard words. A simple cutoff caught {test.rules.simple.caught}, and asked about more right ones.{' '}
+        <a href="#score">See the test</a>. <a href={REPO} target="_blank" rel="noopener noreferrer">Code on GitHub</a>
       </p>
 
       {recorded && recorded.clips.length > 0 && (
@@ -173,7 +176,8 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
         <p className="box tiny">
           Two speech models hear the same sound: Deepgram nova-3 writes the caption, and Whisper large listens again. A number, a
           time, a unit, or a can or can't is flagged when the two disagree. Any other word is flagged when Whisper did not hear it
-          and nova-3 scored it under {UNBACKED}. The card offers both readings, then a sound-alike.
+          and nova-3 scored it under {PLAIN}. The page also asks when Whisper heard more than the caption shows, when Whisper heard
+          no words at all, and when nova-3 showed words and then dropped them. The card offers both readings, then a sound-alike.
         </p>
         <p className="box tiny">
           Whisper sometimes makes up words when nobody speaks, so it never writes in the caption. If it does not answer, any word
@@ -200,7 +204,8 @@ export default function Tool({ recorded, facts }: { recorded: Recorded | null; f
           <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener noreferrer">CMU pronouncing dictionary</a>.{' '}
           <a href="https://www.gutenberg.org/ebooks/844" target="_blank" rel="noopener noreferrer">The Importance of Being Earnest, Project Gutenberg</a>.{' '}
           Test only: real voices from <a href="https://groups.inf.ed.ac.uk/edacc/" target="_blank" rel="noopener noreferrer">EdAcc</a>, CC BY-SA 4.0, and{' '}
-          <a href="https://github.com/pswietojanski/slurp" target="_blank" rel="noopener noreferrer">SLURP</a>, CC BY-NC 4.0. Real noise from{' '}
+          <a href="https://github.com/pswietojanski/slurp" target="_blank" rel="noopener noreferrer">SLURP</a>, CC BY-NC 4.0. And from{' '}
+          <a href="https://groups.inf.ed.ac.uk/ami/corpus/" target="_blank" rel="noopener noreferrer">AMI</a>, CC BY 4.0. Real noise from{' '}
           <a href="https://zenodo.org/records/1227121" target="_blank" rel="noopener noreferrer">DEMAND</a>, CC BY 4.0.{' '}
           Type: <a href="https://www.brailleinstitute.org/freefont/" target="_blank" rel="noopener noreferrer">Atkinson Hyperlegible, Braille Institute</a>, SIL Open Font License.
         </p>

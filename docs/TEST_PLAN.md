@@ -1,6 +1,6 @@
 # Test plans, written before each test
 
-Every plan was committed before the runs it talks about. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
+Every plan from plan 2 on was committed here before the runs it talks about. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
 
 ## Plan 5, 2026-12-26: four signals together, on people no rule here has seen
 
@@ -57,6 +57,40 @@ If it passes, the page uses it. If not, the page keeps the rule it has, and says
 **Reported whatever they say:** each noise level and each source; the count without point 5; the one-line rule with point 5 added, to see how much of the gain is that; answers from Whisper that took over 6 seconds; how often each rule asks when nobody is speaking, on 60 new clips of the four new rooms; and a second count by a script that shares no counting code.
 
 **Budget:** under 1.60 dollars for this test.
+
+### What came of it
+
+**It passed, all five points, so the page uses it.** Caught less false alarms is 64, against 49 for the one-line rule and 43 for the two-listener rule. Nothing was changed after the run.
+
+| 900 clips of new people in new rooms | Misheard, flagged | Heard right, flagged too | All words marked | Caught less false alarms | Truth on a button |
+|---|---|---|---|---|---|
+| One line, under 0.85 | 184 of 272 | 149 of 787 | 32% | 49 | 3 |
+| Two listeners, the rule before | 161 of 272 | 126 of 787 | 12% | 43 | 34 |
+| **Four signals** | **206 of 272** | **93 of 787** | **18%** | **64** | **34** |
+| quiet, one line | 19 of 35 | 41 of 318 | 19% | 41 | 0 |
+| quiet, four signals | 18 of 35 | 22 of 318 | 8% | 45 | 6 |
+| busy, one line | 50 of 68 | 46 of 285 | 30% | 57 | 1 |
+| busy, four signals | 55 of 68 | 30 of 285 | 16% | 70 | 15 |
+| loud, one line | 115 of 169 | 62 of 184 | 50% | 34 | 2 |
+| loud, four signals | 133 of 169 | 41 of 184 | 34% | 56 | 13 |
+| AMI meetings, one line | 92 of 148 | 90 of 524 | 29% | 45 | 2 |
+| AMI meetings, four signals | 115 of 148 | 46 of 524 | 15% | 69 | 27 |
+| EdAcc accents, one line | 42 of 57 | 41 of 132 | 37% | 43 | 1 |
+| EdAcc accents, four signals | 36 of 57 | 24 of 132 | 21% | 45 | 6 |
+| SLURP requests, one line | 50 of 67 | 18 of 131 | 37% | 61 | 0 |
+| SLURP requests, four signals | 55 of 67 | 23 of 131 | 27% | 65 | 1 |
+
+- **Where the gain comes from.** The fewer false alarms come from Whisper: the page no longer asks about a word that scored low when Whisper heard it too. The extra catches come from the mark for lost words. Without it the rule catches 184, the same as the one-line rule, with 93 false alarms. Give the one-line rule that mark and it catches 205, still with 149.
+- **It is not better everywhere.** On the accent lines from EdAcc it caught 36 of 57 and the one-line rule 42. On the SLURP requests it flagged 23 right words against 18.
+- **181 of the 272 were never printed at all.**
+- **"Can't" came out as "can"** or "cannot" as "can" 15 times. 5 were flagged.
+- **Nobody speaking.** In 60 five-second clips of the four new rooms it asked in 17. nova-3 had printed words in 15 of them, and the one-line rule asked in those 15.
+- **Late answers.** Whisper answered in 0.8 seconds in the middle case. 10 of 1,488 answers took more than 6 seconds and the slowest took 36. With those left out, as the page does, it is 205 of 272 and 92 of 787.
+- **The second count** (`python3 -I scripts/second_count.py unseen`) gives 201 of 268 with 95 of 791 flagged, and 180 and 152 for the one-line rule. It sees 8 of the 1,059 items differently. I read all 8. The scoreboard was wrong twice ("CHF60" and "147" were right), so by hand it is 270 misheard and not 272.
+- Drawing the 300 lines again by chance, the new rule scored between 8 and 23 points above the one-line rule in 95 of 100 draws.
+- These sets are public, so nova-3 or Whisper may have trained on them. All three rules read the same replies, so that favours none of them.
+- **The run was cut once.** Deepgram said "too many requests" after 113 clips of the Whisper part, and the script carried on from where it had stopped. No saved clip was sent again.
+- **Cost.** nova-3 heard 82.7 minutes and Whisper 116.6, because it hears most sound twice. At $0.0048 a minute that is 96 cents, or about 1.2 cents for each minute of talk.
 
 ## Plan 4, 2026-12-25: does it hold up on real people in real noise?
 

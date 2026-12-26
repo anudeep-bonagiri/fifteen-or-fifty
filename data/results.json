@@ -25891,6 +25891,5759 @@
     "median": 974,
     "worst": 89136
    }
+  },
+  "unseen": {
+   "title": "900 clips of other people in other rooms: no rule had seen them",
+   "when": "2026-12-26T22:42:53.487Z",
+   "model": "nova-3",
+   "note": "Recorded people (EdAcc, SLURP and AMI) over recorded rooms (DEMAND). Each clip sent once, live, through the Deepgram listen socket.",
+   "sentences": 300,
+   "total": {
+    "clips": 900,
+    "words": 10569,
+    "items": 1059,
+    "misheard": 272,
+    "asNumber": 24,
+    "nothing": 181,
+    "right": 787,
+    "rules": {
+     "first": {
+      "caught": 13,
+      "inPlace": 10,
+      "besideHole": 3,
+      "byLine": 0,
+      "missed": 259,
+      "offered": 0,
+      "rightFlagged": 207,
+      "flags": 316,
+      "falseFlags": 234,
+      "flaggedWords": 321
+     },
+     "second": {
+      "caught": 143,
+      "inPlace": 28,
+      "besideHole": 60,
+      "byLine": 55,
+      "missed": 129,
+      "offered": 3,
+      "rightFlagged": 192,
+      "flags": 1007,
+      "falseFlags": 410,
+      "flaggedWords": 1971
+     },
+     "simple": {
+      "caught": 184,
+      "inPlace": 40,
+      "besideHole": 90,
+      "byLine": 54,
+      "missed": 88,
+      "offered": 3,
+      "rightFlagged": 149,
+      "flags": 1928,
+      "falseFlags": 998,
+      "flaggedWords": 3338
+     },
+     "two": {
+      "caught": 161,
+      "inPlace": 55,
+      "besideHole": 80,
+      "byLine": 26,
+      "missed": 111,
+      "offered": 34,
+      "rightFlagged": 126,
+      "flags": 907,
+      "falseFlags": 232,
+      "flaggedWords": 1318
+     },
+     "five": {
+      "caught": 206,
+      "inPlace": 55,
+      "besideHole": 83,
+      "byLine": 68,
+      "missed": 66,
+      "offered": 34,
+      "rightFlagged": 93,
+      "flags": 1287,
+      "falseFlags": 334,
+      "flaggedWords": 1924
+     }
+    }
+   },
+   "levels": {
+    "quiet": {
+     "noiseDb": -10,
+     "clips": 300,
+     "words": 3931,
+     "items": 353,
+     "misheard": 35,
+     "asNumber": 2,
+     "nothing": 19,
+     "right": 318,
+     "rules": {
+      "first": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 34,
+       "offered": 0,
+       "rightFlagged": 78,
+       "flags": 98,
+       "falseFlags": 83,
+       "flaggedWords": 100
+      },
+      "second": {
+       "caught": 15,
+       "inPlace": 4,
+       "besideHole": 9,
+       "byLine": 2,
+       "missed": 20,
+       "offered": 0,
+       "rightFlagged": 58,
+       "flags": 248,
+       "falseFlags": 131,
+       "flaggedWords": 329
+      },
+      "simple": {
+       "caught": 19,
+       "inPlace": 5,
+       "besideHole": 12,
+       "byLine": 2,
+       "missed": 16,
+       "offered": 0,
+       "rightFlagged": 41,
+       "flags": 565,
+       "falseFlags": 361,
+       "flaggedWords": 752
+      },
+      "two": {
+       "caught": 17,
+       "inPlace": 8,
+       "besideHole": 8,
+       "byLine": 1,
+       "missed": 18,
+       "offered": 6,
+       "rightFlagged": 44,
+       "flags": 189,
+       "falseFlags": 69,
+       "flaggedWords": 225
+      },
+      "five": {
+       "caught": 18,
+       "inPlace": 8,
+       "besideHole": 6,
+       "byLine": 4,
+       "missed": 17,
+       "offered": 6,
+       "rightFlagged": 22,
+       "flags": 261,
+       "falseFlags": 76,
+       "flaggedWords": 332
+      }
+     }
+    },
+    "busy": {
+     "noiseDb": -3,
+     "clips": 300,
+     "words": 3752,
+     "items": 353,
+     "misheard": 68,
+     "asNumber": 8,
+     "nothing": 37,
+     "right": 285,
+     "rules": {
+      "first": {
+       "caught": 4,
+       "inPlace": 4,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 64,
+       "offered": 0,
+       "rightFlagged": 75,
+       "flags": 103,
+       "falseFlags": 85,
+       "flaggedWords": 105
+      },
+      "second": {
+       "caught": 39,
+       "inPlace": 10,
+       "besideHole": 16,
+       "byLine": 13,
+       "missed": 29,
+       "offered": 1,
+       "rightFlagged": 58,
+       "flags": 337,
+       "falseFlags": 149,
+       "flaggedWords": 643
+      },
+      "simple": {
+       "caught": 50,
+       "inPlace": 13,
+       "besideHole": 24,
+       "byLine": 13,
+       "missed": 18,
+       "offered": 1,
+       "rightFlagged": 46,
+       "flags": 672,
+       "falseFlags": 373,
+       "flaggedWords": 1129
+      },
+      "two": {
+       "caught": 46,
+       "inPlace": 20,
+       "besideHole": 17,
+       "byLine": 9,
+       "missed": 22,
+       "offered": 15,
+       "rightFlagged": 40,
+       "flags": 296,
+       "falseFlags": 84,
+       "flaggedWords": 413
+      },
+      "five": {
+       "caught": 55,
+       "inPlace": 19,
+       "besideHole": 14,
+       "byLine": 22,
+       "missed": 13,
+       "offered": 15,
+       "rightFlagged": 30,
+       "flags": 422,
+       "falseFlags": 129,
+       "flaggedWords": 609
+      }
+     }
+    },
+    "loud": {
+     "noiseDb": 3,
+     "clips": 300,
+     "words": 2886,
+     "items": 353,
+     "misheard": 169,
+     "asNumber": 14,
+     "nothing": 125,
+     "right": 184,
+     "rules": {
+      "first": {
+       "caught": 8,
+       "inPlace": 5,
+       "besideHole": 3,
+       "byLine": 0,
+       "missed": 161,
+       "offered": 0,
+       "rightFlagged": 54,
+       "flags": 115,
+       "falseFlags": 66,
+       "flaggedWords": 116
+      },
+      "second": {
+       "caught": 89,
+       "inPlace": 14,
+       "besideHole": 35,
+       "byLine": 40,
+       "missed": 80,
+       "offered": 2,
+       "rightFlagged": 76,
+       "flags": 422,
+       "falseFlags": 130,
+       "flaggedWords": 999
+      },
+      "simple": {
+       "caught": 115,
+       "inPlace": 22,
+       "besideHole": 54,
+       "byLine": 39,
+       "missed": 54,
+       "offered": 2,
+       "rightFlagged": 62,
+       "flags": 691,
+       "falseFlags": 264,
+       "flaggedWords": 1457
+      },
+      "two": {
+       "caught": 98,
+       "inPlace": 27,
+       "besideHole": 55,
+       "byLine": 16,
+       "missed": 71,
+       "offered": 13,
+       "rightFlagged": 42,
+       "flags": 422,
+       "falseFlags": 79,
+       "flaggedWords": 680
+      },
+      "five": {
+       "caught": 133,
+       "inPlace": 28,
+       "besideHole": 63,
+       "byLine": 42,
+       "missed": 36,
+       "offered": 13,
+       "rightFlagged": 41,
+       "flags": 604,
+       "falseFlags": 129,
+       "flaggedWords": 983
+      }
+     }
+    }
+   },
+   "byVoice": {
+    "SLURP, no label": {
+     "clips": 180,
+     "words": 1448,
+     "items": 198,
+     "misheard": 67,
+     "asNumber": 3,
+     "nothing": 50,
+     "right": 131,
+     "rules": {
+      "first": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 66,
+       "offered": 0,
+       "rightFlagged": 13,
+       "flags": 33,
+       "falseFlags": 15,
+       "flaggedWords": 33
+      },
+      "second": {
+       "caught": 39,
+       "inPlace": 3,
+       "besideHole": 14,
+       "byLine": 22,
+       "missed": 28,
+       "offered": 0,
+       "rightFlagged": 18,
+       "flags": 138,
+       "falseFlags": 38,
+       "flaggedWords": 374
+      },
+      "simple": {
+       "caught": 50,
+       "inPlace": 6,
+       "besideHole": 22,
+       "byLine": 22,
+       "missed": 17,
+       "offered": 0,
+       "rightFlagged": 18,
+       "flags": 248,
+       "falseFlags": 91,
+       "flaggedWords": 541
+      },
+      "two": {
+       "caught": 39,
+       "inPlace": 6,
+       "besideHole": 20,
+       "byLine": 13,
+       "missed": 28,
+       "offered": 1,
+       "rightFlagged": 38,
+       "flags": 178,
+       "falseFlags": 50,
+       "flaggedWords": 309
+      },
+      "five": {
+       "caught": 55,
+       "inPlace": 8,
+       "besideHole": 24,
+       "byLine": 23,
+       "missed": 12,
+       "offered": 1,
+       "rightFlagged": 23,
+       "flags": 218,
+       "falseFlags": 49,
+       "flaggedWords": 398
+      }
+     }
+    },
+    "Southern British English": {
+     "clips": 36,
+     "words": 607,
+     "items": 48,
+     "misheard": 15,
+     "asNumber": 3,
+     "nothing": 7,
+     "right": 33,
+     "rules": {
+      "first": {
+       "caught": 3,
+       "inPlace": 3,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 12,
+       "offered": 0,
+       "rightFlagged": 12,
+       "flags": 19,
+       "falseFlags": 14,
+       "flaggedWords": 19
+      },
+      "second": {
+       "caught": 11,
+       "inPlace": 5,
+       "besideHole": 3,
+       "byLine": 3,
+       "missed": 4,
+       "offered": 2,
+       "rightFlagged": 14,
+       "flags": 61,
+       "falseFlags": 19,
+       "flaggedWords": 151
+      },
+      "simple": {
+       "caught": 11,
+       "inPlace": 4,
+       "besideHole": 4,
+       "byLine": 3,
+       "missed": 4,
+       "offered": 1,
+       "rightFlagged": 14,
+       "flags": 116,
+       "falseFlags": 52,
+       "flaggedWords": 237
+      },
+      "two": {
+       "caught": 9,
+       "inPlace": 3,
+       "besideHole": 5,
+       "byLine": 1,
+       "missed": 6,
+       "offered": 4,
+       "rightFlagged": 6,
+       "flags": 62,
+       "falseFlags": 15,
+       "flaggedWords": 96
+      },
+      "five": {
+       "caught": 10,
+       "inPlace": 3,
+       "besideHole": 6,
+       "byLine": 1,
+       "missed": 5,
+       "offered": 4,
+       "rightFlagged": 6,
+       "flags": 101,
+       "falseFlags": 30,
+       "flaggedWords": 151
+      }
+     }
+    },
+    "Mainstream US English": {
+     "clips": 63,
+     "words": 712,
+     "items": 72,
+     "misheard": 21,
+     "asNumber": 0,
+     "nothing": 20,
+     "right": 51,
+     "rules": {
+      "first": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 20,
+       "offered": 0,
+       "rightFlagged": 9,
+       "flags": 15,
+       "falseFlags": 11,
+       "flaggedWords": 15
+      },
+      "second": {
+       "caught": 8,
+       "inPlace": 1,
+       "besideHole": 6,
+       "byLine": 1,
+       "missed": 13,
+       "offered": 0,
+       "rightFlagged": 14,
+       "flags": 62,
+       "falseFlags": 28,
+       "flaggedWords": 127
+      },
+      "simple": {
+       "caught": 13,
+       "inPlace": 1,
+       "besideHole": 11,
+       "byLine": 1,
+       "missed": 8,
+       "offered": 0,
+       "rightFlagged": 15,
+       "flags": 151,
+       "falseFlags": 83,
+       "flaggedWords": 240
+      },
+      "two": {
+       "caught": 10,
+       "inPlace": 1,
+       "besideHole": 9,
+       "byLine": 0,
+       "missed": 11,
+       "offered": 0,
+       "rightFlagged": 12,
+       "flags": 60,
+       "falseFlags": 21,
+       "flaggedWords": 77
+      },
+      "five": {
+       "caught": 12,
+       "inPlace": 1,
+       "besideHole": 4,
+       "byLine": 7,
+       "missed": 9,
+       "offered": 0,
+       "rightFlagged": 12,
+       "flags": 103,
+       "falseFlags": 38,
+       "flaggedWords": 128
+      }
+     }
+    },
+    "Vietnamese": {
+     "clips": 6,
+     "words": 70,
+     "items": 9,
+     "misheard": 4,
+     "asNumber": 0,
+     "nothing": 4,
+     "right": 5,
+     "rules": {
+      "first": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 4,
+       "offered": 0,
+       "rightFlagged": 3,
+       "flags": 4,
+       "falseFlags": 3,
+       "flaggedWords": 4
+      },
+      "second": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 3,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 11,
+       "falseFlags": 3,
+       "flaggedWords": 21
+      },
+      "simple": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 3,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 16,
+       "falseFlags": 6,
+       "flaggedWords": 30
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 7,
+       "falseFlags": 1,
+       "flaggedWords": 10
+      },
+      "five": {
+       "caught": 2,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 9,
+       "falseFlags": 2,
+       "flaggedWords": 14
+      }
+     }
+    },
+    "Indonesian English": {
+     "clips": 3,
+     "words": 53,
+     "items": 3,
+     "misheard": 2,
+     "asNumber": 0,
+     "nothing": 1,
+     "right": 1,
+     "rules": {
+      "first": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 1,
+       "falseFlags": 0,
+       "flaggedWords": 1
+      },
+      "second": {
+       "caught": 2,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 9,
+       "falseFlags": 4,
+       "flaggedWords": 22
+      },
+      "simple": {
+       "caught": 2,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 14,
+       "falseFlags": 5,
+       "flaggedWords": 36
+      },
+      "two": {
+       "caught": 2,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 1,
+       "flags": 7,
+       "falseFlags": 1,
+       "flaggedWords": 19
+      },
+      "five": {
+       "caught": 2,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 1,
+       "missed": 0,
+       "offered": 1,
+       "rightFlagged": 1,
+       "flags": 11,
+       "falseFlags": 2,
+       "flaggedWords": 25
+      }
+     }
+    },
+    "Irish English": {
+     "clips": 24,
+     "words": 417,
+     "items": 27,
+     "misheard": 6,
+     "asNumber": 1,
+     "nothing": 5,
+     "right": 21,
+     "rules": {
+      "first": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 6,
+       "offered": 0,
+       "rightFlagged": 7,
+       "flags": 13,
+       "falseFlags": 10,
+       "flaggedWords": 13
+      },
+      "second": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 2,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 10,
+       "flags": 40,
+       "falseFlags": 19,
+       "flaggedWords": 60
+      },
+      "simple": {
+       "caught": 5,
+       "inPlace": 0,
+       "besideHole": 3,
+       "byLine": 2,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 6,
+       "flags": 73,
+       "falseFlags": 40,
+       "flaggedWords": 118
+      },
+      "two": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 2,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 22,
+       "falseFlags": 2,
+       "flaggedWords": 32
+      },
+      "five": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 4,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 38,
+       "falseFlags": 8,
+       "flaggedWords": 54
+      }
+     }
+    },
+    "Chinese": {
+     "clips": 9,
+     "words": 186,
+     "items": 9,
+     "misheard": 1,
+     "asNumber": 0,
+     "nothing": 1,
+     "right": 8,
+     "rules": {
+      "first": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 4,
+       "flags": 6,
+       "falseFlags": 6,
+       "flaggedWords": 6
+      },
+      "second": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 18,
+       "falseFlags": 7,
+       "flaggedWords": 24
+      },
+      "simple": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 49,
+       "falseFlags": 26,
+       "flaggedWords": 61
+      },
+      "two": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 16,
+       "falseFlags": 4,
+       "flaggedWords": 19
+      },
+      "five": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 0,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 26,
+       "falseFlags": 6,
+       "flaggedWords": 34
+      }
+     }
+    },
+    "Nigerian English": {
+     "clips": 12,
+     "words": 160,
+     "items": 12,
+     "misheard": 5,
+     "asNumber": 0,
+     "nothing": 3,
+     "right": 7,
+     "rules": {
+      "first": {
+       "caught": 1,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 4,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 5,
+       "falseFlags": 1,
+       "flaggedWords": 5
+      },
+      "second": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 4,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 19,
+       "falseFlags": 2,
+       "flaggedWords": 76
+      },
+      "simple": {
+       "caught": 4,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 4,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 2,
+       "flags": 26,
+       "falseFlags": 8,
+       "flaggedWords": 103
+      },
+      "two": {
+       "caught": 3,
+       "inPlace": 1,
+       "besideHole": 0,
+       "byLine": 2,
+       "missed": 2,
+       "offered": 1,
+       "rightFlagged": 2,
+       "flags": 25,
+       "falseFlags": 5,
+       "flaggedWords": 44
+      },
+      "five": {
+       "caught": 4,
+       "inPlace": 1,
+       "besideHole": 1,
+       "byLine": 2,
+       "missed": 1,
+       "offered": 1,
+       "rightFlagged": 2,
+       "flags": 40,
+       "falseFlags": 10,
+       "flaggedWords": 66
+      }
+     }
+    },
+    "Italian": {
+     "clips": 9,
+     "words": 98,
+     "items": 9,
+     "misheard": 3,
+     "asNumber": 0,
+     "nothing": 3,
+     "right": 6,
+     "rules": {
+      "first": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 3,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 0,
+       "falseFlags": 0,
+       "flaggedWords": 0
+      },
+      "second": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 3,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 5,
+       "falseFlags": 2,
+       "flaggedWords": 5
+      },
+      "simple": {
+       "caught": 2,
+       "inPlace": 0,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 1,
+       "offered": 0,
+       "rightFlagged": 1,
+       "flags": 20,
+       "falseFlags": 12,
+       "flaggedWords": 26
+      },
+      "two": {
+       "caught": 0,
+       "inPlace": 0,
+       "besideHole": 0,
+       "byLine": 0,
+       "missed": 3,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 2,
+       "falseFlags": 1,
+       "flaggedWords": 2
+      },
+      "five": {
+       "caught": 1,
+       "inPlace": 0,
+       "besideHole": 1,
+       "byLine": 0,
+       "missed": 2,
+       "offered": 0,
+       "rightFlagged": 0,
+       "flags": 6,
+       "falseFlags": 4,
+       "flaggedWords": 6
+      }
+     }
+    },
+    "AMI, no label": {
+     "clips": 558,
+     "words": 6818,
+     "items": 672,
+     "misheard": 148,
+     "asNumber": 17,
+     "nothing": 87,
+     "right": 524,
+     "rules": {
+      "first": {
+       "caught": 7,
+       "inPlace": 5,
+       "besideHole": 2,
+       "byLine": 0,
+       "missed": 141,
+       "offered": 0,
+       "rightFlagged": 158,
+       "flags": 220,
+       "falseFlags": 174,
+       "flaggedWords": 225
+      },
+      "second": {
+       "caught": 70,
+       "inPlace": 18,
+       "besideHole": 31,
+       "byLine": 21,
+       "missed": 78,
+       "offered": 1,
+       "rightFlagged": 131,
+       "flags": 644,
+       "falseFlags": 288,
+       "flaggedWords": 1111
+      },
+      "simple": {
+       "caught": 92,
+       "inPlace": 28,
+       "besideHole": 44,
+       "byLine": 20,
+       "missed": 56,
+       "offered": 2,
+       "rightFlagged": 90,
+       "flags": 1215,
+       "falseFlags": 675,
+       "flaggedWords": 1946
+      },
+      "two": {
+       "caught": 91,
+       "inPlace": 43,
+       "besideHole": 41,
+       "byLine": 7,
+       "missed": 57,
+       "offered": 27,
+       "rightFlagged": 63,
+       "flags": 528,
+       "falseFlags": 132,
+       "flaggedWords": 710
+      },
+      "five": {
+       "caught": 115,
+       "inPlace": 41,
+       "besideHole": 44,
+       "byLine": 30,
+       "missed": 33,
+       "offered": 27,
+       "rightFlagged": 46,
+       "flags": 735,
+       "falseFlags": 185,
+       "flaggedWords": 1048
+      }
+     }
+    }
+   },
+   "by": {
+    "source": {
+     "slurp": {
+      "clips": 180,
+      "words": 1448,
+      "items": 198,
+      "misheard": 67,
+      "asNumber": 3,
+      "nothing": 50,
+      "right": 131,
+      "rules": {
+       "first": {
+        "caught": 1,
+        "inPlace": 0,
+        "besideHole": 1,
+        "byLine": 0,
+        "missed": 66,
+        "offered": 0,
+        "rightFlagged": 13,
+        "flags": 33,
+        "falseFlags": 15,
+        "flaggedWords": 33
+       },
+       "second": {
+        "caught": 39,
+        "inPlace": 3,
+        "besideHole": 14,
+        "byLine": 22,
+        "missed": 28,
+        "offered": 0,
+        "rightFlagged": 18,
+        "flags": 138,
+        "falseFlags": 38,
+        "flaggedWords": 374
+       },
+       "simple": {
+        "caught": 50,
+        "inPlace": 6,
+        "besideHole": 22,
+        "byLine": 22,
+        "missed": 17,
+        "offered": 0,
+        "rightFlagged": 18,
+        "flags": 248,
+        "falseFlags": 91,
+        "flaggedWords": 541
+       },
+       "two": {
+        "caught": 39,
+        "inPlace": 6,
+        "besideHole": 20,
+        "byLine": 13,
+        "missed": 28,
+        "offered": 1,
+        "rightFlagged": 38,
+        "flags": 178,
+        "falseFlags": 50,
+        "flaggedWords": 309
+       },
+       "five": {
+        "caught": 55,
+        "inPlace": 8,
+        "besideHole": 24,
+        "byLine": 23,
+        "missed": 12,
+        "offered": 1,
+        "rightFlagged": 23,
+        "flags": 218,
+        "falseFlags": 49,
+        "flaggedWords": 398
+       }
+      }
+     },
+     "edacc": {
+      "clips": 162,
+      "words": 2303,
+      "items": 189,
+      "misheard": 57,
+      "asNumber": 4,
+      "nothing": 44,
+      "right": 132,
+      "rules": {
+       "first": {
+        "caught": 5,
+        "inPlace": 5,
+        "besideHole": 0,
+        "byLine": 0,
+        "missed": 52,
+        "offered": 0,
+        "rightFlagged": 36,
+        "flags": 63,
+        "falseFlags": 45,
+        "flaggedWords": 63
+       },
+       "second": {
+        "caught": 34,
+        "inPlace": 7,
+        "besideHole": 15,
+        "byLine": 12,
+        "missed": 23,
+        "offered": 2,
+        "rightFlagged": 43,
+        "flags": 225,
+        "falseFlags": 84,
+        "flaggedWords": 486
+       },
+       "simple": {
+        "caught": 42,
+        "inPlace": 6,
+        "besideHole": 24,
+        "byLine": 12,
+        "missed": 15,
+        "offered": 1,
+        "rightFlagged": 41,
+        "flags": 465,
+        "falseFlags": 232,
+        "flaggedWords": 851
+       },
+       "two": {
+        "caught": 31,
+        "inPlace": 6,
+        "besideHole": 19,
+        "byLine": 6,
+        "missed": 26,
+        "offered": 6,
+        "rightFlagged": 25,
+        "flags": 201,
+        "falseFlags": 50,
+        "flaggedWords": 299
+       },
+       "five": {
+        "caught": 36,
+        "inPlace": 6,
+        "besideHole": 15,
+        "byLine": 15,
+        "missed": 21,
+        "offered": 6,
+        "rightFlagged": 24,
+        "flags": 334,
+        "falseFlags": 100,
+        "flaggedWords": 478
+       }
+      }
+     },
+     "ami": {
+      "clips": 558,
+      "words": 6818,
+      "items": 672,
+      "misheard": 148,
+      "asNumber": 17,
+      "nothing": 87,
+      "right": 524,
+      "rules": {
+       "first": {
+        "caught": 7,
+        "inPlace": 5,
+        "besideHole": 2,
+        "byLine": 0,
+        "missed": 141,
+        "offered": 0,
+        "rightFlagged": 158,
+        "flags": 220,
+        "falseFlags": 174,
+        "flaggedWords": 225
+       },
+       "second": {
+        "caught": 70,
+        "inPlace": 18,
+        "besideHole": 31,
+        "byLine": 21,
+        "missed": 78,
+        "offered": 1,
+        "rightFlagged": 131,
+        "flags": 644,
+        "falseFlags": 288,
+        "flaggedWords": 1111
+       },
+       "simple": {
+        "caught": 92,
+        "inPlace": 28,
+        "besideHole": 44,
+        "byLine": 20,
+        "missed": 56,
+        "offered": 2,
+        "rightFlagged": 90,
+        "flags": 1215,
+        "falseFlags": 675,
+        "flaggedWords": 1946
+       },
+       "two": {
+        "caught": 91,
+        "inPlace": 43,
+        "besideHole": 41,
+        "byLine": 7,
+        "missed": 57,
+        "offered": 27,
+        "rightFlagged": 63,
+        "flags": 528,
+        "falseFlags": 132,
+        "flaggedWords": 710
+       },
+       "five": {
+        "caught": 115,
+        "inPlace": 41,
+        "besideHole": 44,
+        "byLine": 30,
+        "missed": 33,
+        "offered": 27,
+        "rightFlagged": 46,
+        "flags": 735,
+        "falseFlags": 185,
+        "flaggedWords": 1048
+       }
+      }
+     }
+    },
+    "firstLanguage": {
+     "English": {
+      "clips": 93,
+      "words": 1495,
+      "items": 108,
+      "misheard": 31,
+      "asNumber": 4,
+      "nothing": 19,
+      "right": 77,
+      "rules": {
+       "first": {
+        "caught": 4,
+        "inPlace": 4,
+        "besideHole": 0,
+        "byLine": 0,
+        "missed": 27,
+        "offered": 0,
+        "rightFlagged": 19,
+        "flags": 37,
+        "falseFlags": 24,
+        "flaggedWords": 37
+       },
+       "second": {
+        "caught": 22,
+        "inPlace": 6,
+        "besideHole": 6,
+        "byLine": 10,
+        "missed": 9,
+        "offered": 2,
+        "rightFlagged": 24,
+        "flags": 145,
+        "falseFlags": 45,
+        "flaggedWords": 326
+       },
+       "simple": {
+        "caught": 24,
+        "inPlace": 5,
+        "besideHole": 9,
+        "byLine": 10,
+        "missed": 7,
+        "offered": 1,
+        "rightFlagged": 23,
+        "flags": 275,
+        "falseFlags": 126,
+        "flaggedWords": 553
+       },
+       "two": {
+        "caught": 19,
+        "inPlace": 5,
+        "besideHole": 8,
+        "byLine": 6,
+        "missed": 12,
+        "offered": 6,
+        "rightFlagged": 11,
+        "flags": 132,
+        "falseFlags": 25,
+        "flaggedWords": 201
+       },
+       "five": {
+        "caught": 21,
+        "inPlace": 5,
+        "besideHole": 8,
+        "byLine": 8,
+        "missed": 10,
+        "offered": 6,
+        "rightFlagged": 11,
+        "flags": 220,
+        "falseFlags": 55,
+        "flaggedWords": 324
+       }
+      }
+     },
+     "another": {
+      "clips": 69,
+      "words": 808,
+      "items": 81,
+      "misheard": 26,
+      "asNumber": 0,
+      "nothing": 25,
+      "right": 55,
+      "rules": {
+       "first": {
+        "caught": 1,
+        "inPlace": 1,
+        "besideHole": 0,
+        "byLine": 0,
+        "missed": 25,
+        "offered": 0,
+        "rightFlagged": 17,
+        "flags": 26,
+        "falseFlags": 21,
+        "flaggedWords": 26
+       },
+       "second": {
+        "caught": 12,
+        "inPlace": 1,
+        "besideHole": 9,
+        "byLine": 2,
+        "missed": 14,
+        "offered": 0,
+        "rightFlagged": 19,
+        "flags": 80,
+        "falseFlags": 39,
+        "flaggedWords": 160
+       },
+       "simple": {
+        "caught": 18,
+        "inPlace": 1,
+        "besideHole": 15,
+        "byLine": 2,
+        "missed": 8,
+        "offered": 0,
+        "rightFlagged": 18,
+        "flags": 190,
+        "falseFlags": 106,
+        "flaggedWords": 298
+       },
+       "two": {
+        "caught": 12,
+        "inPlace": 1,
+        "besideHole": 11,
+        "byLine": 0,
+        "missed": 14,
+        "offered": 0,
+        "rightFlagged": 14,
+        "flags": 69,
+        "falseFlags": 25,
+        "flaggedWords": 98
+       },
+       "five": {
+        "caught": 15,
+        "inPlace": 1,
+        "besideHole": 7,
+        "byLine": 7,
+        "missed": 11,
+        "offered": 0,
+        "rightFlagged": 13,
+        "flags": 114,
+        "falseFlags": 45,
+        "flaggedWords": 154
+       }
+      }
+     }
+    }
+   },
+   "more": {
+    "four signals, answers after 6 seconds not used": {
+     "caught": 205,
+     "rightFlagged": 92,
+     "offered": 33,
+     "flaggedWords": 1928
+    },
+    "four signals, without the lost words mark": {
+     "caught": 184,
+     "rightFlagged": 93,
+     "offered": 34,
+     "flaggedWords": 1894
+    },
+    "under 0.85, with the lost words mark": {
+     "caught": 205,
+     "rightFlagged": 149,
+     "offered": 3,
+     "flaggedWords": 3368
+    }
+   },
+   "mishearings": [
+    {
+     "level": "quiet",
+     "clip": "u015",
+     "kind": "time",
+     "said": "seven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u016",
+     "kind": "time",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u017",
+     "kind": "time",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "quiet",
+     "clip": "u032",
+     "kind": "time",
+     "said": "five",
+     "heard": "Right.",
+     "score": 0.6102,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u060",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u063",
+     "kind": "number",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u076",
+     "kind": "number",
+     "said": "twenty",
+     "heard": "the",
+     "score": 0.5142,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u079",
+     "kind": "number",
+     "said": "fourteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u079",
+     "kind": "number",
+     "said": "thirteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "quiet",
+     "clip": "u083",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u090",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u095",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u097",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u101",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u102",
+     "kind": "negation",
+     "said": "can",
+     "heard": "I'm",
+     "score": 0.8796,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u107",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u114",
+     "kind": "negation",
+     "said": "can",
+     "heard": "Are",
+     "score": 0.5039,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u141",
+     "kind": "number",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u200",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9961,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u205",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9751,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u213",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "So",
+     "score": 0.9116,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u215",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.98,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u218",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "Can",
+     "score": 0.998,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "quiet",
+     "clip": "u219",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "gonna",
+     "score": 0.8506,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u221",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 1,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u228",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9482,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u231",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u238",
+     "kind": "number",
+     "said": "ten",
+     "heard": "Know.",
+     "score": 0.545,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u239",
+     "kind": "number",
+     "said": "sixty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "quiet",
+     "clip": "u251",
+     "kind": "number",
+     "said": "one one",
+     "heard": "one",
+     "score": 1,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u264",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u269",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u269",
+     "kind": "number",
+     "said": "three",
+     "heard": "20",
+     "score": 0.8311,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "quiet",
+     "clip": "u276",
+     "kind": "negation",
+     "said": "can",
+     "heard": "cannot",
+     "score": 0.7847,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "quiet",
+     "clip": "u279",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u002",
+     "kind": "time",
+     "said": "nine",
+     "heard": "Cannot",
+     "score": 0.4421,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u010",
+     "kind": "time",
+     "said": "nine",
+     "heard": "a",
+     "score": 0.1649,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u015",
+     "kind": "time",
+     "said": "seven",
+     "heard": "them",
+     "score": 0.5771,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u016",
+     "kind": "time",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u017",
+     "kind": "time",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u019",
+     "kind": "time",
+     "said": "eleven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u022",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u025",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u029",
+     "kind": "time",
+     "said": "nine",
+     "heard": "mine",
+     "score": 0.9517,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u032",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u037",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u039",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u043",
+     "kind": "number",
+     "said": "twenty two",
+     "heard": "second",
+     "score": 0.9844,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u045",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u048",
+     "kind": "time",
+     "said": "seven",
+     "heard": "then",
+     "score": 0.8472,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u056",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u057",
+     "kind": "time",
+     "said": "three",
+     "heard": "9.",
+     "score": 0.6703,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u060",
+     "kind": "time",
+     "said": "ten",
+     "heard": "I'm",
+     "score": 0.5347,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u063",
+     "kind": "number",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u066",
+     "kind": "number",
+     "said": "five",
+     "heard": "quite",
+     "score": 0.2234,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u068",
+     "kind": "number",
+     "said": "fifteen",
+     "heard": "fifty",
+     "score": 0.8887,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u068",
+     "kind": "negation",
+     "said": "can",
+     "heard": "could",
+     "score": 0.6953,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u079",
+     "kind": "number",
+     "said": "fourteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u079",
+     "kind": "number",
+     "said": "thirteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u083",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u090",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u095",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u097",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u101",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u107",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u114",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u115",
+     "kind": "number",
+     "said": "seven",
+     "heard": "seventy",
+     "score": 0.502,
+     "caught": {
+      "first": "word",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u121",
+     "kind": "number",
+     "said": "ninety one",
+     "heard": "one",
+     "score": 0.9971,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u127",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u139",
+     "kind": "number",
+     "said": "twelve fifty",
+     "heard": "$12.52",
+     "score": 0.6313,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u141",
+     "kind": "number",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u145",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u161",
+     "kind": "number",
+     "said": "thirty",
+     "heard": "the",
+     "score": 0.2805,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u166",
+     "kind": "number",
+     "said": "two",
+     "heard": "with",
+     "score": 0.3083,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u186",
+     "kind": "negation",
+     "said": "can",
+     "heard": "can't",
+     "score": 0.8762,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u189",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u189",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u192",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u196",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u197",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "fox",
+     "score": 0.3127,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u200",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.998,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u213",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u215",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9932,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u218",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "Can",
+     "score": 0.9971,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u219",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "gonna",
+     "score": 0.77,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u219",
+     "kind": "number",
+     "said": "fifty",
+     "heard": "52.",
+     "score": 0.7846,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u221",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9893,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u225",
+     "kind": "negation",
+     "said": "cannot",
+     "heard": "can",
+     "score": 0.812,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u231",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u231",
+     "kind": "number",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u238",
+     "kind": "number",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u247",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u251",
+     "kind": "number",
+     "said": "one one",
+     "heard": "one",
+     "score": 1,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u261",
+     "kind": "number",
+     "said": "one two three",
+     "heard": "like, okay.",
+     "score": 0.4933,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u262",
+     "kind": "number",
+     "said": "two",
+     "heard": "three.",
+     "score": 0.6519,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u264",
+     "kind": "number",
+     "said": "five",
+     "heard": "fight.",
+     "score": 0.936,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u265",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u269",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u269",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "busy",
+     "clip": "u276",
+     "kind": "negation",
+     "said": "can",
+     "heard": "come",
+     "score": 0.7446,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u278",
+     "kind": "negation",
+     "said": "can",
+     "heard": "Do",
+     "score": 0.6353,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u279",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "busy",
+     "clip": "u282",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u001",
+     "kind": "time",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u002",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u003",
+     "kind": "time",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u006",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u007",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u008",
+     "kind": "time",
+     "said": "five",
+     "heard": "you",
+     "score": 0.3669,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u010",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u012",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u013",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u015",
+     "kind": "time",
+     "said": "seven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u016",
+     "kind": "time",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u017",
+     "kind": "time",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u019",
+     "kind": "time",
+     "said": "eleven",
+     "heard": "the",
+     "score": 0.3257,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u021",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u022",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u023",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u024",
+     "kind": "time",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u025",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u028",
+     "kind": "time",
+     "said": "two",
+     "heard": "3.",
+     "score": 0.6414,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u029",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u031",
+     "kind": "time",
+     "said": "two",
+     "heard": "I",
+     "score": 0.7822,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u032",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u033",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u035",
+     "kind": "time",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u037",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u039",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u041",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u041",
+     "kind": "time",
+     "said": "six",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u042",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u043",
+     "kind": "number",
+     "said": "twenty two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u043",
+     "kind": "time",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u044",
+     "kind": "time",
+     "said": "six",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u045",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u046",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u048",
+     "kind": "time",
+     "said": "seven",
+     "heard": "that",
+     "score": 0.2952,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u049",
+     "kind": "time",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u050",
+     "kind": "time",
+     "said": "eleven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u051",
+     "kind": "time",
+     "said": "eleven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u054",
+     "kind": "time",
+     "said": "ten",
+     "heard": "had",
+     "score": 0.3909,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u056",
+     "kind": "time",
+     "said": "five",
+     "heard": "Spanish?",
+     "score": 0.6368,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u057",
+     "kind": "time",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u058",
+     "kind": "time",
+     "said": "five",
+     "heard": "1.",
+     "score": 0.5956,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u059",
+     "kind": "time",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "beside",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u060",
+     "kind": "time",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u061",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u063",
+     "kind": "number",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u065",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u066",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u068",
+     "kind": "number",
+     "said": "fifteen",
+     "heard": "fifty",
+     "score": 0.6338,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u068",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u069",
+     "kind": "time",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u073",
+     "kind": "number",
+     "said": "thirty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u074",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u076",
+     "kind": "number",
+     "said": "twenty",
+     "heard": "to",
+     "score": 0.3992,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u079",
+     "kind": "number",
+     "said": "fourteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u079",
+     "kind": "number",
+     "said": "thirteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u080",
+     "kind": "number",
+     "said": "one four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u080",
+     "kind": "number",
+     "said": "seven",
+     "heard": "147.",
+     "score": 0.7333,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u082",
+     "kind": "number",
+     "said": "twenty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u083",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u087",
+     "kind": "number",
+     "said": "eight",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u087",
+     "kind": "number",
+     "said": "nine",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u088",
+     "kind": "number",
+     "said": "seventy three",
+     "heard": "three.",
+     "score": 0.9858,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u090",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u092",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u094",
+     "kind": "negation",
+     "said": "can",
+     "heard": "working",
+     "score": 0.9951,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u095",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u097",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u098",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u101",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u102",
+     "kind": "negation",
+     "said": "can",
+     "heard": "then",
+     "score": 0.9482,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u103",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u106",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u107",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u113",
+     "kind": "negation",
+     "said": "can",
+     "heard": "can't",
+     "score": 0.5562,
+     "caught": {
+      "first": "word",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u114",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u115",
+     "kind": "number",
+     "said": "seven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u117",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u121",
+     "kind": "number",
+     "said": "ninety one",
+     "heard": "one",
+     "score": 0.6328,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u122",
+     "kind": "number",
+     "said": "twenty five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u124",
+     "kind": "number",
+     "said": "two",
+     "heard": "200.",
+     "score": 0.4992,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u126",
+     "kind": "number",
+     "said": "twenty five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u127",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u129",
+     "kind": "number",
+     "said": "two",
+     "heard": "eight",
+     "score": 0.2549,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u134",
+     "kind": "number",
+     "said": "thirty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u139",
+     "kind": "number",
+     "said": "twelve fifty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u141",
+     "kind": "number",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u145",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u146",
+     "kind": "number",
+     "said": "sixty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u147",
+     "kind": "time",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u147",
+     "kind": "time",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u149",
+     "kind": "number",
+     "said": "forty",
+     "heard": "fourteen",
+     "score": 0.5801,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u154",
+     "kind": "number",
+     "said": "twenty five",
+     "heard": "one",
+     "score": 0.3459,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u157",
+     "kind": "number",
+     "said": "twenty five",
+     "heard": "$10.05",
+     "score": 0.6854,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u158",
+     "kind": "number",
+     "said": "three",
+     "heard": "two",
+     "score": 0.9624,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u161",
+     "kind": "number",
+     "said": "thirty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u163",
+     "kind": "number",
+     "said": "thirty eight",
+     "heard": "be",
+     "score": 0.8628,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u163",
+     "kind": "number",
+     "said": "forty",
+     "heard": "be",
+     "score": 0.5664,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u166",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u167",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u171",
+     "kind": "number",
+     "said": "six",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u171",
+     "kind": "number",
+     "said": "seven",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u173",
+     "kind": "time",
+     "said": "nine",
+     "heard": "light",
+     "score": 0.2864,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u174",
+     "kind": "number",
+     "said": "twenty five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u175",
+     "kind": "number",
+     "said": "seventy five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u176",
+     "kind": "number",
+     "said": "fourteen",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u186",
+     "kind": "negation",
+     "said": "can",
+     "heard": "can't",
+     "score": 0.9424,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u187",
+     "kind": "negation",
+     "said": "cannot",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u189",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u189",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u192",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u193",
+     "kind": "negation",
+     "said": "cannot",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u196",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u197",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u199",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u200",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.999,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u205",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "gonna",
+     "score": 0.9404,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u207",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u208",
+     "kind": "negation",
+     "said": "cannot",
+     "heard": "this",
+     "score": 0.5791,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u209",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u213",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "ordered",
+     "score": 0.3518,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u214",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u215",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "can",
+     "score": 0.9731,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u216",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "really",
+     "score": 0.4758,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u217",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u217",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "I'll",
+     "score": 0.5715,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u218",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "Can",
+     "score": 0.9526,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u219",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "Can",
+     "score": 0.8784,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u219",
+     "kind": "number",
+     "said": "fifty",
+     "heard": "really",
+     "score": 0.1595,
+     "caught": {
+      "first": "",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u221",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "wanna",
+     "score": 0.7173,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u223",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u225",
+     "kind": "negation",
+     "said": "cannot",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "beside",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u226",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "Don't",
+     "score": 0.9495,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u227",
+     "kind": "negation",
+     "said": "can't",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u231",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u231",
+     "kind": "number",
+     "said": "twelve",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u235",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u235",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u237",
+     "kind": "number",
+     "said": "forty",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u238",
+     "kind": "number",
+     "said": "ten",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u243",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u247",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u249",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u251",
+     "kind": "number",
+     "said": "one one",
+     "heard": "one",
+     "score": 0.8154,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u253",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u255",
+     "kind": "number",
+     "said": "two",
+     "heard": "a",
+     "score": 0.7339,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "word",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u261",
+     "kind": "number",
+     "said": "one two three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u262",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u262",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u264",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u266",
+     "kind": "number",
+     "said": "eight",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u267",
+     "kind": "number",
+     "said": "four",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u269",
+     "kind": "number",
+     "said": "two",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u269",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 1
+    },
+    {
+     "level": "loud",
+     "clip": "u272",
+     "kind": "number",
+     "said": "five",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u274",
+     "kind": "number",
+     "said": "forty",
+     "heard": "01:00.",
+     "score": 0.613,
+     "caught": {
+      "first": "word",
+      "second": "word",
+      "simple": "word",
+      "two": "word",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u275",
+     "kind": "number",
+     "said": "three",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u276",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u278",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u279",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u281",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "beside",
+      "five": "beside"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u282",
+     "kind": "negation",
+     "said": "can",
+     "heard": "the",
+     "score": 0.5669,
+     "caught": {
+      "first": "",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u283",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "beside",
+      "simple": "beside",
+      "two": "beside",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u284",
+     "kind": "negation",
+     "said": "can",
+     "heard": "to",
+     "score": 0.6777,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u289",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u290",
+     "kind": "negation",
+     "said": "can",
+     "heard": "see.",
+     "score": 0.7607,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "word",
+      "two": "",
+      "five": "word"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u291",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "beside",
+      "second": "line",
+      "simple": "line",
+      "two": "line",
+      "five": "line"
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u292",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    },
+    {
+     "level": "loud",
+     "clip": "u297",
+     "kind": "negation",
+     "said": "can",
+     "heard": "",
+     "score": null,
+     "caught": {
+      "first": "",
+      "second": "",
+      "simple": "",
+      "two": "",
+      "five": ""
+     },
+     "item": 0
+    }
+   ],
+   "lagMs": {
+    "median": -7,
+    "worst": 2159,
+    "updates": 5071
+   },
+   "secondMs": {
+    "model": "whisper-large",
+    "median": 778,
+    "worst": 35626
+   }
   }
  },
  "winner": "two",
@@ -25905,6 +31658,23 @@
    "simple": 5,
    "two": 5,
    "five": 17
+  },
+  "unseen-still": {
+   "clips": 60,
+   "printed": 15,
+   "simple": 15,
+   "two": 12,
+   "five": 17
+  }
+ },
+ "unseen": {
+  "passes": true,
+  "checks": {
+   "catches at least as many as one line": true,
+   "flags at least a fifth fewer right words": true,
+   "marks fewer of all words": true,
+   "has the truth on a button more often": true,
+   "beats the rule before it by 5 points": true
   }
  }
 }

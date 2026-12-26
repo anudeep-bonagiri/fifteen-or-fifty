@@ -169,7 +169,7 @@ function board(name, file, title) {
 
 const results = { sets: {} };
 for (const [name, file, title] of SETS) {
-  if (!existsSync(new URL(`data/heard-${name}.json`, root))) { console.log(`\n${title}: not run yet.`); continue; }
+  if (!existsSync(new URL(`data/second/whisper-large-${name}.json`, root))) { console.log(`\n${title}: not run yet.`); continue; }
   const b = (results.sets[name] = board(name, file, title));
   if (process.argv.includes('--clips')) {
     const clips = json(file).clips;

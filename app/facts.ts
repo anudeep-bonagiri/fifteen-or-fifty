@@ -91,7 +91,7 @@ export function sceneRounds(): Round[] {
 }
 
 // The scoreboard, as scripts/scoreboard.mjs writes it. How a word is counted is at the top of that script.
-export type RuleName = 'first' | 'second' | 'simple' | 'two';
+export type RuleName = 'first' | 'second' | 'simple' | 'two' | 'five';
 export type RuleTally = { caught: number; inPlace: number; besideHole: number; byLine: number; missed: number; offered: number; rightFlagged: number; flags: number; falseFlags: number; flaggedWords: number };
 export type Tally = { clips: number; words: number; items: number; misheard: number; asNumber: number; nothing: number; right: number; rules: Record<RuleName, RuleTally> };
 export type Mishearing = { level: string; clip: string; kind: string; said: string; heard: string; score: number | null; caught: Record<RuleName, string> };
@@ -99,13 +99,19 @@ export type Board = { when: string; model: string; sentences: number; total: Tal
 // The real set, recorded people in recorded rooms, is also counted by first language, and with other second listeners.
 export type OpenModel = 'whisper-large-v3' | 'parakeet-tdt-0.6b-v2' | 'canary-1b-v2';
 export type RealBoard = Board & { by: { firstLanguage: Record<'English' | 'another', Tally> }; total: Tally & { rules: Record<OpenModel, RuleTally> } };
-export type Results = { sets: { first: Board; new: Board; fresh: Board; real: RealBoard }; winner: string };
+// The unseen set, other people in other rooms, decided which rule the page uses. By source: EdAcc, SLURP and AMI.
+export type UnseenBoard = Board & { by: { source: Record<'edacc' | 'slurp' | 'ami', Tally> }; more: Record<string, { caught: number; rightFlagged: number }> };
+type Still = { clips: number; printed: number; simple: number; two: number; five: number };
+export type Results = {
+  sets: { first: Board; new: Board; fresh: Board; real: RealBoard; unseen: UnseenBoard };
+  winner: string; unseen: { passes: boolean }; still: { 'unseen-still': Still };
+};
 export type Facts = { tableWords: number; pairs: { number: number; unit: number; negation: number }; playWords: number; playFlags: number; results: Results };
 export function facts(): Facts {
   const entries = Object.values(SOUNDALIKE);
   const results = JSON.parse(read('data/results.json')) as Results; // written by `npm run scoreboard`
   // The page lists misheard words of the fresh set only. The other lists stay out of what a phone has to load.
-  for (const set of [results.sets.first, results.sets.new, results.sets.real]) set.mishearings = [];
+  for (const [name, set] of Object.entries(results.sets)) if (name !== 'fresh') set.mishearings = [];
   const pairs = (group: string) => entries.filter((e) => e.group === group).reduce((n, e) => n + e.partners.length, 0) / 2;
   const raw = read('data/talk/earnest.txt');
   const words = toWords(raw.slice(raw.indexOf('*** START'), raw.indexOf('*** END')));
