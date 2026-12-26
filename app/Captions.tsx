@@ -30,7 +30,7 @@ function Card({ line, flag, mode, repeat, onSay, onAgain, onClose }: CardProps) 
   const [typed, setTyped] = useState('');
   const box = useRef<HTMLDialogElement>(null);
   const missing = flag.kind === 'missing' || flag.kind === 'gap'; // only the second listener heard it
-  const printed = missing ? flag.options[0] : bare(printedAt(line, flag));
+  const printed = flag.kind === 'gap' ? `"${flag.options[0]}"` : missing ? flag.options[0] : bare(printedAt(line, flag));
   const sign = /^[$£€]/.exec(printed)?.[0] ?? '';
   const answered = line.said[keyOf(flag)] !== undefined;
 

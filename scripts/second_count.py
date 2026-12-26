@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Counts the real set a second time, another way, to check scripts/scoreboard.mjs. It shares no counting code with it.
+"""Counts the sets of real people a second time, another way, to check scripts/scoreboard.mjs. It shares no counting code with it.
 The scoreboard turns number words into digits. This turns every digit into the words a person would say ("05:30" is "five
 thirty", "10AM" is "ten am", "1985" is "nineteen eighty five"), then lines the two texts up word by word with plain edit distance.
 An item is right when every word of it stands in the caption, in its place. The flags come from the rules themselves, through node.
-Run: python3 -I scripts/second_count.py        Prints the totals, every item the two counts see differently, and how far the
-     totals move when the 260 clips are drawn again by chance (2,000 times)."""
-import json, os, random, re, subprocess
+Run: python3 -I scripts/second_count.py          (the real set, plan 4)
+     python3 -I scripts/second_count.py unseen   (the unseen set, plan 5)       Prints the totals, every item the two counts see differently, and how far the
+     totals move when the lines are drawn again by chance (2,000 times)."""
+import json, os, random, re, subprocess, sys
 from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -119,16 +120,38 @@ const at = (m) => new Map(j(`data/second/${m}-real.json`).clips.map((c) => [c.le
 const second = Object.fromEntries(MODELS.map((m) => [m, at(m)]));
 console.log(JSON.stringify(first.map((c) => ({ simple: tag(c.words), ...Object.fromEntries(MODELS.map((m) => [m, doubt(c.words, second[m].get(c.level + ' ' + c.clip))])) }))));
 '''
+# The unseen set goes through the page's own code, piece by piece. Later answers replace earlier ones, as on the page.
+PAGE = '''
+import { readFileSync } from 'node:fs';
+import { doubtMarks } from './lib/agree.ts';
+import { askMarks } from './lib/ask.ts';
+import { replay } from './lib/lines.ts';
+import { tag } from './lib/risk.ts';
+const j = (p) => JSON.parse(readFileSync(p, 'utf8')).clips;
+const again = new Map(j('data/second/whisper-large-unseen.json').map((c) => [c.level + ' ' + c.clip, c.pieces]));
+const page = (c, judge, lost) => {
+  let at = 0, start = 0;
+  const got = c.pieces.map((p) => ({ words: c.words.slice(at, (at += p.words)), lost: lost && !p.words && p.drafts > 0 }));
+  return replay(got, again.get(c.level + ' ' + c.clip), judge).lines.flatMap((l) => {
+    const out = l.marks.filter((m) => m.ask).map((m) => ({ ...m, index: m.index + start }));
+    start += l.words.length;
+    return out;
+  });
+};
+console.log(JSON.stringify(j('data/heard-unseen.json').map((c) => ({ simple: tag(c.words), two: page(c, doubtMarks, false), five: page(c, askMarks, true) }))));
+'''
 MODELS = ['whisper-large', 'whisper-large-v3', 'parakeet-tdt-0.6b-v2', 'canary-1b-v2']
 
 
 def main():
-    clips = {c['id']: c for c in load('clips/sentences-real.json')['clips']}
-    heard = load('data/heard-real.json')['clips']
-    code = f'const MODELS = {json.dumps(MODELS)};' + FLAGS
+    name = sys.argv[1] if len(sys.argv) > 1 else 'real'
+    # which: the rule whose items are compared with the scoreboard one by one. key: its name there
+    which, key, rules, against = ('five', 'five', ['simple', 'two', 'five'], 'simple') if name == 'unseen' else ('whisper-large', 'two', ['simple'] + MODELS, None)
+    clips = {c['id']: c for c in load(f'clips/sentences-{name}.json')['clips']}
+    heard = load(f'data/heard-{name}.json')['clips']
+    code = PAGE if name == 'unseen' else f'const MODELS = {json.dumps(MODELS)};' + FLAGS
     flags = json.loads(subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-    first = {(m['level'], m['clip'], m['item']): m for m in load('data/results.json')['sets']['real']['mishearings']}
-    rules = ['simple'] + MODELS
+    first = {(m['level'], m['clip'], m['item']): m for m in load('data/results.json')['sets'][name]['mishearings']}
     count = {r: Counter() for r in rules}
     per_clip, differ = {}, []
     for c, f in zip(heard, flags):
@@ -137,11 +160,11 @@ def main():
                 kind = ('right' if right else 'wrong') + (' flagged' if hit else '')
                 for t in (count[r], count.setdefault((r, c['level']), Counter()), per_clip.setdefault((r, c['clip']), Counter())):
                     t[kind] += 1
-                if r == 'whisper-large':
+                if r == which:
                     m = first.get((c['level'], c['clip'], n))
-                    if right != (m is None) or (m and hit != bool(m['caught']['two'])):
+                    if right != (m is None) or (m and hit != bool(m['caught'][key])):
                         differ.append(f"{c['level']} {c['clip']} \"{clips[c['clip']]['items'][n]['words']}\": here {kind} ({what or 'nothing'}), "
-                                      f"scoreboard {'right' if m is None else 'wrong' + (' flagged' if m['caught']['two'] else '') + ' (' + (m['heard'] or 'nothing') + ')'}"
+                                      f"scoreboard {'right' if m is None else 'wrong' + (' flagged' if m['caught'][key] else '') + ' (' + (m['heard'] or 'nothing') + ')'}"
                                       f"\n      said:    {clips[c['clip']]['text']}\n      printed: {' '.join(w['text'] for w in c['words'])}")
     show = lambda t: f"misheard {t['wrong'] + t['wrong flagged']}, flagged {t['wrong flagged']}. right {t['right'] + t['right flagged']}, flagged too {t['right flagged']}"
     for r, t in count.items():
@@ -159,10 +182,10 @@ def main():
                 for kind, n in per_clip[(r, i)].items():
                     total[r][kind] += k * n
         for r in lead:
-            lead[r].append(net(total[r]) - net(total['simple' if r == 'whisper-large' else 'whisper-large']))
+            lead[r].append(net(total[r]) - net(total[against or ('simple' if r == 'whisper-large' else 'whisper-large')]))
     for r, v in lead.items():
         v.sort()
-        print(f"{r}: caught less false alarms is {net(count[r]):.1f}. Lead over {'the one-line rule' if r == 'whisper-large' else 'the page pair'}: {v[50]:.1f} to {v[1949]:.1f} in 95 of 100 draws")
+        print(f"{r}: caught less false alarms is {net(count[r]):.1f}. Lead over {'the one-line rule' if against or r == 'whisper-large' else 'the page pair'}: {v[50]:.1f} to {v[1949]:.1f} in 95 of 100 draws")
 
 
 main()

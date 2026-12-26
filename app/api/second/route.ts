@@ -1,4 +1,5 @@
-// The second listener. The page sends one finished piece of sound, as a WAV, and gets back what Whisper large heard in it.
+// The second listener. The page sends one finished piece of sound with the one before it, as a WAV, and gets back what
+// Whisper large heard in it.
 // The key stays here, and nothing is kept.
 import { makeLimiter, overLimit } from '../../../lib/limit';
 

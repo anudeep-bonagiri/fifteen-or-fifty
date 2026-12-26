@@ -38,7 +38,7 @@ await page.route('**/api/second', async (r) => {
   const next = again.shift();
   if (!next) return r.fulfill({ status: 504, json: {} });
   await new Promise((done) => setTimeout(done, next.wait));
-  return r.fulfill({ json: { words: next.text.split(' ').map((text, i) => ({ text, start: 0.3 + i * 0.3, end: 0.5 + i * 0.3 })) } });
+  return r.fulfill({ json: { words: next.text.split(' ').filter(Boolean).map((text, i) => ({ text, start: 0.3 + i * 0.3, end: 0.5 + i * 0.3 })) } });
 });
 await page.addInitScript(() => {
   navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream;
@@ -56,6 +56,8 @@ await page.addInitScript(() => {
     type: 'Results', start, duration: text.split(' ').length / 2, is_final: final,
     channel: { alternatives: [{ words: text.split(' ').map((t, i) => ({ word: t, punctuated_word: t.split('=')[0], confidence: Number(t.split('=')[1] ?? 0.99), start: start + i / 2, end: start + i / 2 + 0.5 })) }] },
   }) });
+  // drop(2) ends the piece that starts at 2 s with no words left in it.
+  window.drop = (start) => window.__ws.onmessage({ data: JSON.stringify({ type: 'Results', start, duration: 1, is_final: true, channel: { alternatives: [{ words: [] }] } }) });
 });
 await page.clock.install();
 await page.goto(site, { waitUntil: 'networkidle' });
@@ -167,7 +169,39 @@ check((await lines()).pop().startsWith('The class is 80 ✓'), 'and it lands in 
 await say(33, 'Go to gate 13=0.7 now.');
 check((await page.locator('#mic .flag').last().innerText()) === '13 / 30?' && (await page.locator('#mic').innerText()).includes('The second listener is not answering'), 'with no second answer the score decides, and the page says so');
 
-// 8. Five minutes, going on, and starting again.
+// 8. The other signals: a longer second reading, silence, words that vanish, and more words than the caption has.
+again.push({ text: 'The bus leaves at 9', wait: 0 });
+await say(40, 'The bus leaves at 5AM');
+const timed = await page.locator('#mic .flag').last().innerText();
+again.push({ text: 'The bus leaves at 5 a.m. from gate 13.', wait: 0 });
+await say(42.5, 'from gate 13.');
+check(timed === '5AM / 9?' && (await lines()).pop() === 'The bus leaves at 5AM from gate 13.' && (await page.locator('#mic [data-line]').last().locator('.flag').count()) === 0, 'a word stops being amber when Whisper hears it with the next words and agrees');
+again.push({ text: '', wait: 0 });
+await say(50, 'Set the alarm.');
+check((await page.locator('#mic .flag').last().innerText()) === 'Too noisy. Say it again?', 'when Whisper hears no words at all, the line is asked for again');
+again.push({ text: 'You can park right here', wait: 0 });
+await say(54, 'You can park', true);
+check((await page.locator('#mic .flag').last().innerText()) === '+ more?', 'when Whisper heard more, the page says so and does not print it');
+await tap(page.locator('#mic .flag').last());
+await shot('more');
+check((await card.innerText()).includes('Did you say "right here" there?'), 'the card asks about it');
+await tap(button('I said nothing there'));
+await say(60, 'It is in room', false);
+await page.evaluate(() => window.drop(60));
+await page.waitForTimeout(200);
+await page.evaluate(() => window.drop(61));
+check((await page.locator('#mic .flag').last().innerText()) === 'Lost words. Say it again?' && (await page.locator('#mic .flag[data-kind="lost"]').count()) === 1, 'words that were shown and then dropped leave one mark');
+await shot('lost');
+await tap(page.locator('#mic .flag').last());
+check((await card.innerText()).includes('Some words were lost. Please say that again.'), 'the card asks for them again');
+await shot('lost-card');
+again.push({ text: 'It is in room 12.', wait: 0 });
+await say(64, 'It is in room 12.');
+await tap(button('Done'));
+now = await lines();
+check(now[now.length - 1] === 'It is in room 12.' && now[now.length - 2] === 'said again below', `the repeat is on a new line: ${JSON.stringify(now.slice(-2))}`);
+
+// 9. Five minutes, going on, and starting again.
 await page.clock.fastForward(275 * 1000);
 await page.waitForTimeout(400);
 await tap(button('Keep listening'));
