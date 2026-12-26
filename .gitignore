@@ -33,3 +33,6 @@ next-env.d.ts
 docs/inspo/
 docs/style.json
 DESIGN.md
+clips/out-still/
+clips/out-unseen/
+clips/out-unseen-still/

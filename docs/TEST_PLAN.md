@@ -2,6 +2,62 @@
 
 Every plan was committed before the runs it talks about. The git log shows the order. The counting is explained at the top of [scripts/scoreboard.mjs](../scripts/scoreboard.mjs).
 
+## Plan 5, 2026-12-26: four signals together, on people no rule here has seen
+
+Plan 4 ended badly. One line of code, "ask about any word under 0.85", caught 241 of 345 misheard words and my two-listener rule caught 193. So: a fifth rule that uses both, made with the clips of plans 1 to 4, and then tested once on new people in new rooms.
+
+### Part 1. What the old clips showed
+
+These clips are spent. Everything here is practice, not proof.
+- **The two rules fail in different ways.** In 89 of the 134 false alarms of the one-line rule Whisper had heard the same word, so there was no reason to ask. And of the 101 of the two-listener rule, 35 were a spelling: "5AM" against "5 a.m.".
+- **Whisper silent is a signal.** In 86 of the 780 clips nova-3 printed words and Whisper heard none. The caption was mostly wrong there. The old rule fell back to the score.
+- **Words that vanish are a signal.** In 38 clips nova-3 printed nothing in the end. In 26 of those it had shown words while listening, and then dropped them. No rule said so.
+- **Short pieces hurt.** Plan 4 gave Whisper the whole clip. The page gives it one finished piece at a time, about 3 seconds. I sent the 780 clips again the way the page does it, and Whisper got worse: the truth was on a button 27 times and not 46.
+
+### The rule, frozen in lib/ask.ts
+
+1. A number, a clock time, a unit, or can / can't: ask when Whisper did not hear the same. Spellings of the same time, age or date are the same.
+2. Any other word: ask when Whisper did not hear it and nova-3 scored it under 0.8.
+3. The caption has nothing where Whisper heard a number, a unit or a can't, or two or more other words: ask there.
+4. Whisper heard no words at all: ask for that whole piece again.
+5. nova-3 showed words while listening and then dropped every one of them: say that words were lost.
+
+The noisy line flag stays. And Whisper now hears each piece together with the one before it, so it has more to go on. Every sound is sent to it at most twice.
+
+| The 780 clips of plan 4, sent the way the page does it. **Used to make the rule** | Misheard, flagged | Heard right, flagged too | All words marked | Truth on a button |
+|---|---|---|---|---|
+| One line, under 0.85 | 241 of 345 | 134 of 576 | 38% | 12 |
+| Two listeners, the rule before | 188 of 345 | 110 of 576 | 16% | 41 |
+| Four signals | 267 of 345 | 87 of 576 | 24% | 40 |
+
+Known before the test: point 5 also fires on people talking in the background. In 60 clips of a room with nobody speaking to the mic it asked in 12 clips where nothing was printed.
+
+### Part 2. The test, once
+
+**The people.** 300 lines, picked by the rule at the top of [scripts/unseen_clips.py](../scripts/unseen_clips.py) with a fixed seed, and not by hand. Nobody in them is in an earlier set.
+- 60 from SLURP, all with a clock time, from speakers that were not in plan 4. SLURP's own list says who spoke.
+- Up to 60 from EdAcc, only from the 37 speakers that were not in plan 4.
+- The rest, 180 or more, from the AMI Meeting Corpus (CC BY 4.0), which I had not used before: people in real meetings, each with a headset mic.
+
+**The rooms.** Four DEMAND recordings I had not used: a cafe terrace, a town square, a metro and a bus. The same three levels, -10, -3 and +3 dB. That makes 900 clips.
+
+**Who listens.** nova-3 over the live socket and Whisper large, each clip once, cut into pieces as the page does it. The scoreboard then runs the page's own code over the answers (replay in lib/lines.ts).
+
+**What is compared,** on the same captions: the one-line rule, the two-listener rule on the page now, and the new rule. The two-listener rule gets the same longer windows for Whisper, which it does not have on the page today, so it is not held back.
+
+**It passes only if all five hold:**
+1. It catches at least as many misheard words as the one-line rule.
+2. It flags at least a fifth fewer of the words heard right than the one-line rule.
+3. It marks fewer of all words than the one-line rule.
+4. What was really said is on a button more often than with the one-line rule.
+5. Caught less false alarms is at least 5 points above the two-listener rule.
+
+If it passes, the page uses it. If not, the page keeps the rule it has, and says so. Nothing is changed after the run, and there is no second run.
+
+**Reported whatever they say:** each noise level and each source; the count without point 5; the one-line rule with point 5 added, to see how much of the gain is that; answers from Whisper that took over 6 seconds; how often each rule asks when nobody is speaking, on 60 new clips of the four new rooms; and a second count by a script that shares no counting code.
+
+**Budget:** under 1.60 dollars for this test.
+
 ## Plan 4, 2026-12-25: does it hold up on real people in real noise?
 
 Every number so far comes from computer voices over made-up noise. This plan uses recorded people and recorded rooms. The rule in lib/agree.ts does not change, before or after.

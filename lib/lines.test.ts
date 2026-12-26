@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { doubt } from './agree.ts';
-import { answer, around, BLANK, check, freeze, fromWords, hear, keyOf, lastEnd, nothing, saidAgain, settle, type Heard } from './lines.ts';
+import { ask } from './ask.ts';
+import { answer, around, BLANK, check, freeze, fromWords, hear, keyOf, lastEnd, lose, nothing, replay, saidAgain, settle, type Heard } from './lines.ts';
 import { tag, toWords, type Word } from './risk.ts';
 
 // piece(2, 'at 15=0.7 now') is a finished piece that starts at 2 s, half a second a word. No "=" means it scored 0.99.
@@ -120,13 +120,60 @@ test('a late second answer cannot touch a line that was answered, and still mark
   assert.deepEqual(h.lines[0].marks.filter((m) => m.ask).map(keyOf), ['1', '3']);
 });
 
+test('a second answer over the same sound replaces the marks, adds none twice, and leaves an answered line alone', () => {
+  const [a, b] = [piece(0, 'the bus leaves at 5AM'), piece(2.5, 'from gate 13 today')];
+  let h = check(hear(nothing, a), a.words, words('the bus leaves at 9'));
+  assert.deepEqual(h.lines[0].marks.filter((m) => m.ask).map((m) => m.options), [['5AM', '9']]);
+  h = hear(h, b);
+  const both = [...a.words, ...b.words];
+  const heard = words('the bus leaves at 5 a.m. from gate 30 today');
+  const newer = check(h, both, heard); // with more sound around it, the time was the same after all
+  assert.deepEqual(newer.lines[0].marks.filter((m) => m.ask).map(keyOf), ['7']);
+  assert.deepEqual(check(newer, both, heard), newer);
+  const asked = check(answer(h, 1, '4', '6'), both, heard);
+  assert.deepEqual(asked.lines[0].marks.filter((m) => m.ask).map(keyOf), ['4', '7']);
+  assert.deepEqual(asked.lines[0].said, { 4: '6' });
+});
+
+test('an answer that comes in after a newer one leaves the words of the newer one alone', () => {
+  const [a, b] = [piece(0, 'gate 13 now'), piece(1.5, 'room 15 then')];
+  const both = [...a.words, ...b.words];
+  let h = hear(hear(nothing, a), b);
+  h = check(h, b.words, words('room 15 then')); // the newer one covered b alone
+  h = check(h, both, words('gate 30 now room 50 then'), a.words.length);
+  assert.deepEqual(h.lines[0].marks.filter((m) => m.ask).map(keyOf), ['1']);
+});
+
+test('words that were shown and dropped leave one mark, however often in a row', () => {
+  let h = lose(lose(nothing));
+  assert.deepEqual(h.lines.map((l) => [l.words.length, l.marks.map((m) => m.kind)]), [[0, ['lost']]]);
+  h = hear(h, piece(3, 'the bus leaves'));
+  assert.deepEqual(shown(h), ['', 'the bus leaves']);
+  h = lose(lose(h)); // in the middle of a line it stands in the line
+  h = hear(h, piece(6, 'from gate 13'));
+  assert.deepEqual(shown(h), ['', 'the bus leaves from gate 13']);
+  assert.deepEqual(h.lines[1].marks.map((m) => [m.kind, m.index]), [['lost', 3]]);
+  h = check(h, h.lines[1].words, words('the bus leaves from gate 13')); // the second listener cannot take it away
+  assert.deepEqual(h.lines[1].marks.filter((m) => m.ask).map((m) => [m.kind, m.index]), [['lost', 3]]);
+  h = answer(h, 2, '+3', 'at nine');
+  assert.deepEqual(h.lines[1].said, { '+3': 'at nine' });
+  assert.equal(lose(h).lines.length, 3); // an answered line is closed, so the next loss gets its own place
+});
+
+test('a recording is replayed the way the page takes it in', () => {
+  const [a, b] = [piece(0, 'the bus leaves at 5AM'), piece(5, 'from gate 13')];
+  const h = replay([{ words: a.words, lost: false }, { words: [], lost: true }, { words: b.words, lost: false }],
+    [{ from: 0, words: words('the bus leaves at 9') }, { from: 0, words: words('the bus leaves at 5 a.m. from gate 30') }]);
+  assert.deepEqual(h.lines[0].marks.filter((m) => m.ask).map((m) => [m.kind, m.index]), [['lost', 5], ['number', 7]]);
+});
+
 test('cutting the captions into lines changes no flag on any saved clip', () => {
   for (const f of ['first', 'new', 'fresh', 'real']) {
     const load = (path: string) => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8')).clips as { level: string; clip: string; words: Word[] }[];
     const again = load(`second/whisper-large-${f}.json`);
     for (const c of load(`heard-${f}.json`)) {
       const second = again.find((x) => x.level === c.level && x.clip === c.clip)!.words;
-      for (const [heard, want] of [[second, doubt(c.words, second)], [null, tag(c.words)]] as const) {
+      for (const [heard, want] of [[second, ask(c.words, second)], [null, tag(c.words)]] as const) {
         let at = 0;
         const byLine = fromWords(c.words, heard).lines.flatMap((l) => {
           const got = l.marks.filter((m) => m.ask).map((m) => m.index + at);

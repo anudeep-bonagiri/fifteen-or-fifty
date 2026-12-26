@@ -1,0 +1,22 @@
+{"note": "Nobody speaks to the mic in these. Real background sound from DEMAND, CC BY 4.0, https://zenodo.org/records/1227121. \"from\" is the second the piece starts at.", "seed": 2027, "levels": {"quiet": -10, "busy": -3, "loud": 3}, "clips": [
+{"id": "n01", "voice": "nobody", "noise": "cafeteria", "from": 30.33, "text": "", "items": []},
+{"id": "n02", "voice": "nobody", "noise": "restaurant", "from": 129.93, "text": "", "items": []},
+{"id": "n03", "voice": "nobody", "noise": "station", "from": 3.8, "text": "", "items": []},
+{"id": "n04", "voice": "nobody", "noise": "street", "from": 90.29, "text": "", "items": []},
+{"id": "n05", "voice": "nobody", "noise": "cafeteria", "from": 113.7, "text": "", "items": []},
+{"id": "n06", "voice": "nobody", "noise": "restaurant", "from": 253.22, "text": "", "items": []},
+{"id": "n07", "voice": "nobody", "noise": "station", "from": 51.38, "text": "", "items": []},
+{"id": "n08", "voice": "nobody", "noise": "street", "from": 50.42, "text": "", "items": []},
+{"id": "n09", "voice": "nobody", "noise": "cafeteria", "from": 166.69, "text": "", "items": []},
+{"id": "n10", "voice": "nobody", "noise": "restaurant", "from": 77.47, "text": "", "items": []},
+{"id": "n11", "voice": "nobody", "noise": "station", "from": 192.3, "text": "", "items": []},
+{"id": "n12", "voice": "nobody", "noise": "street", "from": 21.45, "text": "", "items": []},
+{"id": "n13", "voice": "nobody", "noise": "cafeteria", "from": 184.86, "text": "", "items": []},
+{"id": "n14", "voice": "nobody", "noise": "restaurant", "from": 84.61, "text": "", "items": []},
+{"id": "n15", "voice": "nobody", "noise": "station", "from": 71.32, "text": "", "items": []},
+{"id": "n16", "voice": "nobody", "noise": "street", "from": 210.36, "text": "", "items": []},
+{"id": "n17", "voice": "nobody", "noise": "cafeteria", "from": 262.12, "text": "", "items": []},
+{"id": "n18", "voice": "nobody", "noise": "restaurant", "from": 240.08, "text": "", "items": []},
+{"id": "n19", "voice": "nobody", "noise": "station", "from": 119.08, "text": "", "items": []},
+{"id": "n20", "voice": "nobody", "noise": "street", "from": 63.98, "text": "", "items": []}
+]}

@@ -61,11 +61,11 @@ export function sideBySide(first: Word[], second: Word[]): Pair[] {
   return out;
 }
 
-const risky = (x: Token | null) => x !== null && (x.number || unitOf(x.tok) !== null || x.tok === 'can' || x.tok === "can't");
+export const risky = (x: Token | null) => x !== null && (x.number || unitOf(x.tok) !== null || x.tok === 'can' || x.tok === "can't");
 // is / isn't, and the like: one word apart in sound and the opposite in meaning
-const opposite = (x: string, y: string) => SOUNDALIKE[x]?.group === 'negation' && SOUNDALIKE[x].partners.some((p) => p.word === y);
-const bare = (words: Word[]) => words.map((w) => w.text).join(' ').replace(/[.,?!;:]+$/, '');
-const asTime = (s: string) => (/^(1[0-2]|[1-9])[0-5]\d$/.test(s) ? `${s.slice(0, -2)}:${s.slice(-2)}` : s);
+export const opposite = (x: string, y: string) => SOUNDALIKE[x]?.group === 'negation' && SOUNDALIKE[x].partners.some((p) => p.word === y);
+export const bare = (words: Word[]) => words.map((w) => w.text).join(' ').replace(/[.,?!;:]+$/, '');
+export const asTime = (s: string) => (/^(1[0-2]|[1-9])[0-5]\d$/.test(s) ? `${s.slice(0, -2)}:${s.slice(-2)}` : s);
 
 // The amber flags, from both readings.
 export function doubt(first: Word[], heard: Word[]): Flag[] {

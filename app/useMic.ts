@@ -1,10 +1,12 @@
 'use client';
 // Live captions from the visitor's mic. The sound goes from the browser straight to Deepgram's listen socket,
 // opened with a short-lived token from /api/token (the same call that passed in spike/spike.mjs).
-// Each finished piece of sound also goes to a second listener, through /api/second. The words never wait for it.
+// Each finished piece of sound also goes to a second listener, through /api/second, with the piece before it. The words
+// never wait for it.
 // Nothing is stored: the lines and answers live in this page's memory and go when it closes.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { answer, check, freeze, hear, lastEnd, nothing, saidAgain, settle, settledTo, type Heard } from '../lib/lines.ts';
+import { windowFrom } from '../lib/ask.ts';
+import { answer, check, freeze, hear, lastEnd, lose, nothing, saidAgain, settle, settledTo, type Heard } from '../lib/lines.ts';
 import type { Word } from '../lib/risk.ts';
 import { PAD, Tape } from '../lib/wav.ts';
 
@@ -33,15 +35,15 @@ class Pcm extends AudioWorkletProcessor {
 registerProcessor('pcm', Pcm);`;
 
 type Session = { stream?: MediaStream; ctx?: AudioContext; ws?: WebSocket; timers: number[] };
-// What the second listener heard in one piece, or null when it did not answer. Words in the padding belong to the
-// pieces on either side.
-async function hearAgain(tape: Tape, start: number, seconds: number): Promise<Word[] | null> {
-  const { wav, from } = tape.cut(start - PAD, start + seconds + PAD);
+// What the second listener heard between two moments, or null when it did not answer. Words in the padding belong to the
+// sound on either side.
+async function hearAgain(tape: Tape, start: number, end: number): Promise<Word[] | null> {
+  const { wav, from } = tape.cut(start - PAD, end + PAD);
   try {
     const res = await fetch('/api/second', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav, signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     const { words } = (await res.json()) as { words: { text: string; start: number; end: number }[] };
-    return words.filter((w) => { const at = from + (w.start + w.end) / 2; return at >= start && at <= start + seconds; });
+    return words.filter((w) => { const at = from + (w.start + w.end) / 2; return at >= start && at <= end; });
   } catch {
     return null;
   }
@@ -111,6 +113,9 @@ export function useMic() {
     setState('connecting');
 
     const tape = new Tape(s.ctx.sampleRate);
+    const pieces: { start: number; seconds: number; words: Word[] }[] = []; // the finished ones that have words
+    const answered: number[] = []; // for each piece the second listener has answered on: the first piece it heard then
+    let drafted = false; // words were shown since the last finished piece
     const send = (sound: ArrayBuffer) => { s.ws?.send(sound); tape.add(new Int16Array(sound)); };
     // Sound heard while the socket is still opening is held for a few seconds, so the first words are not lost.
     const held: ArrayBuffer[] = [];
@@ -172,14 +177,26 @@ export function useMic() {
       if (msg.is_final) {
         if (got.length) {
           setHeard((h) => hear(h, { start: base + (msg.start ?? 0), words: got }));
-          // The words are on the page. Their marks come when the second listener has answered.
-          void hearAgain(tape, msg.start ?? 0, msg.duration ?? 0).then((again) => {
+          // The words are on the page. Their marks come when the second listener has answered. It hears this piece together
+          // with the one before it, so the marks on that one can still change.
+          const k = pieces.push({ start: msg.start ?? 0, seconds: msg.duration ?? 0, words: got }) - 1;
+          const from = windowFrom(pieces, k);
+          const both = pieces.slice(from, k + 1).flatMap((p) => p.words);
+          void hearAgain(tape, pieces[from].start, pieces[k].start + pieces[k].seconds).then((again) => {
             setSecond(again !== null);
-            setHeard((h) => check(h, got, again));
+            // An answer that comes in after a newer one only counts for the words the newer one did not cover.
+            const late = answered[k + 1] === k;
+            if (again) answered[k] = from;
+            if (again) setHeard((h) => check(h, both, again, late ? both.length - got.length : both.length));
+            else if (!late) setHeard((h) => check(h, got, null));
           });
-        }
+        } else if (drafted) setHeard(lose);
+        drafted = false;
         setInterim([]);
-      } else setInterim(got.filter((w) => (w.end ?? 0) > settledTo(now.current)));
+      } else {
+        if (got.length) drafted = true;
+        setInterim(got.filter((w) => (w.end ?? 0) > settledTo(now.current)));
+      }
     };
     ws.onerror = () => mine() && stop('closed');
     ws.onclose = () => mine() && stop('closed');

@@ -1,0 +1,22 @@
+{"note": "Nobody speaks to the mic in these. Real background sound from DEMAND, CC BY 4.0, https://zenodo.org/records/1227121. \"from\" is the second the piece starts at.", "seed": 2028, "levels": {"quiet": -10, "busy": -3, "loud": 3}, "clips": [
+{"id": "n01", "voice": "nobody", "noise": "cafe terrace", "from": 99.43, "text": "", "items": []},
+{"id": "n02", "voice": "nobody", "noise": "town square", "from": 50.05, "text": "", "items": []},
+{"id": "n03", "voice": "nobody", "noise": "bus", "from": 7.78, "text": "", "items": []},
+{"id": "n04", "voice": "nobody", "noise": "metro", "from": 101.44, "text": "", "items": []},
+{"id": "n05", "voice": "nobody", "noise": "cafe terrace", "from": 269.48, "text": "", "items": []},
+{"id": "n06", "voice": "nobody", "noise": "town square", "from": 183.82, "text": "", "items": []},
+{"id": "n07", "voice": "nobody", "noise": "bus", "from": 52.56, "text": "", "items": []},
+{"id": "n08", "voice": "nobody", "noise": "metro", "from": 174.37, "text": "", "items": []},
+{"id": "n09", "voice": "nobody", "noise": "cafe terrace", "from": 99.57, "text": "", "items": []},
+{"id": "n10", "voice": "nobody", "noise": "town square", "from": 0.16, "text": "", "items": []},
+{"id": "n11", "voice": "nobody", "noise": "bus", "from": 254.39, "text": "", "items": []},
+{"id": "n12", "voice": "nobody", "noise": "metro", "from": 171.44, "text": "", "items": []},
+{"id": "n13", "voice": "nobody", "noise": "cafe terrace", "from": 154.88, "text": "", "items": []},
+{"id": "n14", "voice": "nobody", "noise": "town square", "from": 229.5, "text": "", "items": []},
+{"id": "n15", "voice": "nobody", "noise": "bus", "from": 269.75, "text": "", "items": []},
+{"id": "n16", "voice": "nobody", "noise": "metro", "from": 3.89, "text": "", "items": []},
+{"id": "n17", "voice": "nobody", "noise": "cafe terrace", "from": 84.26, "text": "", "items": []},
+{"id": "n18", "voice": "nobody", "noise": "town square", "from": 163.0, "text": "", "items": []},
+{"id": "n19", "voice": "nobody", "noise": "bus", "from": 82.5, "text": "", "items": []},
+{"id": "n20", "voice": "nobody", "noise": "metro", "from": 269.6, "text": "", "items": []}
+]}

@@ -5,8 +5,9 @@
 // heard later starts a new line. So an answer can never cover words it was not about, and never comes loose.
 //
 // Words are shown the moment they are heard, with no marks. The marks come with check(), when the second listener has
-// answered for that piece of sound, or when it has failed to. They never move or remove a word.
-import { doubtMarks } from './agree.ts';
+// answered for that piece of sound, or when it has failed to. They never move or remove a word. A mark can still change
+// once, when the second listener hears the same sound again together with what came next, but not on a frozen line.
+import { askMarks, lost } from './ask.ts';
 import { marks, type Flag, type Word } from './risk.ts';
 
 export type Line = {
@@ -57,17 +58,36 @@ export function hear(h: Heard, piece: Piece): Heard {
       const words = l.words.filter((w) => middle(w) < from);
       return words.length === l.words.length ? l : { ...l, words, marks: l.marks.filter((m) => m.index + m.span <= words.length), open: !ENDS.test(words[words.length - 1]?.text ?? '') };
     })
-    .filter((l) => l.words.length > 0);
+    .filter((l) => l.words.length > 0 || l.marks.some((m) => m.kind === 'lost'));
   return add({ lines: kept, next: h.next }, fresh);
+}
+
+// The first listener showed words while it was listening and then dropped every one of them. The place gets one mark,
+// however often that happens in a row.
+export function lose(h: Heard): Heard {
+  const last = h.lines[h.lines.length - 1];
+  if (!last || !last.open || last.frozen) {
+    if (last && !last.frozen && !last.words.length) return h;
+    return { lines: [...h.lines, { id: h.next, words: [], marks: [lost(0)], said: {}, frozen: false, open: false, again: false }], next: h.next + 1 };
+  }
+  const mark = lost(last.words.length);
+  return last.marks.some((m) => keyOf(m) === keyOf(mark)) ? h : change(h, last.id, (l) => ({ ...l, marks: [...l.marks, mark] }));
 }
 
 // The marks for words that are already on the page. second: what the second listener heard in the same sound,
 // or null when there is no second listener, and then the one-line rule in lib/risk.ts decides.
-export function check(h: Heard, words: Word[], second: Word[] | null): Heard {
-  const found = second ? doubtMarks(words, second) : marks(words);
+// upTo: how many of the words get marks. The ones after that were already judged by a newer answer.
+// judge: the rule. The scoreboard puts an older one here, to compare.
+export type Judge = (first: Word[], second: Word[]) => Flag[];
+export function check(h: Heard, words: Word[], second: Word[] | null, upTo = words.length, judge: Judge = askMarks): Heard {
+  const found = (second ? judge(words, second) : marks(words)).filter((m) => m.index < upTo || upTo === words.length);
+  const judged = new Set(words.slice(0, upTo));
   return {
     ...h,
     lines: h.lines.map((l) => {
+      // On a line nobody was asked about, older marks on these words make way.
+      const under = (m: Flag) => (m.span ? l.words.slice(m.index, m.index + m.span) : [l.words[Math.min(m.index, l.words.length - 1)]]);
+      const old = l.frozen ? l.marks : l.marks.filter((m) => m.kind === 'lost' || !under(m).every((w) => judged.has(w)));
       const extra: Flag[] = [];
       for (const m of found) {
         // The word it stands on, or stands before. After the last word it hangs on to that one.
@@ -75,16 +95,33 @@ export function check(h: Heard, words: Word[], second: Word[] | null): Heard {
         const at = l.words.indexOf(words[last ? m.index - 1 : m.index]) + (last ? 1 : 0);
         if (at < (last ? 1 : 0)) continue;
         const span = Math.min(m.span, l.words.length - at);
-        const clash = l.marks.some((x) => keyOf(x) === keyOf({ ...m, index: at }) || (x.index < at + span && at < x.index + x.span));
+        const clash = old.some((x) => keyOf(x) === keyOf({ ...m, index: at }) || (x.index < at + span && at < x.index + x.span));
         if (!clash) extra.push({ ...m, index: at, span });
       }
-      return extra.length ? { ...l, marks: [...l.marks, ...extra].sort((a, b) => a.index - b.index || a.span - b.span) } : l;
+      return extra.length || old.length < l.marks.length ? { ...l, marks: [...old, ...extra].sort((a, b) => a.index - b.index || a.span - b.span) } : l;
     }),
   };
 }
 
 // Words that are all there from the start: a saved clip, with what the second listener heard, or typed text.
 export const fromWords = (words: Word[], second: Word[] | null = null): Heard => check(add(nothing, words), words, second);
+
+// A whole recording, the way the page takes it in: piece by piece, each one followed by the second listener's answer to it.
+// The scoreboard runs this, so what it counts is what the page would show. again: one answer for each piece that has words.
+export function replay(got: { words: Word[]; lost: boolean }[], again: { from: number; words: Word[] | null }[], judge: Judge = askMarks): Heard {
+  let h = nothing;
+  const kept: Word[][] = [];
+  for (const p of got) {
+    if (p.words.length) {
+      h = hear(h, { start: p.words[0].start ?? 0, words: p.words });
+      kept.push(p.words);
+      const answer = again[kept.length - 1];
+      const words = answer.words ? kept.slice(answer.from).flat() : p.words;
+      h = check(h, words, answer.words, words.length, judge);
+    } else if (p.lost) h = lose(h);
+  }
+  return h;
+}
 
 // A card is open on this line. Whatever is said from now on starts a new line, also when a later line was still open.
 export const freeze = (h: Heard, id: number): Heard => ({ ...h, lines: h.lines.map((l) => ({ ...l, open: false, frozen: l.frozen || l.id === id })) });

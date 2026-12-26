@@ -239,4 +239,5 @@ def mix():
     print(f"made {len(script['clips'])} clips at {len(script['levels'])} levels, and one copy with no noise added")
 
 
-{'pick': pick, 'mix': mix}[sys.argv[1]]()
+if __name__ == '__main__':
+    {'pick': pick, 'mix': mix}[sys.argv[1]]()

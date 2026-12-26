@@ -11,7 +11,7 @@
 import { SOUNDALIKE } from './soundalike.ts';
 
 export type Word = { text: string; confidence?: number; start?: number; end?: number };
-export type Kind = 'number' | 'time' | 'dose' | 'unit' | 'negation' | 'unclear' | 'line' | 'missing';
+export type Kind = 'number' | 'time' | 'dose' | 'unit' | 'negation' | 'unclear' | 'line' | 'missing' | 'gap' | 'lost';
 export type Flag = {
   index: number; // position in the word list
   span: number; // how many words it covers: 2 for "forty five", the whole line for a noisy line

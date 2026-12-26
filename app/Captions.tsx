@@ -23,12 +23,13 @@ type CardProps = {
 };
 
 function Card({ line, flag, mode, repeat, onSay, onAgain, onClose }: CardProps) {
-  const noisy = flag.kind === 'line';
+  const gone = flag.kind === 'lost'; // words were shown and then dropped
+  const noisy = flag.kind === 'line' || gone;
   const number = ['number', 'time', 'dose'].includes(flag.kind);
   const [step, setStep] = useState<'ask' | 'keys' | 'type'>('ask');
   const [typed, setTyped] = useState('');
   const box = useRef<HTMLDialogElement>(null);
-  const missing = flag.kind === 'missing'; // only the second listener heard it
+  const missing = flag.kind === 'missing' || flag.kind === 'gap'; // only the second listener heard it
   const printed = missing ? flag.options[0] : bare(printedAt(line, flag));
   const sign = /^[$£€]/.exec(printed)?.[0] ?? '';
   const answered = line.said[keyOf(flag)] !== undefined;
@@ -57,7 +58,7 @@ function Card({ line, flag, mode, repeat, onSay, onAgain, onClose }: CardProps) 
   return (
     <dialog ref={box} className="card" aria-label="Ask the speaker" onKeyDown={keepInside} onCancel={(e) => { e.preventDefault(); onClose(); }}>
       {noisy ? (
-        <p className="box cardAsk again">Too noisy. Please say that again.</p>
+        <p className="box cardAsk again">{gone ? 'Some words were lost.' : 'Too noisy.'} Please say that again.</p>
       ) : (
         <>
           <p className="cardLine" aria-label={around(line, flag).map((w) => (w === BLANK ? 'blank' : w)).join(' ')}>
@@ -189,13 +190,13 @@ export default function Captions({ heard, mode, freeze, answer, again, soft, int
         </span>
       );
     }
-    if (l.again) return m.span ? <span key={key}><s>{printed}</s> <button className="heard" onClick={() => again(l.id, false)}>said again below</button> </span> : null;
+    if (l.again) return m.span || m.kind === 'lost' ? <span key={key}>{printed && <s>{printed}</s>} <button className="heard" onClick={() => again(l.id, false)}>said again below</button> </span> : null;
     if (!m.ask) return <span key={key}><button className="heard" onClick={tap} aria-label={`${printed}, not in doubt. Tap to ask the speaker anyway.`}>{printed}</button> </span>;
-    const label = m.kind === 'line' ? 'Too noisy. Say it again?' : m.kind === 'missing' ? `+ ${m.options[0]}?` : `${m.options.length > 1 ? m.options.slice(0, 2).join(' / ') : bare(printed)}?`;
+    const label = m.kind === 'line' ? 'Too noisy. Say it again?' : m.kind === 'lost' ? 'Lost words. Say it again?' : m.kind === 'gap' ? '+ more?' : m.kind === 'missing' ? `+ ${m.options[0]}?` : `${m.options.length > 1 ? m.options.slice(0, 2).join(' / ') : bare(printed)}?`;
     return (
       <span key={key}>
         {m.kind === 'line' && <span className="noisy">{printed} </span>}
-        <button className="flag" data-kind={m.kind} onClick={tap} aria-label={m.kind === 'missing' ? `${m.options[0]} may be missing here. Tap to ask the speaker.` : `${printed}, may be wrong. Tap to ask the speaker.`}>
+        <button className="flag" data-kind={m.kind} onClick={tap} aria-label={m.kind === 'lost' ? 'Words were lost here. Tap to ask the speaker.' : m.kind === 'missing' || m.kind === 'gap' ? `${m.options[0]} may be missing here. Tap to ask the speaker.` : `${printed}, may be wrong. Tap to ask the speaker.`}>
           {label}
         </button>{' '}
       </span>
