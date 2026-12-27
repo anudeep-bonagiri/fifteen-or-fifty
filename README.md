@@ -14,6 +14,19 @@ An earlier test, with an earlier rule, on computer voices in a very loud hall:
 
 ![Computer voices in a loud room: plain captions marked 0 of 141 wrong words. Fifteen or Fifty marked 58](docs/media/ours-vs-theirs.png)
 
+## Run it
+
+Node 24. The first screen and the test clips need no key.
+
+```sh
+git clone https://github.com/anudeep-bonagiri/fifteen-or-fifty && cd fifteen-or-fifty
+npm install
+npm run dev      # the page, at http://localhost:3000
+npm test         # 75 tests
+```
+
+For the live mic, put `DEEPGRAM_API_KEY=` and your own key in `.env.local`. Without it the page hides the mic.
+
 ## What runs today
 
 - **The first screen.** Two big slabs, 15 and 50. Tap one and it lands in a sample caption as confirmed by speaker. Two more questions follow, and any answer can be tapped again to change it. It needs no key and no mic.
